@@ -183,6 +183,23 @@ powershell -ExecutionPolicy Bypass -File tools/baixar-docs.ps1
 powershell -ExecutionPolicy Bypass -File tools/baixar-docs.ps1 -Verificar
 ```
 
+## Base de consulta
+
+[docs/consulta/](docs/consulta/INDICE.md) é a documentação de referência em
+Markdown: estrutura do arquivo, cada segmento, as tabelas de códigos, uma
+página por banco com o que ele faz de diferente, a operação no ERP e o formato
+`.srb`. Serve para responder "onde fica esse campo", "o que o banco X aceita"
+ou "o que significa essa ocorrência" sem reabrir os PDFs.
+
+A regra da base: **nada entra sem fonte**. Cada afirmação cita o manual (com
+item ou linha) ou a linha do template de onde veio; ambiguidade de manual fica
+registrada, não resolvida por palpite. **Caixa e Credisis não têm manual** no
+projeto — as páginas desses dois vêm só do template real e trazem aviso no
+topo.
+
+No Claude Code, a skill `.claude/skills/consultar-cnab` lê dessa pasta
+carregando **só o arquivo necessário** para cada pergunta.
+
 ## Auditoria contra os manuais (Claude Code)
 
 A skill de projeto `.claude/skills/auditar-cnab` compara validadores, templates

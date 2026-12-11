@@ -3,3 +3,7 @@
 # Baixe com tools/baixar-docs.ps1 (ver docs/cnab/README.md).
 docs/cnab/**/*.pdf
 docs/cnab/**/*.txt
+
+# Documentacao do ERP (material do fornecedor): tambem so no disco.
+docs/erp/**/*.pdf
+docs/erp/**/*.txt
