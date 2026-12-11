@@ -3,7 +3,7 @@
 **Manual:** *Pagamento a Fornecedores – Manual de Troca de Arquivos – Layout
 CNAB 240 (YLEC_2403)*, **V11.7** (06/2026)
 (`docs/cnab/033-santander/santander-pagamento-fornecedores-cnab240-v11.7.pdf`).
-**No projeto:** [`Validador_CNAB240_Santander.html`](../../../Validador_CNAB240_Santander.html) ·
+**No projeto:** [`validadores/033-santander.js`](../../../validadores/033-santander.js) ·
 [`Placeholders/REMESSA-SANTANDER.TXT`](../../../Placeholders/REMESSA-SANTANDER.TXT) ·
 [`configs/santander.js`](../../../configs/santander.js)
 
@@ -183,6 +183,6 @@ Teste"* estiver contratada, é preciso **enviar numeração a partir de 11** —
    arquivo errado nas **4 ocorrências** do token, porque o template completa
    com espaços à direita (`D| |`).
 2. **O exemplo no validador está errado.** Em
-   [`Validador_CNAB240_Santander.html:191`](../../../Validador_CNAB240_Santander.html)
+   [`validadores/033-santander.js:81`](../../../validadores/033-santander.js)
    a dica mostra `0330001000000001234567` — **22 caracteres** num campo de 20,
    e começando por `0330` em vez de `0033`.

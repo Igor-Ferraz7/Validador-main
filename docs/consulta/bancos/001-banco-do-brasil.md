@@ -2,7 +2,7 @@
 
 **Manual:** *Arquivo de Pagamentos – Particularidades BB CNAB240*, jun/2026
 (`docs/cnab/001-banco-do-brasil/bb-pagamentos-particularidades-cnab240-2026-06.pdf`).
-**No projeto:** [`Validador_CNAB240_BancoDoBrasil.html`](../../../Validador_CNAB240_BancoDoBrasil.html) ·
+**No projeto:** [`validadores/001-bb.js`](../../../validadores/001-bb.js) ·
 [`Placeholders/REMESSA-BB.srb`](../../../Placeholders/REMESSA-BB.srb) ·
 [`configs/bb.js`](../../../configs/bb.js)
 

@@ -2,7 +2,7 @@
 
 **Manual:** *Pagamentos Multipag CNAB 240*, **versão 6 – julho/2023**
 (`docs/cnab/237-bradesco/bradesco-multipag-cnab240-v6.pdf`).
-**No projeto:** [`Validador_CNAB240_Bradesco_Multipag.html`](../../../Validador_CNAB240_Bradesco_Multipag.html) ·
+**No projeto:** [`validadores/237-bradesco.js`](../../../validadores/237-bradesco.js) ·
 [`Placeholders/REMESSA-BRADESCO.srb`](../../../Placeholders/REMESSA-BRADESCO.srb) ·
 [`configs/bradesco.js`](../../../configs/bradesco.js)
 

@@ -8,7 +8,7 @@
   (`docs/cnab/756-sicoob/sicoob-importacao-cnab240-folha.pdf`) — folha de
   pagamento, layout separado.
 
-**No projeto:** [`Validador_CNAB240_Sicoob.html`](../../../Validador_CNAB240_Sicoob.html) ·
+**No projeto:** [`validadores/756-sicoob.js`](../../../validadores/756-sicoob.js) ·
 [`Placeholders/REMESSA-SICOOB.TXT`](../../../Placeholders/REMESSA-SICOOB.TXT) ·
 [`configs/sicoob.js`](../../../configs/sicoob.js)
 

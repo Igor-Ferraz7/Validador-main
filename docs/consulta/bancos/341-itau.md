@@ -2,7 +2,7 @@
 
 **Manual:** *SISPAG CNAB 240*, outubro/2020
 (`docs/cnab/341-itau/itau-sispag-cnab240-2020-10.pdf`).
-**No projeto:** [`Validador_CNAB240_Itau.html`](../../../Validador_CNAB240_Itau.html) ·
+**No projeto:** [`validadores/341-itau.js`](../../../validadores/341-itau.js) ·
 [`Placeholders/REMESSA-ITAU.srb`](../../../Placeholders/REMESSA-ITAU.srb) ·
 [`configs/itau.js`](../../../configs/itau.js)
 

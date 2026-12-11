@@ -2,7 +2,7 @@
 
 **Manual:** *Pagamento a Fornecedor – CNAB 240 FEBRABAN*, Banco Cooperativo
 Sicredi S.A., **v1.4** (`docs/cnab/748-sicredi/sicredi-pagamentos-cnab240-v1.4.pdf`).
-**No projeto:** [`Validador_CNAB240_Sicredi - v2 1.html`](../../../Validador_CNAB240_Sicredi%20-%20v2%201.html) ·
+**No projeto:** [`validadores/748-sicredi.js`](../../../validadores/748-sicredi.js) ·
 [`Placeholders/REMESSA-SICREDI.TXT`](../../../Placeholders/REMESSA-SICREDI.TXT) ·
 [`configs/sicredi.js`](../../../configs/sicredi.js)
 

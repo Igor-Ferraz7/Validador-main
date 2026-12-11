@@ -8,13 +8,18 @@ As três peças do repositório e o formato `.srb`, que é o que amarra tudo.
 
 | Peça | Arquivos | Para quê |
 |---|---|---|
-| **Validadores** | `Validador_CNAB240_<Banco>.html` | Recebe um arquivo pronto e aponta campo a campo o que está fora do layout do banco |
+| **Validador** | `Validador_CNAB240.html` + `validadores/<código>-<banco>.js` | Recebe um arquivo pronto e aponta campo a campo o que está fora do layout do banco |
 | **Preenchedor** | `Preenchedor_SRB.html` + `Placeholders/*` + `configs/<banco>.js` | Pega um template `.srb` e preenche os dados do cliente, gerando o arquivo estrutural |
 | **Analisador de retorno** | `Retorno_CNAB240.html` + `configs/retorno-*.js` | Lê o arquivo de retorno do banco e traduz as ocorrências |
 
-Há **6 validadores** (BB, Santander, Bradesco, Itaú, Sicoob, Sicredi) e
+O validador é **um só**: ele lê o código do banco no header do arquivo e
+carrega o módulo de regras correspondente em `validadores/`. Os antigos
+`Validador_CNAB240_<Banco>.html` continuam no repositório apenas como
+redirecionamentos, para não quebrar links salvos.
+
+Há **6 módulos de regras** (BB, Santander, Bradesco, Itaú, Sicoob, Sicredi) e
 **8 templates** no Preenchedor — Caixa e Credisis têm template mas não têm
-validador, porque [falta o manual](../bancos/104-caixa.md).
+regras de validação, porque [falta o manual](../bancos/104-caixa.md).
 
 ---
 
