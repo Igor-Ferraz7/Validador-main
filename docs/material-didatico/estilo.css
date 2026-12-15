@@ -153,3 +153,39 @@ svg .mono, svg .mono text { font-family: 'JetBrains Mono', monospace; }
 body { counter-reset: slide; }
 .slide { counter-increment: slide; }
 .rodape .num::after { content: counter(slide); }
+
+/* ---------- tabelas ---------- */
+table.tabela { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14.5px; background: #fff; border: 1px solid var(--linha); border-radius: 12px; overflow: hidden; }
+table.tabela th { text-align: left; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--tinta-3); background: var(--papel-2); padding: 9px 12px; border-bottom: 1px solid var(--linha); font-weight: 700; }
+table.tabela td { padding: 8px 12px; border-bottom: 1px solid var(--linha); vertical-align: top; color: var(--tinta-2); line-height: 1.38; }
+table.tabela tr:last-child td { border-bottom: none; }
+table.tabela td b { color: var(--tinta); }
+table.tabela.compacta { font-size: 13px; }
+table.tabela.compacta td { padding: 6px 10px; }
+.sim-c { color: var(--verde); font-weight: 700; }
+.nao-c { color: var(--vermelho); font-weight: 700; }
+.talvez-c { color: var(--ambar); font-weight: 700; }
+
+/* ---------- trilha de menu do ERP ---------- */
+.trilha { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
+.trilha span { background: #fff; border: 1px solid var(--linha); border-radius: 6px; padding: 4px 9px; color: var(--tinta-2); }
+.trilha span.fim { background: var(--verde); border-color: var(--verde); color: #fff; font-weight: 700; }
+.trilha i { font-style: normal; color: var(--tinta-3); font-weight: 700; }
+
+/* ---------- perguntas e respostas ---------- */
+.qa { background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 16px 18px; }
+.qa h3 { font-size: 16px; margin-bottom: 6px; display: flex; gap: 8px; }
+.qa h3::before { content: 'P'; flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--verde); color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.qa p { font-size: 14.5px; line-height: 1.45; }
+
+/* ---------- ficha de banco ---------- */
+.ficha { background: #fff; border: 1px solid var(--linha); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.ficha .cab { display: flex; align-items: center; gap: 12px; }
+.ficha .cod { font-family: var(--mono); font-weight: 700; font-size: 15px; background: var(--tinta); color: #fff; border-radius: 6px; padding: 3px 8px; }
+.ficha h2 { font-size: 21px; }
+.ficha .fonte-b { font-size: 12.5px; color: var(--tinta-3); line-height: 1.4; }
+.ficha ul.lista { gap: 6px; }
+.ficha ul.lista li { font-size: 14.5px; line-height: 1.42; }
+
+.nota-cli { font-size: 14px; color: var(--verde); background: var(--verde-bg); border-radius: 8px; padding: 8px 12px; line-height: 1.4; }
+.nota-cli b { color: #0f4a35; }

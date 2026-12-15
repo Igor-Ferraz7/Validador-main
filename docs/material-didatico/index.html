@@ -46,14 +46,11 @@
   </defs>
 </svg>
 
-<!-- =====================================================================
-     ABERTURA
-     ===================================================================== -->
-
+<!-- ABERTURA -->
 <section class="slide capa">
   <div>
     <div class="selos" style="display:flex;gap:8px;margin-bottom:28px">
-      <span class="selo interno" style="background:#2c2a25;color:#d9d5cd">Rascunho interno · v0.1</span>
+      <span class="selo interno" style="background:#2c2a25;color:#d9d5cd">Rascunho interno · v0.2</span>
     </div>
     <h1>Integração Bancária a Pagar</h1>
     <p class="sub">Do conceito ao dia a dia no AgriManager: o que é, como o arquivo CNAB 240 funciona, o que o banco devolve e as rotinas no ERP.</p>
@@ -63,7 +60,6 @@
     <b>Base:</b> docs/consulta do projeto Validador CNAB 240 · 15/12/2026
   </div>
 </section>
-
 <section class="slide">
   <div class="topo"><span class="parte">Antes de começar</span></div>
   <h1>Como ler este material</h1>
@@ -96,60 +92,43 @@
   </div>
   <div class="rodape"><span class="fonte">Fontes catalogadas em docs/consulta/INDICE.md</span><span class="num"></span></div>
 </section>
-
 <section class="slide">
   <div class="topo"><span class="parte">Antes de começar</span></div>
   <h1>O caminho deste material</h1>
-  <p class="sub">Seis partes, do conceito à rotina. As partes 1 e 5 são a espinha da futura documentação para clientes.</p>
+  <p class="sub">Sete partes, do conceito à rotina. As partes 1, 5 e 6 são a espinha da futura documentação para clientes.</p>
   <div class="corpo" style="justify-content:center">
     <svg viewBox="0 0 1136 330" width="1136" height="330">
-      <line x1="90" y1="80" x2="1046" y2="80" stroke="#e4e0d6" stroke-width="6" stroke-linecap="round"/>
-      <g font-size="15">
-        <!-- 1 -->
-        <circle cx="90" cy="80" r="34" fill="#1d6b4f"/><text x="90" y="88" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">1</text>
-        <text x="90" y="150" text-anchor="middle" font-weight="700" font-size="18" fill="#1b1a17">Fundamentos</text>
-        <text x="90" y="176" text-anchor="middle" fill="#4a4740">O que é e para</text><text x="90" y="196" text-anchor="middle" fill="#4a4740">que serve</text>
-        <!-- 2 -->
-        <circle cx="281" cy="80" r="34" fill="#1d6b4f" fill-opacity=".55"/><text x="281" y="88" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">2</text>
-        <text x="281" y="150" text-anchor="middle" font-weight="700" font-size="18" fill="#1b1a17">O arquivo</text>
-        <text x="281" y="176" text-anchor="middle" fill="#4a4740">Lotes, segmentos</text><text x="281" y="196" text-anchor="middle" fill="#4a4740">e códigos</text>
-        <!-- 3 -->
-        <circle cx="472" cy="80" r="34" fill="#1d6b4f" fill-opacity=".55"/><text x="472" y="88" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">3</text>
-        <text x="472" y="150" text-anchor="middle" font-weight="700" font-size="18" fill="#1b1a17">O retorno</text>
-        <text x="472" y="176" text-anchor="middle" fill="#4a4740">O que o banco</text><text x="472" y="196" text-anchor="middle" fill="#4a4740">responde</text>
-        <!-- 4 -->
-        <circle cx="663" cy="80" r="34" fill="#4a4740"/><text x="663" y="88" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">4</text>
-        <text x="663" y="150" text-anchor="middle" font-weight="700" font-size="18" fill="#1b1a17">Os bancos</text>
-        <text x="663" y="176" text-anchor="middle" fill="#4a4740">Onde cada um</text><text x="663" y="196" text-anchor="middle" fill="#4a4740">foge do padrão</text>
-        <!-- 5 -->
-        <circle cx="854" cy="80" r="34" fill="#1d6b4f"/><text x="854" y="88" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">5</text>
-        <text x="854" y="150" text-anchor="middle" font-weight="700" font-size="18" fill="#1b1a17">No AgriManager</text>
-        <text x="854" y="176" text-anchor="middle" fill="#4a4740">Rotinas, passo</text><text x="854" y="196" text-anchor="middle" fill="#4a4740">a passo</text>
-        <!-- 6 -->
-        <circle cx="1046" cy="80" r="34" fill="#4a4740"/><text x="1046" y="88" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">6</text>
-        <text x="1046" y="150" text-anchor="middle" font-weight="700" font-size="18" fill="#1b1a17">Interno</text>
-        <text x="1046" y="176" text-anchor="middle" fill="#4a4740">Ferramentas e</text><text x="1046" y="196" text-anchor="middle" fill="#4a4740">pendências</text>
-      </g>
-      <g transform="translate(300 262)" font-size="14" fill="#4a4740">
+<line x1="80" y1="80" x2="1056" y2="80" stroke="#e4e0d6" stroke-width="6" stroke-linecap="round"/>
+<g font-size="14.5"><circle cx="80.0" cy="80" r="32" fill="#1d6b4f" fill-opacity="1"/><text x="80.0" y="88" text-anchor="middle" fill="#fff" font-size="23" font-weight="800">1</text>
+<text x="80.0" y="146" text-anchor="middle" font-weight="700" font-size="17" fill="#1b1a17">Fundamentos</text><text x="80.0" y="172" text-anchor="middle" fill="#4a4740">O que é e para</text><text x="80.0" y="192" text-anchor="middle" fill="#4a4740">que serve</text>
+<circle cx="242.7" cy="80" r="32" fill="#1d6b4f" fill-opacity="0.55"/><text x="242.7" y="88" text-anchor="middle" fill="#fff" font-size="23" font-weight="800">2</text>
+<text x="242.7" y="146" text-anchor="middle" font-weight="700" font-size="17" fill="#1b1a17">O arquivo</text><text x="242.7" y="172" text-anchor="middle" fill="#4a4740">Lotes, segmentos</text><text x="242.7" y="192" text-anchor="middle" fill="#4a4740">e códigos</text>
+<circle cx="405.3" cy="80" r="32" fill="#1d6b4f" fill-opacity="0.55"/><text x="405.3" y="88" text-anchor="middle" fill="#fff" font-size="23" font-weight="800">3</text>
+<text x="405.3" y="146" text-anchor="middle" font-weight="700" font-size="17" fill="#1b1a17">O retorno</text><text x="405.3" y="172" text-anchor="middle" fill="#4a4740">O que o banco</text><text x="405.3" y="192" text-anchor="middle" fill="#4a4740">responde</text>
+<circle cx="568.0" cy="80" r="32" fill="#4a4740" fill-opacity="1"/><text x="568.0" y="88" text-anchor="middle" fill="#fff" font-size="23" font-weight="800">4</text>
+<text x="568.0" y="146" text-anchor="middle" font-weight="700" font-size="17" fill="#1b1a17">Os bancos</text><text x="568.0" y="172" text-anchor="middle" fill="#4a4740">Onde cada um</text><text x="568.0" y="192" text-anchor="middle" fill="#4a4740">foge do padrão</text>
+<circle cx="730.7" cy="80" r="32" fill="#1d6b4f" fill-opacity="1"/><text x="730.7" y="88" text-anchor="middle" fill="#fff" font-size="23" font-weight="800">5</text>
+<text x="730.7" y="146" text-anchor="middle" font-weight="700" font-size="17" fill="#1b1a17">No AgriManager</text><text x="730.7" y="172" text-anchor="middle" fill="#4a4740">Rotinas, passo</text><text x="730.7" y="192" text-anchor="middle" fill="#4a4740">a passo</text>
+<circle cx="893.3" cy="80" r="32" fill="#1d6b4f" fill-opacity="1"/><text x="893.3" y="88" text-anchor="middle" fill="#fff" font-size="23" font-weight="800">6</text>
+<text x="893.3" y="146" text-anchor="middle" font-weight="700" font-size="17" fill="#1b1a17">Dúvidas</text><text x="893.3" y="172" text-anchor="middle" fill="#4a4740">Prévia, horários</text><text x="893.3" y="192" text-anchor="middle" fill="#4a4740">e o dia a dia</text>
+<circle cx="1056.0" cy="80" r="32" fill="#4a4740" fill-opacity="1"/><text x="1056.0" y="88" text-anchor="middle" fill="#fff" font-size="23" font-weight="800">7</text>
+<text x="1056.0" y="146" text-anchor="middle" font-weight="700" font-size="17" fill="#1b1a17">Interno</text><text x="1056.0" y="172" text-anchor="middle" fill="#4a4740">Ferramentas e</text><text x="1056.0" y="192" text-anchor="middle" fill="#4a4740">pendências</text></g>
+<g transform="translate(300 262)" font-size="14" fill="#4a4740">
         <circle cx="0" cy="0" r="9" fill="#1d6b4f"/><text x="18" y="5">Para clientes</text>
         <circle cx="160" cy="0" r="9" fill="#1d6b4f" fill-opacity=".55"/><text x="178" y="5">Para clientes, em versão resumida</text>
         <circle cx="440" cy="0" r="9" fill="#4a4740"/><text x="458" y="5">Só para a equipe</text>
       </g>
-    </svg>
+</svg>
   </div>
   <div class="rodape"><span class="fonte"></span><span class="num"></span></div>
 </section>
 
-<!-- =====================================================================
-     PARTE 1 — FUNDAMENTOS
-     ===================================================================== -->
-
+<!-- PARTE 1 · FUNDAMENTOS -->
 <section class="slide separador">
   <div class="n">01</div>
   <h1>Fundamentos</h1>
   <p class="sub">O que é integração bancária, quem participa e como um pagamento sai do ERP e volta como baixa.</p>
 </section>
-
 <section class="slide">
   <div class="topo"><span class="parte">1 · Fundamentos</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
   <h1>O problema que a integração resolve</h1>
@@ -214,7 +193,6 @@
   </div>
   <div class="rodape"><span class="fonte">Fonte: manual do ERP AgriManager v3.0, p. 1 (ciclo remessa, processamento, retorno e baixa automática).</span><span class="num"></span></div>
 </section>
-
 <section class="slide">
   <div class="topo"><span class="parte">1 · Fundamentos</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
   <h1>O que é integração bancária a pagar</h1>
@@ -247,7 +225,6 @@
   </div>
   <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 1; docs/consulta/INDICE.md (escopo). Fim do DOC: comunicado FEBRABAN noticiado em 29/02/2024 (InfoMoney, Diário do Comércio).</span><span class="num"></span></div>
 </section>
-
 <section class="slide">
   <div class="topo"><span class="parte">1 · Fundamentos</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
   <h1>Quem é quem</h1>
@@ -318,7 +295,6 @@
   </div>
   <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 1; padrão FEBRABAN v10.11.</span><span class="num"></span></div>
 </section>
-
 <section class="slide">
   <div class="topo"><span class="parte">1 · Fundamentos</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
   <h1>O ciclo de um pagamento</h1>
@@ -391,6 +367,81 @@
 
 <section class="slide">
   <div class="topo"><span class="parte">1 · Fundamentos</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>As palavras que vão aparecer</h1>
+  <p class="sub">Nove termos bastam para acompanhar o resto do material e as telas do AgriManager.</p>
+  <div class="corpo">
+    <div class="grade g3" style="gap:14px">
+      <div class="cartao verde" style="padding:14px 18px"><h3>Remessa</h3><p style="font-size:15px">Arquivo que o ERP gera com os pagamentos a fazer. Vai da empresa para o banco.</p></div>
+      <div class="cartao azul" style="padding:14px 18px"><h3>Retorno</h3><p style="font-size:15px">Arquivo que o banco devolve com o resultado de cada pagamento. O ERP importa e dá baixa.</p></div>
+      <div class="cartao azul" style="padding:14px 18px"><h3>Prévia (pré-retorno)</h3><p style="font-size:15px">Retorno que pode chegar antes do débito, dizendo o que o banco aceitou ou agendou.</p></div>
+      <div class="cartao" style="padding:14px 18px"><h3>Ocorrência</h3><p style="font-size:15px">Código de duas letras ou números no retorno. <code>00</code> é pago; os demais explicam o que houve.</p></div>
+      <div class="cartao" style="padding:14px 18px"><h3>Lote</h3><p style="font-size:15px">Grupo de pagamentos do mesmo tipo dentro do arquivo. TED e boletos ficam em lotes separados.</p></div>
+      <div class="cartao" style="padding:14px 18px"><h3>Tipo de serviço e finalidade</h3><p style="font-size:15px">Dois códigos que dizem ao banco que pagamento é. Exemplo: pagamento a fornecedor, por TED.</p></div>
+      <div class="cartao" style="padding:14px 18px"><h3>Convênio</h3><p style="font-size:15px">Código do contrato do serviço com o banco. Não é a conta. O Itaú não usa.</p></div>
+      <div class="cartao roxo" style="padding:14px 18px"><h3>Favorecido</h3><p style="font-size:15px">Quem recebe: fornecedor, funcionário, órgão público ou concessionária.</p></div>
+      <div class="cartao ambar" style="padding:14px 18px"><h3>Homologação</h3><p style="font-size:15px">Fase de testes com o banco antes de entrar em produção. É quando se combinam horários e prazos.</p></div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 1, 2, 9, 15; FEBRABAN v10.11 (lote, ocorrências G059); bancos/341-itau.md (sem convênio).</span><span class="num"></span></div>
+</section>
+
+<!-- PARTE 2 · O ARQUIVO -->
+
+<section class="slide separador">
+  <div class="n">02</div>
+  <h1>O arquivo por dentro</h1>
+  <p class="sub">Como os pagamentos se organizam dentro da remessa. Para o cliente, só a ideia geral; o detalhe de posições é da equipe.</p>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">2 · O arquivo</span><div class="selos"><span class="selo cliente">Cliente · resumido</span></div></div>
+  <h1>Arquivo, lotes e detalhes</h1>
+  <p class="sub">Pense num malote: o arquivo é o malote, cada lote é um envelope e cada detalhe é uma carta. Cada envelope tem etiqueta na frente (header) e um resumo no fim (trailer).</p>
+  <div class="corpo">
+    <div class="grade" style="grid-template-columns: 640px 1fr; gap:36px; align-items:start">
+      <svg viewBox="0 0 640 400" width="640" height="400" font-size="14">
+        <rect x="0" y="0" width="640" height="400" rx="14" fill="#fff" stroke="#0b5cad" stroke-width="2"/>
+        <rect x="14" y="12" width="612" height="32" rx="7" fill="#0b5cad"/><text x="28" y="33" fill="#fff" font-weight="700">Header do arquivo</text><text x="612" y="33" fill="#fff" text-anchor="end" class="mono">tipo 0</text>
+        <!-- lote 1 -->
+        <rect x="28" y="58" width="282" height="286" rx="10" fill="#e3f1ea" stroke="#1d6b4f" stroke-width="1.5"/>
+        <rect x="40" y="70" width="258" height="30" rx="6" fill="#1d6b4f"/><text x="52" y="90" fill="#fff" font-weight="700">Lote 1 · TED a fornecedores</text>
+        <g font-size="13">
+          <rect x="40" y="110" width="258" height="30" rx="6" fill="#fff" stroke="#bfdccd"/><text x="52" y="130"><tspan font-weight="700">A</tspan> · pagamento 1</text>
+          <rect x="40" y="146" width="258" height="30" rx="6" fill="#fff" stroke="#bfdccd"/><text x="52" y="166"><tspan font-weight="700">B</tspan> · complemento do pagamento 1</text>
+          <rect x="40" y="182" width="258" height="30" rx="6" fill="#fff" stroke="#bfdccd"/><text x="52" y="202"><tspan font-weight="700">A</tspan> · pagamento 2</text>
+          <rect x="40" y="218" width="258" height="30" rx="6" fill="#fff" stroke="#bfdccd"/><text x="52" y="238"><tspan font-weight="700">B</tspan> · complemento do pagamento 2</text>
+        </g>
+        <rect x="40" y="302" width="258" height="30" rx="6" fill="#1d6b4f" fill-opacity=".18"/><text x="52" y="322" font-weight="700" fill="#1d6b4f">Trailer do lote · totais</text>
+        <!-- lote 2 -->
+        <rect x="330" y="58" width="282" height="286" rx="10" fill="#ece7f8" stroke="#5b3fa0" stroke-width="1.5"/>
+        <rect x="342" y="70" width="258" height="30" rx="6" fill="#5b3fa0"/><text x="354" y="90" fill="#fff" font-weight="700">Lote 2 · Boletos</text>
+        <g font-size="13">
+          <rect x="342" y="110" width="258" height="30" rx="6" fill="#fff" stroke="#d3c8ef"/><text x="354" y="130"><tspan font-weight="700">J</tspan> · boleto 1</text>
+          <rect x="342" y="146" width="258" height="30" rx="6" fill="#fff" stroke="#d3c8ef"/><text x="354" y="166"><tspan font-weight="700">J-52</tspan> · quem é quem no boleto 1</text>
+          <rect x="342" y="182" width="258" height="30" rx="6" fill="#fff" stroke="#d3c8ef"/><text x="354" y="202"><tspan font-weight="700">J</tspan> · boleto 2</text>
+          <rect x="342" y="218" width="258" height="30" rx="6" fill="#fff" stroke="#d3c8ef"/><text x="354" y="238"><tspan font-weight="700">J-52</tspan> · quem é quem no boleto 2</text>
+        </g>
+        <rect x="342" y="302" width="258" height="30" rx="6" fill="#5b3fa0" fill-opacity=".18"/><text x="354" y="322" font-weight="700" fill="#5b3fa0">Trailer do lote · totais</text>
+        <rect x="14" y="356" width="612" height="32" rx="7" fill="#0b5cad"/><text x="28" y="377" fill="#fff" font-weight="700">Trailer do arquivo · totais gerais</text><text x="612" y="377" fill="#fff" text-anchor="end" class="mono">tipo 9</text>
+      </svg>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="cartao" style="padding:16px 20px">
+          <h3>Um lote, um tipo de pagamento</h3>
+          <p>Cada lote leva <b>um</b> tipo de serviço e <b>uma</b> forma de pagamento. Pagar TED e boletos no mesmo arquivo dá dois lotes.</p>
+        </div>
+        <div class="cartao" style="padding:16px 20px">
+          <h3>Os totais conferem tudo</h3>
+          <p>O trailer conta os registros e soma os valores. Se a conta não fecha, o banco recusa o lote inteiro.</p>
+        </div>
+        <div class="nota-cli"><b>No AgriManager:</b> você não monta lotes. O ERP agrupa os títulos a partir das Informações de Pagamento de cada um.</div>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fonte: FEBRABAN v10.11, hierarquia (linhas 464-493), header de lote (10-13), trailers; comum/tabelas-tipos-servico-e-formas.md (a regra prática).</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">2 · O arquivo</span><div class="selos"><span class="selo interno">Interno</span><span class="selo cliente">Cliente · só no FAQ</span></div></div>
   <h1>CNAB 240 em uma frase</h1>
   <p class="sub">Um arquivo de texto em que <b>cada linha tem exatamente 240 caracteres</b> e <b>cada informação mora numa posição fixa</b>. Não há rótulos nem separadores: o banco sabe o que é cada trecho porque o manual diz.</p>
   <div class="corpo">
@@ -447,8 +498,531 @@
   <div class="rodape"><span class="fonte">Fonte: FEBRABAN v10.11 — hierarquia (linhas 464-493), header de arquivo e de lote, segmento A (valor 120-134, formato 13,2; data DDMMAAAA). Exemplo ilustrativo com banco 001, serviço 20 e forma 01.</span><span class="num"></span></div>
 </section>
 
+
 <section class="slide">
-  <div class="topo"><span class="parte">1 · Fundamentos</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <div class="topo"><span class="parte">2 · O arquivo</span><div class="selos"><span class="selo cliente">Cliente · resumido</span></div></div>
+  <h1>O que estou pagando? Cada resposta tem um segmento</h1>
+  <p class="sub">“Segmento” é o tipo de registro de detalhe. A letra muda conforme o que se paga.</p>
+  <div class="corpo" style="margin-top:12px">
+    <svg viewBox="0 0 1136 450" width="1136" height="450" font-size="14">
+      <g stroke-width="2.5" fill="none">
+        <path d="M480 200 C 420 200, 400 110, 330 110" stroke="#1d6b4f"/>
+        <path d="M656 200 C 716 200, 736 110, 806 110" stroke="#5b3fa0"/>
+        <path d="M480 240 C 420 240, 400 330, 330 330" stroke="#0b5cad"/>
+        <path d="M656 240 C 716 240, 736 330, 806 330" stroke="#8f5b00"/>
+      </g>
+      <rect x="468" y="180" width="200" height="80" rx="40" fill="#1b1a17"/>
+      <text x="568" y="215" text-anchor="middle" fill="#fff" font-size="17" font-weight="800">O que estou</text>
+      <text x="568" y="237" text-anchor="middle" fill="#fff" font-size="17" font-weight="800">pagando?</text>
+
+      <!-- transferência -->
+      <g transform="translate(0 40)">
+        <rect width="330" height="150" rx="14" fill="#e3f1ea" stroke="#1d6b4f" stroke-width="1.5"/>
+        <text x="20" y="34" font-size="18" font-weight="800" fill="#1b1a17">Transferência</text>
+        <text x="20" y="58" fill="#4a4740">Crédito em conta, TED, PIX</text>
+        <rect x="20" y="76" width="140" height="34" rx="8" fill="#1d6b4f"/><text x="90" y="98" text-anchor="middle" fill="#fff" font-weight="800">A + B</text>
+        <text x="20" y="134" font-size="13" fill="#4a4740">B traz o endereço ou a chave PIX</text>
+      </g>
+      <!-- boleto -->
+      <g transform="translate(806 40)">
+        <rect width="330" height="150" rx="14" fill="#ece7f8" stroke="#5b3fa0" stroke-width="1.5"/>
+        <text x="20" y="34" font-size="18" font-weight="800" fill="#1b1a17">Boleto</text>
+        <text x="20" y="58" fill="#4a4740">Do mesmo banco ou de outros</text>
+        <rect x="20" y="76" width="140" height="34" rx="8" fill="#5b3fa0"/><text x="90" y="98" text-anchor="middle" fill="#fff" font-weight="800">J + J-52</text>
+        <text x="20" y="134" font-size="13" fill="#4a4740">J-52 identifica pagador e beneficiário</text>
+      </g>
+      <!-- com barras -->
+      <g transform="translate(0 260)">
+        <rect width="330" height="150" rx="14" fill="#e4eef9" stroke="#0b5cad" stroke-width="1.5"/>
+        <text x="20" y="34" font-size="18" font-weight="800" fill="#1b1a17">Conta ou tributo</text>
+        <text x="20" y="58" fill="#4a4740"><tspan font-weight="700">com</tspan> código de barras</text>
+        <rect x="20" y="76" width="140" height="34" rx="8" fill="#0b5cad"/><text x="90" y="98" text-anchor="middle" fill="#fff" font-weight="800">O</text>
+        <text x="20" y="134" font-size="13" fill="#4a4740">Água, energia, telefonia, guias com barras</text>
+      </g>
+      <!-- sem barras -->
+      <g transform="translate(806 260)">
+        <rect width="330" height="150" rx="14" fill="#fcf1d8" stroke="#8f5b00" stroke-width="1.5"/>
+        <text x="20" y="34" font-size="18" font-weight="800" fill="#1b1a17">Tributo</text>
+        <text x="20" y="58" fill="#4a4740"><tspan font-weight="700">sem</tspan> código de barras</text>
+        <rect x="20" y="76" width="140" height="34" rx="8" fill="#8f5b00"/><text x="90" y="98" text-anchor="middle" fill="#fff" font-weight="800">N</text>
+        <text x="20" y="134" font-size="13" fill="#4a4740">DARF, GPS… No ERP: só BB e Itaú</text>
+      </g>
+      <!-- exceção -->
+      <g transform="translate(398 318)">
+        <rect width="340" height="112" rx="12" fill="#fff" stroke="#b3202c" stroke-dasharray="6 4" stroke-width="1.5"/>
+        <text x="18" y="28" font-weight="800" fill="#b3202c">Exceção: FGTS</text>
+        <text x="18" y="52" font-size="13" fill="#4a4740"><tspan font-weight="700" fill="#1b1a17">Itaú:</tspan> vai no N, com o código de barras dentro.</text>
+        <text x="18" y="74" font-size="13" fill="#4a4740"><tspan font-weight="700" fill="#1b1a17">BB:</tspan> vai no J / J-52 (FGTS Digital).</text>
+        <text x="18" y="96" font-size="13" fill="#4a4740">Mesmo tributo, caminhos opostos.</text>
+      </g>
+    </svg>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: FEBRABAN v10.11 (segmentos A, B, J, J-52, N, O); manual do ERP v3.0, p. 1 e 8; manual Itaú SISPAG 2020 (linhas 1452-1454, 1611-1618); manual BB jun/2026 (FGTS Digital).</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">2 · O arquivo</span><div class="selos"><span class="selo interno">Interno</span></div></div>
+  <h1>Transferências: segmentos A e B</h1>
+  <p class="sub">O A carrega o pagamento. O B é o mesmo registro com dois significados, conforme o lote seja PIX ou não.</p>
+  <div class="corpo" style="margin-top:14px">
+    <svg viewBox="0 0 1136 400" width="1136" height="400" font-size="12.5">
+      <g class="mono" font-size="11" fill="#7a756a" text-anchor="middle">
+        <text x="112" y="12">1</text><text x="180" y="12">18</text><text x="300" y="12">44</text><text x="484" y="12">94</text><text x="588" y="12">120</text><text x="988" y="12">220</text><text x="1068" y="12">240</text>
+      </g>
+      <!-- Segmento A -->
+      <text x="0" y="46" font-size="16" font-weight="800" fill="#1b1a17">A</text>
+      <g>
+        <rect x="110" y="22" width="56" height="40" fill="#e4e0d6"/>
+        <rect x="166" y="22" width="12" height="40" fill="#e4e0d6"/>
+        <rect x="178" y="22" width="12" height="40" fill="#0b5cad"/>
+        <rect x="190" y="22" width="92" height="40" fill="#5b3fa0"/>
+        <rect x="282" y="22" width="120" height="40" fill="#8a73c4"/>
+        <rect x="402" y="22" width="80" height="40" fill="#e4e0d6"/>
+        <rect x="482" y="22" width="32" height="40" fill="#1d6b4f"/>
+        <rect x="514" y="22" width="72" height="40" fill="#e4e0d6"/>
+        <rect x="586" y="22" width="60" height="40" fill="#1d6b4f"/>
+        <rect x="646" y="22" width="340" height="40" fill="#f3f0e8"/>
+        <rect x="986" y="22" width="20" height="40" fill="#8f5b00"/>
+        <rect x="1006" y="22" width="24" height="40" fill="#f3f0e8"/>
+        <rect x="1030" y="22" width="40" height="40" fill="#b3202c"/>
+        <rect x="110" y="22" width="960" height="40" fill="none" stroke="#1b1a17" stroke-width="1"/>
+      </g>
+      <g fill="#1b1a17">
+        <path d="M184 62 v14" stroke="#0b5cad"/><text x="184" y="90" text-anchor="middle" font-weight="700" fill="#0b5cad">câmara</text><text x="184" y="105" text-anchor="middle" fill="#4a4740">18-20</text>
+        <text x="236" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">banco, ag.</text><text x="236" y="54" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">e conta</text>
+        <text x="342" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">nome do</text><text x="342" y="54" text-anchor="middle" fill="#fff" font-weight="700" font-size="11">favorecido</text>
+        <path d="M498 62 v14" stroke="#1d6b4f"/><text x="498" y="90" text-anchor="middle" font-weight="700" fill="#1d6b4f">data</text><text x="498" y="105" text-anchor="middle" fill="#4a4740">94-101</text>
+        <text x="616" y="47" text-anchor="middle" fill="#fff" font-weight="700">valor</text>
+        <text x="816" y="47" text-anchor="middle" fill="#7a756a">nosso número, datas reais, informação 2…</text>
+        <path d="M996 62 v14" stroke="#8f5b00"/><text x="996" y="90" text-anchor="middle" font-weight="700" fill="#8f5b00">finalidade TED</text><text x="996" y="105" text-anchor="middle" fill="#4a4740">220-224</text>
+        <text x="1050" y="47" text-anchor="middle" fill="#fff" font-weight="700">ocorr.</text>
+      </g>
+
+      <!-- Segmento B PIX -->
+      <text x="0" y="166" font-size="16" font-weight="800" fill="#1b1a17">B</text>
+      <text x="0" y="184" font-size="12" fill="#4a4740">PIX</text>
+      <g>
+        <rect x="110" y="142" width="56" height="40" fill="#e4e0d6"/>
+        <rect x="166" y="142" width="12" height="40" fill="#1d6b4f"/>
+        <rect x="178" y="142" width="60" height="40" fill="#8a73c4"/>
+        <rect x="238" y="142" width="140" height="40" fill="#a9d3bf"/>
+        <rect x="378" y="142" width="240" height="40" fill="#f3f0e8"/>
+        <rect x="618" y="142" width="396" height="40" fill="#1d6b4f"/>
+        <rect x="1014" y="142" width="24" height="40" fill="#f3f0e8"/>
+        <rect x="1038" y="142" width="32" height="40" fill="#0b5cad"/>
+        <rect x="110" y="142" width="960" height="40" fill="none" stroke="#1b1a17" stroke-width="1"/>
+      </g>
+      <g>
+        <path d="M172 182 v14" stroke="#1d6b4f"/><text x="172" y="210" text-anchor="middle" font-weight="700" fill="#1d6b4f">iniciação</text><text x="172" y="225" text-anchor="middle" fill="#4a4740">15-17</text>
+        <text x="208" y="167" text-anchor="middle" fill="#fff" font-weight="700">CPF/CNPJ</text>
+        <text x="308" y="167" text-anchor="middle" fill="#0f4a35" font-weight="700">TX ID (opcional)</text>
+        <text x="816" y="167" text-anchor="middle" fill="#fff" font-weight="700">chave PIX · 128-226</text>
+        <path d="M1054 182 v14" stroke="#0b5cad"/><text x="1054" y="210" text-anchor="middle" font-weight="700" fill="#0b5cad">ISPB</text>
+      </g>
+
+      <!-- Segmento B demais -->
+      <text x="0" y="276" font-size="16" font-weight="800" fill="#1b1a17">B</text>
+      <text x="0" y="294" font-size="12" fill="#4a4740">demais</text>
+      <g>
+        <rect x="110" y="252" width="56" height="40" fill="#e4e0d6"/>
+        <rect x="166" y="252" width="12" height="40" fill="#f3f0e8"/>
+        <rect x="178" y="252" width="60" height="40" fill="#8a73c4"/>
+        <rect x="238" y="252" width="140" height="40" fill="#5b3fa0"/>
+        <rect x="378" y="252" width="240" height="40" fill="#8a73c4"/>
+        <rect x="618" y="252" width="396" height="40" fill="#e4eef9"/>
+        <rect x="1014" y="252" width="24" height="40" fill="#f3f0e8"/>
+        <rect x="1038" y="252" width="32" height="40" fill="#0b5cad"/>
+        <rect x="110" y="252" width="960" height="40" fill="none" stroke="#1b1a17" stroke-width="1"/>
+      </g>
+      <g>
+        <text x="208" y="277" text-anchor="middle" fill="#fff" font-weight="700">CPF/CNPJ</text>
+        <text x="308" y="277" text-anchor="middle" fill="#fff" font-weight="700">logradouro</text>
+        <text x="498" y="277" text-anchor="middle" fill="#fff" font-weight="700">nº, bairro, cidade, CEP</text>
+        <text x="816" y="277" text-anchor="middle" fill="#0b5cad" font-weight="700">vencimento e valores (desconto, mora, multa)</text>
+      </g>
+
+      <g font-size="13.5" fill="#4a4740">
+        <text x="110" y="336"><tspan font-weight="700" fill="#1b1a17">Forma de iniciação (B 15-17):</tspan> 01 telefone · 02 e-mail · 03 CPF/CNPJ · 04 chave aleatória · 05 dados bancários.</text>
+        <text x="110" y="360"><tspan font-weight="700" fill="#1b1a17">Câmara (A 18-20):</tspan> usuais 018 para TED, 009 para PIX e 000 no próprio banco; cada banco publica a sua tabela. Sem câmara, o BB devolve AK.</text>
+        <text x="110" y="384"><tspan font-weight="700" fill="#1b1a17">Bradesco:</tspan> CEP de 8 posições em 118-125, onde a FEBRABAN prevê CEP (5) + complemento (3).</text>
+      </g>
+    </svg>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: FEBRABAN v10.11, segmento A (linhas 1001-1079), segmento B (1080-1124), G100 e G101; comum/segmento-a-e-b.md; bancos/001 e 237. Escala: 4 px por posição.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">2 · O arquivo</span><div class="selos"><span class="selo cliente">Cliente · resumido</span><span class="selo interno">Detalhe interno</span></div></div>
+  <h1>Boletos: linha digitável não é código de barras</h1>
+  <p class="sub">A linha que se lê no boleto tem 47 dígitos. O arquivo leva o código de barras, com 44: os mesmos dados, sem os três dígitos de controle dos blocos e em outra ordem.</p>
+  <div class="corpo" style="margin-top:16px">
+    <svg viewBox="0 0 1136 290" width="1136" height="290">
+      <text x="0" y="40" font-size="15" font-weight="800" fill="#1b1a17">Linha digitável</text>
+      <text x="0" y="60" font-size="13" fill="#4a4740">47 dígitos</text>
+      <text x="0" y="230" font-size="15" font-weight="800" fill="#1b1a17">Código de barras</text>
+      <text x="0" y="250" font-size="13" fill="#4a4740">44 dígitos · vai no J</text>
+      <g font-size="12" font-weight="700" text-anchor="middle" class="mono">
+        <!-- linha digitável: 20px por dígito, x0=160, com 6px de espaço entre campos -->
+        <rect x="160" y="24" width="60" height="38" fill="#0b5cad"/><text x="190" y="48" fill="#fff">banco</text>
+        <rect x="220" y="24" width="20" height="38" fill="#4a8bd0"/><text x="230" y="48" fill="#fff">M</text>
+        <rect x="240" y="24" width="100" height="38" fill="#1d6b4f"/><text x="290" y="48" fill="#fff">livre 1-5</text>
+        <rect x="340" y="24" width="20" height="38" fill="#b3202c"/><text x="350" y="48" fill="#fff">✕</text>
+        <rect x="366" y="24" width="200" height="38" fill="#1d6b4f"/><text x="466" y="48" fill="#fff">livre 6-15</text>
+        <rect x="566" y="24" width="20" height="38" fill="#b3202c"/><text x="576" y="48" fill="#fff">✕</text>
+        <rect x="592" y="24" width="200" height="38" fill="#1d6b4f"/><text x="692" y="48" fill="#fff">livre 16-25</text>
+        <rect x="792" y="24" width="20" height="38" fill="#b3202c"/><text x="802" y="48" fill="#fff">✕</text>
+        <rect x="818" y="24" width="20" height="38" fill="#8f5b00"/><text x="828" y="48" fill="#fff">DV</text>
+        <rect x="844" y="24" width="80" height="38" fill="#5b3fa0"/><text x="884" y="48" fill="#fff">fator</text>
+        <rect x="924" y="24" width="200" height="38" fill="#8a73c4"/><text x="1024" y="48" fill="#fff">valor</text>
+
+        <!-- código de barras, x0=160 -->
+        <rect x="160" y="212" width="60" height="38" fill="#0b5cad"/><text x="190" y="236" fill="#fff">banco</text>
+        <rect x="220" y="212" width="20" height="38" fill="#4a8bd0"/><text x="230" y="236" fill="#fff">M</text>
+        <rect x="240" y="212" width="20" height="38" fill="#8f5b00"/><text x="250" y="236" fill="#fff">DV</text>
+        <rect x="260" y="212" width="80" height="38" fill="#5b3fa0"/><text x="300" y="236" fill="#fff">fator</text>
+        <rect x="340" y="212" width="200" height="38" fill="#8a73c4"/><text x="440" y="236" fill="#fff">valor</text>
+        <rect x="540" y="212" width="100" height="38" fill="#1d6b4f"/><text x="590" y="236" fill="#fff">livre 1-5</text>
+        <rect x="640" y="212" width="200" height="38" fill="#1d6b4f"/><text x="740" y="236" fill="#fff">livre 6-15</text>
+        <rect x="840" y="212" width="200" height="38" fill="#1d6b4f"/><text x="940" y="236" fill="#fff">livre 16-25</text>
+      </g>
+      <g fill="none" stroke-width="1.6" stroke-opacity=".7">
+        <path d="M190 62 C190 140,190 140,190 212" stroke="#0b5cad"/>
+        <path d="M230 62 C230 140,230 140,230 212" stroke="#4a8bd0"/>
+        <path d="M290 62 C290 140,590 140,590 212" stroke="#1d6b4f"/>
+        <path d="M466 62 C466 140,740 140,740 212" stroke="#1d6b4f"/>
+        <path d="M692 62 C692 140,940 140,940 212" stroke="#1d6b4f"/>
+        <path d="M828 62 C828 140,250 140,250 212" stroke="#8f5b00"/>
+        <path d="M884 62 C884 140,300 140,300 212" stroke="#5b3fa0"/>
+        <path d="M1024 62 C1024 140,440 140,440 212" stroke="#8a73c4"/>
+      </g>
+      <g font-size="12.5" fill="#4a4740">
+        <text x="160" y="284"><tspan fill="#b3202c" font-weight="700">✕</tspan> dígitos de controle de cada bloco, que só existem na linha digitável · <tspan font-weight="700">M</tspan> moeda · <tspan font-weight="700">DV</tspan> dígito verificador geral</text>
+      </g>
+    </svg>
+    <div class="grade g2" style="gap:22px;margin-top:6px">
+      <div class="nota-cli"><b>Para o cliente:</b> no AgriManager o código é informado à mão ou com leitor óptico, na modalidade Código de Barras das Informações de Pagamento.</div>
+      <p style="font-size:14.5px"><b>Interno:</b> retorno <code>CC</code> (DV geral inválido) costuma ser conversão errada da linha digitável. O J-52 identifica pagador, beneficiário e sacador avalista; repetir o pagador no sacador avalista é erro (hoje no template da Caixa).</p>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: FEBRABAN v10.11, segmento J (linhas 1295-1352) e J-52 (1353-1405); manual Santander, nota G008 (conversão com exemplo); manual do ERP v3.0, p. 6. Vale para boletos de cobrança.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">2 · O arquivo</span><div class="selos"><span class="selo cliente">Cliente · resumido</span></div></div>
+  <h1>Tributos: tem código de barras?</h1>
+  <p class="sub">Uma pergunta decide o caminho. A exceção é o FGTS.</p>
+  <div class="corpo" style="margin-top:16px">
+    <svg viewBox="0 0 1136 420" width="1136" height="420" font-size="14">
+      <rect x="418" y="0" width="300" height="60" rx="30" fill="#1b1a17"/>
+      <text x="568" y="36" text-anchor="middle" fill="#fff" font-size="17" font-weight="800">A guia tem código de barras?</text>
+      <path d="M500 60 C 500 90, 300 80, 300 118" stroke="#0b5cad" stroke-width="2.5" fill="none" marker-end="url(#seta)"/>
+      <path d="M636 60 C 636 90, 836 80, 836 118" stroke="#8f5b00" stroke-width="2.5" fill="none" marker-end="url(#seta)"/>
+      <text x="330" y="84" font-weight="800" fill="#0b5cad">Sim</text>
+      <text x="776" y="84" font-weight="800" fill="#8f5b00">Não</text>
+
+      <g transform="translate(110 126)">
+        <rect width="380" height="150" rx="14" fill="#e4eef9" stroke="#0b5cad" stroke-width="1.5"/>
+        <text x="20" y="34" font-size="18" font-weight="800">Segmento O</text>
+        <text x="20" y="60" fill="#4a4740">Água, energia, telefonia e tributos com barras.</text>
+        <text x="20" y="84" fill="#4a4740">Forma de lançamento <tspan class="mono" font-weight="700">11</tspan>.</text>
+        <text x="20" y="116" fill="#1d6b4f" font-weight="700">No ERP: todos os bancos.</text>
+      </g>
+      <g transform="translate(646 126)">
+        <rect width="380" height="150" rx="14" fill="#fcf1d8" stroke="#8f5b00" stroke-width="1.5"/>
+        <text x="20" y="34" font-size="18" font-weight="800">Segmento N</text>
+        <text x="20" y="60" fill="#4a4740">Área variável de 120 posições, um formato</text>
+        <text x="20" y="80" fill="#4a4740">por tributo (N1 GPS, N2 DARF, N3 Simples…).</text>
+        <text x="20" y="116" fill="#8f5b00" font-weight="700">No ERP: só Banco do Brasil e Itaú.</text>
+      </g>
+
+      <g transform="translate(646 296)">
+        <rect width="380" height="120" rx="12" fill="#fff" stroke="#e4e0d6"/>
+        <text x="20" y="28" font-size="14" font-weight="800">Tributos oferecidos pelo ERP</text>
+        <text x="20" y="54" font-size="13.5" fill="#4a4740"><tspan font-weight="700" fill="#1b1a17">BB:</tspan> DARF, DARF Simples, GPS, GARE SP</text>
+        <text x="20" y="78" font-size="13.5" fill="#4a4740"><tspan font-weight="700" fill="#1b1a17">Itaú:</tspan> DARF, DARF Simples, GPS, IPVA, DPVAT,</text>
+        <text x="20" y="98" font-size="13.5" fill="#4a4740">GARE SP e FGTS</text>
+      </g>
+      <g transform="translate(110 296)">
+        <rect width="380" height="120" rx="12" fill="#fff" stroke="#b3202c" stroke-dasharray="6 4" stroke-width="1.5"/>
+        <text x="20" y="28" font-size="14" font-weight="800" fill="#b3202c">FGTS foge da regra</text>
+        <text x="20" y="54" font-size="13.5" fill="#4a4740"><tspan font-weight="700" fill="#1b1a17">Itaú:</tspan> mesmo com barras, vai no N, não no O.</text>
+        <text x="20" y="76" font-size="13.5" fill="#4a4740">FGTS sem barras não pode ser pago por arquivo.</text>
+        <text x="20" y="100" font-size="13.5" fill="#4a4740"><tspan font-weight="700" fill="#1b1a17">BB:</tspan> vai no J / J-52 (FGTS Digital, forma 47).</text>
+      </g>
+    </svg>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: FEBRABAN v10.11, segmentos O e N (linhas 1619-2002); manual do ERP v3.0, p. 1 e 8; Itaú SISPAG 2020 (linhas 1452-1454, 1611-1612); BB jun/2026 (índice, linhas 26-55). O ERP não cita o FGTS Digital do BB.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">2 · O arquivo</span><div class="selos"><span class="selo interno">Interno</span></div></div>
+  <h1>Os códigos do dia a dia</h1>
+  <p class="sub">A FEBRABAN define dezenas. Estes são os que aparecem nas homologações do AgriManager.</p>
+  <div class="corpo" style="margin-top:16px">
+    <div class="grade" style="grid-template-columns: 1fr 1.55fr; gap:22px">
+      <div>
+        <table class="tabela compacta">
+          <tr><th colspan="2">Tipo de serviço · header de lote 10-11</th></tr>
+          <tr><td class="mono"><b>03</b></td><td>Boleto de pagamento eletrônico</td></tr>
+          <tr><td class="mono"><b>20</b></td><td>Pagamento a fornecedor</td></tr>
+          <tr><td class="mono"><b>22</b></td><td>Contas, tributos e impostos</td></tr>
+          <tr><td class="mono"><b>30</b></td><td>Pagamento de salários</td></tr>
+          <tr><td class="mono"><b>98</b></td><td>Pagamentos diversos</td></tr>
+        </table>
+        <div class="aviso" style="margin-top:14px;font-size:13.5px"><span class="ic">!</span><div><b>“Finalidade” tem dois sentidos.</b> No ERP, a finalidade do título corresponde à <b>forma de lançamento</b> (ao lado). Não confundir com o <b>código de finalidade da TED</b>, no segmento A, 220-224. Leitura inferida da tabela de homologação.</div></div>
+      </div>
+      <table class="tabela compacta">
+        <tr><th colspan="2">Forma de lançamento · header de lote 12-13</th><th>Segmento</th></tr>
+        <tr><td class="mono"><b>01</b></td><td>Crédito em conta corrente / salário</td><td>A + B</td></tr>
+        <tr><td class="mono"><b>05</b></td><td>Crédito em conta poupança</td><td>A + B</td></tr>
+        <tr><td class="mono"><b>03</b></td><td>DOC/TED <span class="talvez-c">(DOC extinto em 29/02/2024)</span></td><td>A + B</td></tr>
+        <tr><td class="mono"><b>41 · 43</b></td><td>TED outra titularidade · mesma titularidade</td><td>A + B</td></tr>
+        <tr><td class="mono"><b>45</b></td><td>PIX transferência</td><td>A + B</td></tr>
+        <tr><td class="mono"><b>47</b></td><td>PIX QR Code</td><td>J + J-52</td></tr>
+        <tr><td class="mono"><b>30 · 31</b></td><td>Boleto do próprio banco · de outros bancos</td><td>J + J-52</td></tr>
+        <tr><td class="mono"><b>11</b></td><td>Contas e tributos com código de barras</td><td>O</td></tr>
+        <tr><td class="mono"><b>16 · 17 · 18</b></td><td>DARF normal · GPS · DARF Simples</td><td>N</td></tr>
+        <tr><td class="mono"><b>22 · 25 · 27</b></td><td>GARE-SP ICMS · IPVA · DPVAT</td><td>N</td></tr>
+      </table>
+    </div>
+    <p style="font-size:13.5px;margin-top:12px">Cada banco recorta esta tabela: o Santander não usa 41/43 (TED vai em 03), o Sicredi não tem 43 nem 03, e o Itaú usa códigos próprios em contas com barras (13, 19, 91).</p>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: FEBRABAN v10.11, G025 e G029 (linhas 8233-8375); configs/servicos.js (homologação por banco); bancos/033, 748, 341. Segmento do 47 conforme Santander e Sicredi.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">2 · O arquivo</span><div class="selos"><span class="selo interno">Interno</span></div></div>
+  <h1>Os totais que derrubam o lote inteiro</h1>
+  <p class="sub">Os trailers contam registros e somam valores. É a causa mais comum de rejeição de arquivo inteiro, e o retorno vem como <code>TA</code>.</p>
+  <div class="corpo" style="margin-top:14px">
+    <div class="grade" style="grid-template-columns: 520px 1fr; gap:34px; align-items:start">
+      <svg viewBox="0 0 520 410" width="520" height="410" font-size="13">
+        <g class="mono">
+          <rect x="0" y="0" width="300" height="26" rx="5" fill="#0b5cad"/><text x="10" y="18" fill="#fff">0  header do arquivo</text>
+          <rect x="20" y="34" width="280" height="26" rx="5" fill="#1d6b4f"/><text x="30" y="52" fill="#fff">1  header do lote 1</text>
+          <rect x="20" y="64" width="280" height="22" rx="4" fill="#e3f1ea"/><text x="30" y="80">3  A  R$ 1.000,00</text>
+          <rect x="20" y="90" width="280" height="22" rx="4" fill="#e3f1ea"/><text x="30" y="106">3  B</text>
+          <rect x="20" y="116" width="280" height="22" rx="4" fill="#e3f1ea"/><text x="30" y="132">3  A  R$   500,00</text>
+          <rect x="20" y="142" width="280" height="22" rx="4" fill="#e3f1ea"/><text x="30" y="158">3  B</text>
+          <rect x="20" y="168" width="280" height="26" rx="5" fill="#1d6b4f"/><text x="30" y="186" fill="#fff">5  trailer do lote 1</text>
+          <rect x="20" y="206" width="280" height="26" rx="5" fill="#5b3fa0"/><text x="30" y="224" fill="#fff">1  header do lote 2</text>
+          <rect x="20" y="236" width="280" height="22" rx="4" fill="#ece7f8"/><text x="30" y="252">3  J  R$   250,00</text>
+          <rect x="20" y="262" width="280" height="22" rx="4" fill="#ece7f8"/><text x="30" y="278">3  J-52</text>
+          <rect x="20" y="288" width="280" height="26" rx="5" fill="#5b3fa0"/><text x="30" y="306" fill="#fff">5  trailer do lote 2</text>
+          <rect x="0" y="322" width="300" height="26" rx="5" fill="#0b5cad"/><text x="10" y="340" fill="#fff">9  trailer do arquivo</text>
+        </g>
+        <!-- chaves -->
+        <path d="M310 34 h10 v160 h-10" fill="none" stroke="#1d6b4f" stroke-width="2"/>
+        <text x="330" y="100" font-weight="800" fill="#1d6b4f">6 registros</text>
+        <text x="330" y="118" fill="#4a4740">header + 4 + trailer</text>
+        <text x="330" y="138" font-weight="800" fill="#1d6b4f">soma 150000</text>
+        <text x="330" y="156" fill="#4a4740">R$ 1.500,00, sem vírgula</text>
+        <path d="M310 206 h10 v108 h-10" fill="none" stroke="#5b3fa0" stroke-width="2"/>
+        <text x="330" y="256" font-weight="800" fill="#5b3fa0">4 registros</text>
+        <text x="330" y="274" fill="#4a4740">soma 25000</text>
+        <path d="M0 360 v8 h300 v-8" fill="none" stroke="#0b5cad" stroke-width="2"/>
+        <text x="150" y="388" text-anchor="middle" font-weight="800" fill="#0b5cad">12 registros · 2 lotes</text>
+        <text x="150" y="405" text-anchor="middle" fill="#4a4740">conta tudo, inclusive header e trailer</text>
+      </svg>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <table class="tabela compacta">
+          <tr><th>Campo</th><th>Onde</th><th>Conta o quê</th></tr>
+          <tr><td><b>Qtde. de registros do lote</b></td><td class="mono">trailer lote 18-23</td><td>Detalhes <b>mais</b> o header e o trailer do lote</td></tr>
+          <tr><td><b>Somatória dos valores</b></td><td class="mono">trailer lote 24-41</td><td>Valores do lote, 2 casas implícitas</td></tr>
+          <tr><td><b>Qtde. de lotes</b></td><td class="mono">trailer arq. 18-23</td><td>Lotes do arquivo</td></tr>
+          <tr><td><b>Qtde. de registros do arquivo</b></td><td class="mono">trailer arq. 24-29</td><td><b>Todos</b> os registros, headers e trailers inclusive</td></tr>
+        </table>
+        <div class="cartao vermelho" style="padding:14px 18px">
+          <h3>Por que isso importa para o suporte</h3>
+          <p style="font-size:14.5px">Se alguém editar a remessa à mão, apagando ou incluindo uma linha, os totais deixam de bater e o banco recusa. A correção certa é excluir a remessa no ERP e gerar de novo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: FEBRABAN v10.11, trailer de lote (linhas 1184-1210) e de arquivo (723-745); G059 (TA); comum/estrutura-do-arquivo.md, “Erros clássicos de contagem”. Exemplo ilustrativo.</span><span class="num"></span></div>
+</section>
+
+<!-- PARTE 3 · O RETORNO -->
+
+<section class="slide separador">
+  <div class="n">03</div>
+  <h1>O retorno</h1>
+  <p class="sub">O que o banco responde sobre cada pagamento, e como ler a resposta sem cair nas armadilhas.</p>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">3 · O retorno</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>O banco responde título por título</h1>
+  <p class="sub">O retorno tem a mesma estrutura da remessa. A diferença está no fim de cada linha: um campo de 10 posições com até <b>cinco</b> códigos de ocorrência, de dois caracteres cada.</p>
+  <div class="corpo" style="margin-top:18px">
+    <svg viewBox="0 0 1136 250" width="1136" height="250" font-size="14">
+      <rect x="0" y="20" width="760" height="56" rx="8" fill="#f3f0e8" stroke="#c9c4b8"/>
+      <text x="380" y="54" text-anchor="middle" fill="#7a756a">o mesmo pagamento que foi na remessa: favorecido, data, valor…</text>
+      <g class="mono" font-size="22" font-weight="700" text-anchor="middle">
+        <rect x="780" y="20" width="70" height="56" rx="8" fill="#b3202c"/><text x="815" y="56" fill="#fff">AG</text>
+        <rect x="854" y="20" width="70" height="56" rx="8" fill="#b3202c"/><text x="889" y="56" fill="#fff">AP</text>
+        <rect x="928" y="20" width="66" height="56" rx="8" fill="#fff" stroke="#c9c4b8"/>
+        <rect x="998" y="20" width="66" height="56" rx="8" fill="#fff" stroke="#c9c4b8"/>
+        <rect x="1068" y="20" width="66" height="56" rx="8" fill="#fff" stroke="#c9c4b8"/>
+      </g>
+      <g class="mono" font-size="12" fill="#7a756a" text-anchor="middle"><text x="380" y="12">posições 1 a 230</text><text x="957" y="12">231 a 240</text></g>
+      <path d="M815 76 v40" stroke="#b3202c" stroke-width="2"/><path d="M889 76 v80" stroke="#b3202c" stroke-width="2"/>
+      <text x="828" y="122" fill="#1b1a17"><tspan font-weight="800">AG</tspan> agência, conta ou dígito inválido</text>
+      <text x="902" y="162" fill="#1b1a17"><tspan font-weight="800">AP</tspan> data de lançamento inválida</text>
+      <text x="0" y="214" font-size="16" fill="#4a4740">Leitura: este título voltou com <tspan font-weight="800" fill="#1b1a17">dois</tspan> problemas. Corrigir só o primeiro faz o segundo aparecer na próxima tentativa.</text>
+    </svg>
+    <div class="nota-cli" style="margin-top:4px"><b>No AgriManager:</b> a tela Status do Processamento mostra cada título com a ocorrência, uma observação e a ação sugerida.</div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: FEBRABAN v10.11, G059 (linhas 8642-8875): até 5 ocorrências por campo; manual do ERP v3.0, p. 16.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">3 · O retorno</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>Pago, aceito ou com problema</h1>
+  <p class="sub">Toda ocorrência cai numa de três caixas. Só a primeira encerra o título no ERP.</p>
+  <div class="corpo">
+    <div class="grade g3" style="gap:20px">
+      <div class="cartao verde" style="display:flex;flex-direction:column;gap:10px">
+        <div class="mono" style="font-size:44px;font-weight:700;color:var(--verde)">00</div>
+        <h2>Pago</h2>
+        <p>Crédito ou débito efetivado. O valor saiu da conta.</p>
+        <p><b>No ERP:</b> “Realizar Baixa” liquida o documento.</p>
+      </div>
+      <div class="cartao azul" style="display:flex;flex-direction:column;gap:10px">
+        <div class="mono" style="font-size:44px;font-weight:700;color:var(--azul)">BD</div>
+        <h2>Aceito, ainda não pago</h2>
+        <p>Inclusão efetuada. Costuma vir na prévia: o banco aceitou, mas ainda não debitou.</p>
+        <p><b>No ERP:</b> nada a fazer. Aguardar o retorno com <code>00</code>.</p>
+      </div>
+      <div class="cartao vermelho" style="display:flex;flex-direction:column;gap:10px">
+        <div class="mono" style="font-size:44px;font-weight:700;color:var(--vermelho)">AG, AP…</div>
+        <h2>Precisa de ajuste</h2>
+        <p>O banco não fez o pagamento e diz o motivo. Ajustar o documento ou o cadastro da pessoa.</p>
+        <p><b>No ERP:</b> fica em “não processados”, com a ação sugerida.</p>
+      </div>
+    </div>
+    <div class="aviso" style="margin-top:20px"><span class="ic">!</span><div><b>Alguns bancos usam códigos próprios.</b> No Sicoob, <code>BF</code> significa <b>rejeitado por falta de assinatura</b>; no Itaú, um pagamento feito pode voltar como <code>CP</code> ou <code>EM</code> em vez de <code>00</code>. Na dúvida, consulte a tabela do seu banco antes de agir.</div></div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 15-16; FEBRABAN G059; comum/retorno-por-banco.md (PR 3, em revisão) para Sicoob e Itaú.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">3 · O retorno</span><div class="selos"><span class="selo interno">Interno</span></div></div>
+  <h1>Mapa das ocorrências FEBRABAN</h1>
+  <p class="sub">A primeira letra já diz onde procurar o problema.</p>
+  <div class="corpo" style="margin-top:10px">
+    <svg viewBox="0 0 1136 450" width="1136" height="450" font-size="13.5">
+      <g stroke="#c9c4b8" stroke-width="2" fill="none">
+        <path d="M568 225 L 200 80"/><path d="M568 225 L 936 80"/><path d="M568 225 L 160 260"/>
+        <path d="M568 225 L 976 260"/><path d="M568 225 L 330 400"/><path d="M568 225 L 806 400"/>
+      </g>
+      <circle cx="568" cy="225" r="70" fill="#1b1a17"/>
+      <text x="568" y="218" text-anchor="middle" fill="#fff" font-size="17" font-weight="800">Ocorrência</text>
+      <text x="568" y="240" text-anchor="middle" fill="#cfcac0" font-size="13">231-240</text>
+
+      <g transform="translate(40 20)"><rect width="320" height="120" rx="12" fill="#e3f1ea" stroke="#1d6b4f"/>
+        <text x="16" y="28" font-weight="800" font-size="15">00 · BD · BE · BF · 01 · 02 · 03</text>
+        <text x="16" y="52" fill="#4a4740">Decidem a baixa: pago (00), aceito (BD),</text>
+        <text x="16" y="72" fill="#4a4740">alterado (BE), excluído (BF), sem saldo (01),</text>
+        <text x="16" y="92" fill="#4a4740">cancelado (02), autorizado pela agência (03)</text></g>
+      <g transform="translate(776 20)"><rect width="320" height="120" rx="12" fill="#e4eef9" stroke="#0b5cad"/>
+        <text x="16" y="28" font-weight="800" font-size="15">AA a AJ · H…</text>
+        <text x="16" y="52" fill="#4a4740">Estrutura e contrato: tipo de serviço (AC),</text>
+        <text x="16" y="72" fill="#4a4740">forma (AD), convênio (AF, HC), agência e</text>
+        <text x="16" y="92" fill="#4a4740">conta (AG; HD da empresa), versão (HL)</text></g>
+      <g transform="translate(0 200)"><rect width="300" height="110" rx="12" fill="#fbe5e6" stroke="#b3202c"/>
+        <text x="16" y="28" font-weight="800" font-size="15">TA</text>
+        <text x="16" y="52" fill="#4a4740">Totais do lote com diferença.</text>
+        <text x="16" y="72" fill="#4a4740">Contagem ou soma do trailer errada:</text>
+        <text x="16" y="92" fill="#4a4740">o lote inteiro volta.</text></g>
+      <g transform="translate(836 200)"><rect width="300" height="110" rx="12" fill="#ece7f8" stroke="#5b3fa0"/>
+        <text x="16" y="28" font-weight="800" font-size="15">AK a BG</text>
+        <text x="16" y="52" fill="#4a4740">Dados do favorecido: banco, agência,</text>
+        <text x="16" y="72" fill="#4a4740">conta, nome, data (AP), valor (AR).</text>
+        <text x="16" y="92" fill="#4a4740">AU a AY = endereço, no segmento B.</text></g>
+      <g transform="translate(170 340)"><rect width="320" height="110" rx="12" fill="#fcf1d8" stroke="#8f5b00"/>
+        <text x="16" y="28" font-weight="800" font-size="15">CA a CP</text>
+        <text x="16" y="52" fill="#4a4740">Código de barras e valores. CA-CE diz</text>
+        <text x="16" y="72" fill="#4a4740">qual pedaço do código está errado;</text>
+        <text x="16" y="92" fill="#4a4740">CC = DV geral (conversão da linha).</text></g>
+      <g transform="translate(646 340)"><rect width="320" height="110" rx="12" fill="#f3f0e8" stroke="#c9c4b8"/>
+        <text x="16" y="28" font-weight="800" font-size="15">YA a YD</text>
+        <text x="16" y="52" fill="#4a4740">Registro opcional. YB = J-52 com</text>
+        <text x="16" y="72" fill="#4a4740">posições 18-19 diferentes de 52.</text>
+        <text x="16" y="92" fill="#7a756a">BH-BS, HM-HZ, IA-IR: consignado, fora.</text></g>
+    </svg>
+  </div>
+  <div class="rodape"><span class="fonte">Fonte: FEBRABAN v10.11, G059 (linhas 8642-8875); comum/tabelas-codigos-de-retorno.md. Esta é a tabela padrão; Itaú e Santander usam tabela própria.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">3 · O retorno</span><div class="selos"><span class="selo interno">Interno</span><span class="selo pendente">Em revisão · PR 3</span></div></div>
+  <h1>Mesmo código, outro significado</h1>
+  <p class="sub">Ler o retorno pela tabela FEBRABAN sem olhar o banco leva a conclusões opostas. Os três conflitos que mais causam erro:</p>
+  <div class="corpo" style="margin-top:16px">
+    <table class="tabela">
+      <tr><th style="width:110px">Código</th><th>FEBRABAN</th><th>No banco</th><th style="width:300px">Risco</th></tr>
+      <tr><td class="mono"><b>BF</b></td><td>Exclusão efetuada com sucesso</td><td><b>Sicoob:</b> rejeitado por pendência de assinatura. <code>PD</code> = pendente de assinatura</td><td>Achar que a exclusão deu certo quando o pagamento foi recusado</td></tr>
+      <tr><td class="mono"><b>ZA</b></td><td>—</td><td><b>Santander:</b> transferência devolvida.<br><b>Bradesco, Sicredi:</b> conta do favorecido substituída, só informativo</td><td>No Santander o dinheiro voltou; nos outros, o pagamento seguiu</td></tr>
+      <tr><td class="mono"><b>BD · BE · AG · CE</b></td><td>Inclusão · alteração · agência inválida · campo livre inválido</td><td><b>Itaú</b> (tabela própria): agendado · agendado como OP · lote inválido · pagamento cancelado</td><td>Diagnóstico errado ao ler o Itaú pela tabela padrão</td></tr>
+    </table>
+    <div class="grade g2" style="gap:20px;margin-top:16px">
+      <div class="cartao" style="padding:14px 18px"><h3>“Pago” sem ser <code>00</code></h3><p style="font-size:14.5px">Itaú <code>CP</code>/<code>EM</code> (OP), Bradesco <code>5I</code>, Santander <code>03</code> e <code>F1</code> indicam pagamento feito. O <code>00</code> continua sendo “pago” nos oito bancos.</p></div>
+      <div class="aviso" style="font-size:14px"><span class="ic">⚠</span><div><b>A confirmar:</b> como o manual do ERP só cita o <code>00</code> para liquidar, esses códigos provavelmente caem em “não processados” e pedem baixa manual. É inferência, não foi testado.</div></div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: comum/retorno-por-banco.md (PR 3): Sicoob guia v3.3 p. 43; Santander V11.7 p. 61-64; Bradesco v6 G059 p. 89-96; Itaú SISPAG 2020 nota 8 p. 47-49; Sicredi V1.4 G099.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">3 · O retorno</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>A armadilha: voltou erro, mas o dinheiro saiu</h1>
+  <p class="sub">O próprio manual do ERP avisa: o banco pode devolver uma ocorrência de ajuste e mesmo assim ter debitado o valor. Reenviar sem conferir pode pagar duas vezes.</p>
+  <div class="corpo" style="margin-top:14px">
+    <svg viewBox="0 0 1136 380" width="1136" height="380" font-size="14.5">
+      <rect x="0" y="130" width="230" height="100" rx="14" fill="#fbe5e6" stroke="#b3202c" stroke-width="1.5"/>
+      <text x="20" y="166" font-weight="800" font-size="16">Retorno com</text>
+      <text x="20" y="188" font-weight="800" font-size="16">ocorrência de ajuste</text>
+      <text x="20" y="212" fill="#4a4740" font-size="13">título em “não processados”</text>
+      <path d="M230 180 H300" stroke="#1b1a17" stroke-width="2.5" marker-end="url(#seta)"/>
+      <path d="M430 92 L560 180 L430 268 L300 180 Z" fill="#fcf1d8" stroke="#8f5b00" stroke-width="1.5"/>
+      <text x="430" y="168" text-anchor="middle" font-weight="800">O valor saiu</text>
+      <text x="430" y="188" text-anchor="middle" font-weight="800">da conta?</text>
+      <text x="430" y="210" text-anchor="middle" font-size="12.5" fill="#4a4740">confira no banco</text>
+      <path d="M498 136 C 560 80, 600 60, 660 60" stroke="#1d6b4f" stroke-width="2.5" fill="none" marker-end="url(#seta)"/>
+      <text x="560" y="62" font-weight="800" fill="#1d6b4f">Sim</text>
+      <path d="M498 224 C 560 280, 600 300, 660 300" stroke="#b3202c" stroke-width="2.5" fill="none" marker-end="url(#seta)"/>
+      <text x="560" y="312" font-weight="800" fill="#b3202c">Não</text>
+      <g transform="translate(668 0)">
+        <rect width="468" height="126" rx="14" fill="#e3f1ea" stroke="#1d6b4f" stroke-width="1.5"/>
+        <text x="20" y="32" font-weight="800" font-size="16">Não reenviar</text>
+        <text x="20" y="58" fill="#4a4740">1. Excluir o título da remessa no ERP</text>
+        <text x="20" y="82" fill="#4a4740">2. Fazer a liquidação manual do documento</text>
+        <text x="20" y="106" fill="#4a4740" font-size="13">O pagamento aconteceu; só a baixa automática não.</text>
+      </g>
+      <g transform="translate(668 236)">
+        <rect width="468" height="140" rx="14" fill="#fff" stroke="#b3202c" stroke-width="1.5"/>
+        <text x="20" y="32" font-weight="800" font-size="16">Corrigir e mandar de novo</text>
+        <text x="20" y="58" fill="#4a4740">1. Ler a ocorrência e a ação sugerida</text>
+        <text x="20" y="82" fill="#4a4740">2. Ajustar o documento ou o cadastro da pessoa</text>
+        <text x="20" y="106" fill="#4a4740">3. Excluir o título da remessa antiga</text>
+        <text x="20" y="130" fill="#4a4740">4. Incluir em uma nova remessa</text>
+      </g>
+    </svg>
+  </div>
+  <div class="rodape"><span class="fonte">Fonte: manual do ERP v3.0, p. 2 (cenários de exclusão), p. 15 (armadilha e conferência no gerenciador financeiro do banco) e p. 17.</span><span class="num"></span></div>
+</section>
+
+<!-- PARTE 4 · OS BANCOS -->
+
+<section class="slide separador interno">
+  <div class="n">04</div>
+  <h1>Os bancos</h1>
+  <p class="sub">Onde cada um dos oito bancos foge do padrão. Material da equipe: o cliente só precisa saber o que o banco dele oferece no ERP.</p>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">4 · Os bancos</span><div class="selos"><span class="selo interno">Interno</span></div></div>
   <h1>Um padrão, oito sotaques</h1>
   <p class="sub">A FEBRABAN define o esqueleto; cada banco adapta trechos, homologa só parte das opções e pode mudar o sentido dos códigos de retorno. Exemplo: as posições 33 a 52, do <b>código do convênio</b>.</p>
   <div class="corpo">
@@ -484,11 +1058,884 @@
     </svg>
     <div class="grade g3" style="margin-top:10px;gap:18px">
       <p style="font-size:15px"><b>Bradesco, Sicoob e Credisis</b> usam as 20 posições como campo livre, como na FEBRABAN.</p>
-      <p style="font-size:15px"><b>Caixa</b> usa a faixa para outro layout (convênio, ambiente e versão). Detalhe na parte 4.</p>
+      <p style="font-size:15px"><b>Caixa</b> usa a faixa para outro layout (convênio, ambiente e versão). Detalhe adiante.</p>
       <p style="font-size:15px"><b>Para o cliente:</b> o convênio é um código que o banco atribui ao contrato do serviço. Não é o número da conta.</p>
     </div>
   </div>
   <div class="rodape"><span class="fonte">Fontes: docs/consulta/bancos — BB (convênio BB1-BB4), Santander (nota G009), Sicredi (linhas 321 e 400), Itaú (manual SISPAG), Bradesco (G007), Sicoob (linha 464), Credisis e Caixa (template).</span><span class="num"></span></div>
+</section>
+
+
+<section class="slide">
+  <div class="topo"><span class="parte">4 · Os bancos</span><div class="selos"><span class="selo interno">Interno</span></div></div>
+  <h1>Os oito bancos lado a lado</h1>
+  <div class="corpo" style="margin-top:14px">
+    <table class="tabela compacta" style="font-size:12.5px">
+      <tr><th>Banco</th><th>Fonte</th><th>Convênio (33-52)</th><th>PIX no ERP</th><th>Tributo sem barras no ERP</th><th>Tabela de retorno</th></tr>
+      <tr><td><b>001 Banco do Brasil</b></td><td>Manual jun/2026</td><td>9 dígitos + <code>0126</code></td><td class="talvez-c">⚠ conflito</td><td class="sim-c">DARF, Simples, GPS, GARE SP</td><td>G059; planilha própria não obtida</td></tr>
+      <tr><td><b>033 Santander</b></td><td>V11.7, 06/2026</td><td>banco + agência + 12 <span class="talvez-c">⚠</span></td><td class="nao-c">não</td><td class="nao-c">não</td><td><b>Própria</b> (ZA = devolvida)</td></tr>
+      <tr><td><b>097 Credisis</b></td><td class="talvez-c">só o template</td><td>livre (20)</td><td class="nao-c">não</td><td class="nao-c">não</td><td>G059, nada verificado</td></tr>
+      <tr><td><b>104 Caixa</b></td><td class="talvez-c">manual 2018, cópia de terceiro</td><td>layout próprio (convênio 6)</td><td class="nao-c">não</td><td class="nao-c">não</td><td>G059; posições a conferir</td></tr>
+      <tr><td><b>237 Bradesco</b></td><td>v6, jul/2023</td><td>livre (20)</td><td class="sim-c">sim</td><td class="nao-c">não</td><td>G059 + família 5x e Z</td></tr>
+      <tr><td><b>341 Itaú</b></td><td>SISPAG out/2020 <span class="talvez-c">⚠</span></td><td>não usa</td><td class="sim-c">sim (serviço 20 ou 98)</td><td class="sim-c">DARF, Simples, GPS, IPVA, DPVAT, GARE SP, FGTS</td><td><b>Própria</b> (BD = agendado)</td></tr>
+      <tr><td><b>748 Sicredi</b></td><td>v1.4</td><td>4 posições</td><td class="sim-c">sim</td><td class="nao-c">não</td><td>G059 + AA duplicado, ZA</td></tr>
+      <tr><td><b>756 Sicoob</b></td><td>v3.3</td><td>livre; vem do internet banking</td><td class="nao-c">não <span style="font-weight:400">(o layout aceita)</span></td><td class="nao-c">não <span style="font-weight:400">(o layout aceita DARF, GPS)</span></td><td>G059 com <b>BF</b> e <b>PD</b> redefinidos</td></tr>
+    </table>
+    <div class="grade g2" style="gap:18px;margin-top:14px">
+      <div class="aviso" style="font-size:13.5px"><span class="ic">⚠</span><div><b>PIX no BB:</b> o manual do ERP v3.0 diz que o PIX só funciona com Itaú, Bradesco e Sicredi, mas a tabela de homologação do BB (configs/servicos.js) lista a finalidade 45. Uma das duas fontes está desatualizada.</div></div>
+      <p style="font-size:13.5px"><b>⚠ Santander:</b> o pedaço “banco” é <code>0033</code> ou <code>033</code>? O manual não soletra; o PR 2 adota <code>0033</code> até uma remessa real confirmar. <b>⚠ Itaú:</b> o validador segue a v086 (02/2024), que não está em domínio oficial.</p>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: docs/consulta/bancos/*; manual do ERP v3.0, p. 1, 7 e 8; configs/servicos.js; comum/retorno-por-banco.md (PR 3).</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">4 · Os bancos</span><div class="selos"><span class="selo interno">Interno</span></div></div>
+  <h1>O que mais derruba arquivo, banco a banco</h1>
+  <div class="corpo">
+    <div class="grade g2" style="gap:20px">
+      <div class="ficha">
+        <div class="cab"><span class="cod">001</span><h2>Banco do Brasil</h2></div>
+        <div class="fonte-b">Arquivo de Pagamentos – Particularidades BB CNAB240, jun/2026</div>
+        <ul class="lista">
+          <li><b>Convênio:</b> 9 dígitos não zerados em 33-41 + <code>0126</code> fixo em 42-45. Vem do contrato de Pagamento a Fornecedores, não está no extrato.</li>
+          <li><b>TED e DOC (03, 41, 43)</b> exigem a câmara no segmento A, 18-20. Sem ela, volta <code>AK</code>.</li>
+          <li><b>Retorno sempre com tipo de inscrição 2</b>, mesmo em remessa de CPF. Não é erro.</li>
+          <li><b>FGTS</b> pelo J / J-52 (FGTS Digital, forma 47). Dígito <code>X</code> da agência em maiúsculo.</li>
+        </ul>
+      </div>
+      <div class="ficha">
+        <div class="cab"><span class="cod">033</span><h2>Santander</h2><span class="selo pendente" style="margin-left:auto">PR 2</span></div>
+        <div class="fonte-b">Pagamento a Fornecedores, layout CNAB 240 (YLEC_2403) V11.7, 06/2026</div>
+        <ul class="lista">
+          <li><b>Convênio composto de 20 dígitos:</b> banco (4) + agência sem DV (4) + convênio (12). Único que embute a agência.</li>
+          <li><b>Não usa 41 nem 43:</b> toda TED vai em <code>03</code>.</li>
+          <li><b>PIX 45</b> exige A + B; <b>PIX 47</b> exige J + J-52 e proíbe o B. Segmento errado rejeita o lote.</li>
+          <li><b>NSA de 1 a 10</b> é processado como teste se o “Sequencial para Teste” estiver contratado.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: bancos/001-banco-do-brasil.md (linhas 83, 109, 199-266, 243-252, 384-391); bancos/033-santander.md (G009, G002, G010) na versão do PR 2.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">4 · Os bancos</span><div class="selos"><span class="selo interno">Interno</span></div></div>
+  <h1>O que mais derruba arquivo, banco a banco</h1>
+  <div class="corpo">
+    <div class="grade g2" style="gap:20px">
+      <div class="ficha">
+        <div class="cab"><span class="cod">237</span><h2>Bradesco (Multipag)</h2></div>
+        <div class="fonte-b">Pagamentos Multipag CNAB 240, versão 6, jul/2023</div>
+        <ul class="lista">
+          <li><b>Convênio livre</b> nas 20 posições (nota G007, que na FEBRABAN é G009).</li>
+          <li><b>CEP de 8 posições</b> em 118-125 no segmento B.</li>
+          <li><b>Forma 99</b> = cadastro de favorecidos; não tem 80 e 81 (ISS).</li>
+          <li><b>Retorno:</b> <code>5I</code> = OP paga; <code>ZA</code>-<code>ZD</code> são informativos; <code>5T</code> = contrato em teste.</li>
+        </ul>
+      </div>
+      <div class="ficha">
+        <div class="cab"><span class="cod">341</span><h2>Itaú (SISPAG)</h2><span class="selo confirmar" style="margin-left:auto">⚠ manual 2020</span></div>
+        <div class="fonte-b">SISPAG CNAB 240, out/2020. O validador segue a v086 (02/2024), não oficial</div>
+        <ul class="lista">
+          <li><b>Sem convênio:</b> 33-52 em branco; identifica a empresa por agência, conta e DAC (72).</li>
+          <li><b>Versão do layout</b> <code>080</code> em 15-17 (não em 164-166); lote <code>040</code>; NSA com 9 posições.</li>
+          <li><b>FGTS</b> pelo segmento N, com o código de barras dentro.</li>
+          <li><b>Tabela de retorno própria:</b> <code>BD</code> agendado, <code>BE</code> agendado como OP, <code>AG</code> lote inválido; OP passa por <code>EM</code> e depois <code>CP</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: bancos/237-bradesco.md (G007, G029, template); bancos/341-itau.md (linhas 363-390, 1452-1618); comum/retorno-por-banco.md (PR 3).</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">4 · Os bancos</span><div class="selos"><span class="selo interno">Interno</span></div></div>
+  <h1>O que mais derruba arquivo, banco a banco</h1>
+  <div class="corpo">
+    <div class="grade g2" style="gap:20px">
+      <div class="ficha">
+        <div class="cab"><span class="cod">748</span><h2>Sicredi</h2></div>
+        <div class="fonte-b">Pagamento a Fornecedor – CNAB 240 FEBRABAN, v1.4</div>
+        <ul class="lista">
+          <li><b>Convênio de 4 posições</b> (33-36), e um convênio por tipo de serviço: fornecedores e salários separados. Daí o filtro Convênio no ERP.</li>
+          <li><b>O nome do arquivo é protocolo:</b> <code>CCCDDMSS.REM</code>; outubro, novembro e dezembro viram <code>O</code>, <code>N</code>, <code>D</code>.</li>
+          <li><b>Crédito em conta só para conta de 6 dígitos.</b> Conta Woop ou Plataforma só por PIX.</li>
+          <li><b>Retorno:</b> serviço 03 volta como 01; <code>AA</code> inclui arquivo duplicado.</li>
+        </ul>
+      </div>
+      <div class="ficha">
+        <div class="cab"><span class="cod">756</span><h2>Sicoob</h2></div>
+        <div class="fonte-b">Importação CNAB 240 – Pagamentos, v3.3 (folha tem manual próprio)</div>
+        <ul class="lista">
+          <li><b>Convênio</b> disponibilizado pelo internet banking após a adesão ao CNAB 240.</li>
+          <li><b>Tipo de inscrição</b> aceita 0, 1, 2, 3 (PIS/PASEP) e 9; NSA tem de ser crescente.</li>
+          <li><b>Layout aceita PIX e N</b> (DARF, GPS), mas o ERP não oferece para o Sicoob.</li>
+          <li><b>Assinatura:</b> <code>PD</code> = pendente no Sicoobnet; sem assinatura, volta <code>BF</code> = rejeitado.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: bancos/748-sicredi.md (linhas 170-321); bancos/756-sicoob.md (linhas 376-466, 1640-1792); manual do ERP v3.0, p. 10; comum/retorno-por-banco.md (PR 3).</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">4 · Os bancos</span><div class="selos"><span class="selo interno">Interno</span><span class="selo confirmar">⚠ fonte parcial</span></div></div>
+  <h1>Caixa e Credisis: o que se sabe e o que falta</h1>
+  <div class="corpo">
+    <div class="grade g2" style="gap:20px">
+      <div class="ficha">
+        <div class="cab"><span class="cod">104</span><h2>Caixa</h2><span class="selo pendente" style="margin-left:auto">PR 3</span></div>
+        <div class="fonte-b">Manual Operacional CNAB240 v021, 18/09/2018, cópia hospedada pela TOTVS. Não traz PIX</div>
+        <ul class="lista">
+          <li><b>33-52 é outro layout:</b> convênio (6), parâmetro de transmissão, ambiente <code>T</code>/<code>P</code>, versão.</li>
+          <li><b>Conta = operação (4) + número (8)</b> em 59-70.</li>
+          <li><b>Template:</b> o J-52 repete o pagador no sacador avalista. Pendência do desenvolvimento.</li>
+          <li><b>⚠ Retorno:</b> a config lê posições que o manual de 2018 marca como filler. Só um retorno real resolve.</li>
+        </ul>
+      </div>
+      <div class="ficha">
+        <div class="cab"><span class="cod">097</span><h2>Credisis</h2></div>
+        <div class="fonte-b">Sem manual. A única evidência é o template usado em produção</div>
+        <ul class="lista">
+          <li><b>FEBRABAN quase puro</b>, versão de layout <code>082</code>; convênio livre de 20 posições.</li>
+          <li><b>Sem PIX</b>, coerente com o ERP.</li>
+          <li><b>Não se sabe:</b> regra de formatação do convênio, códigos de retorno próprios, nome do arquivo, horário de corte.</li>
+          <li>Resposta honesta a qualquer dúvida fora do template: <b>falta o manual</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: bancos/104-caixa.md (versão do PR 3); bancos/097-credisis.md; INDICE.md.</span><span class="num"></span></div>
+</section>
+
+<!-- PARTE 5 · NO AGRIMANAGER -->
+
+<section class="slide separador">
+  <div class="n">05</div>
+  <h1>No AgriManager</h1>
+  <p class="sub">As rotinas, na ordem em que acontecem: preparar os títulos, gerar a remessa, importar o retorno, corrigir o que voltou e tirar comprovantes.</p>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">5 · No AgriManager</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>A jornada completa</h1>
+  <p class="sub">Dez passos, em três lugares. Os passos 4, 5 e 8 acontecem fora do ERP e dependem do canal que o banco oferece.</p>
+  <div class="corpo" style="margin-top:16px">
+<svg viewBox="0 0 1136 364" width="1136" height="364" font-size="12.5">
+<rect x="0" y="4" width="1136" height="110" rx="12" fill="#e3f1ea" fill-opacity=".55"/>
+<text x="16" y="64.0" font-size="14" font-weight="800" fill="#1d6b4f">No AgriManager</text>
+<rect x="0" y="122" width="1136" height="110" rx="12" fill="#fcf1d8" fill-opacity=".55"/>
+<text x="16" y="182.0" font-size="14" font-weight="800" fill="#8f5b00">Fora do ERP</text>
+<rect x="0" y="240" width="1136" height="110" rx="12" fill="#e4eef9" fill-opacity=".55"/>
+<text x="16" y="300.0" font-size="14" font-weight="800" fill="#0b5cad">No banco</text>
+<rect x="150" y="27.0" width="88" height="64" rx="10" fill="#fff" stroke="#1d6b4f" stroke-width="1.8"/>
+<circle cx="164" cy="27.0" r="11" fill="#1d6b4f"/><text x="164" y="31.0" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">1</text>
+<text x="194.0" y="59.0" text-anchor="middle" font-weight="700" fill="#1b1a17">Dados de</text><text x="194.0" y="76.0" text-anchor="middle" fill="#4a4740">pagamento</text>
+<rect x="248" y="27.0" width="88" height="64" rx="10" fill="#fff" stroke="#1d6b4f" stroke-width="1.8"/>
+<circle cx="262" cy="27.0" r="11" fill="#1d6b4f"/><text x="262" y="31.0" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">2</text>
+<text x="292.0" y="59.0" text-anchor="middle" font-weight="700" fill="#1b1a17">Liberar</text><text x="292.0" y="76.0" text-anchor="middle" fill="#4a4740">(se usa)</text>
+<rect x="346" y="27.0" width="88" height="64" rx="10" fill="#fff" stroke="#1d6b4f" stroke-width="1.8"/>
+<circle cx="360" cy="27.0" r="11" fill="#1d6b4f"/><text x="360" y="31.0" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">3</text>
+<text x="390.0" y="59.0" text-anchor="middle" font-weight="700" fill="#1b1a17">Gerar</text><text x="390.0" y="76.0" text-anchor="middle" fill="#4a4740">remessa</text>
+<rect x="444" y="145.0" width="88" height="64" rx="10" fill="#fff" stroke="#8f5b00" stroke-width="1.8"/>
+<circle cx="458" cy="145.0" r="11" fill="#8f5b00"/><text x="458" y="149.0" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">4</text>
+<text x="488.0" y="177.0" text-anchor="middle" font-weight="700" fill="#1b1a17">Salvar sem</text><text x="488.0" y="194.0" text-anchor="middle" fill="#4a4740">renomear</text>
+<rect x="542" y="145.0" width="88" height="64" rx="10" fill="#fff" stroke="#8f5b00" stroke-width="1.8"/>
+<circle cx="556" cy="145.0" r="11" fill="#8f5b00"/><text x="556" y="149.0" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">5</text>
+<text x="586.0" y="177.0" text-anchor="middle" font-weight="700" fill="#1b1a17">Enviar ao</text><text x="586.0" y="194.0" text-anchor="middle" fill="#4a4740">banco</text>
+<rect x="640" y="263.0" width="88" height="64" rx="10" fill="#fff" stroke="#0b5cad" stroke-width="1.8"/>
+<circle cx="654" cy="263.0" r="11" fill="#0b5cad"/><text x="654" y="267.0" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">6</text>
+<text x="684.0" y="295.0" text-anchor="middle" font-weight="700" fill="#1b1a17">Processar</text><text x="684.0" y="312.0" text-anchor="middle" fill="#4a4740">(prévia)</text>
+<rect x="738" y="263.0" width="88" height="64" rx="10" fill="#fff" stroke="#0b5cad" stroke-width="1.8"/>
+<circle cx="752" cy="263.0" r="11" fill="#0b5cad"/><text x="752" y="267.0" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">7</text>
+<text x="782.0" y="295.0" text-anchor="middle" font-weight="700" fill="#1b1a17">Pagar e</text><text x="782.0" y="312.0" text-anchor="middle" fill="#4a4740">retorno</text>
+<rect x="836" y="145.0" width="88" height="64" rx="10" fill="#fff" stroke="#8f5b00" stroke-width="1.8"/>
+<circle cx="850" cy="145.0" r="11" fill="#8f5b00"/><text x="850" y="149.0" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">8</text>
+<text x="880.0" y="177.0" text-anchor="middle" font-weight="700" fill="#1b1a17">Baixar o</text><text x="880.0" y="194.0" text-anchor="middle" fill="#4a4740">retorno</text>
+<rect x="934" y="27.0" width="88" height="64" rx="10" fill="#fff" stroke="#1d6b4f" stroke-width="1.8"/>
+<circle cx="948" cy="27.0" r="11" fill="#1d6b4f"/><text x="948" y="31.0" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">9</text>
+<text x="978.0" y="59.0" text-anchor="middle" font-weight="700" fill="#1b1a17">Importar e</text><text x="978.0" y="76.0" text-anchor="middle" fill="#4a4740">dar baixa</text>
+<rect x="1032" y="27.0" width="88" height="64" rx="10" fill="#fff" stroke="#1d6b4f" stroke-width="1.8"/>
+<circle cx="1046" cy="27.0" r="11" fill="#1d6b4f"/><text x="1046" y="31.0" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">10</text>
+<text x="1076.0" y="59.0" text-anchor="middle" font-weight="700" fill="#1b1a17">Tratar</text><text x="1076.0" y="76.0" text-anchor="middle" fill="#4a4740">pendências</text>
+<path d="M238 59.0 H246" stroke="#7a756a" stroke-width="2" marker-end="url(#seta-cinza)"/>
+<path d="M336 59.0 H344" stroke="#7a756a" stroke-width="2" marker-end="url(#seta-cinza)"/>
+<path d="M400.0 91.0 V118.0 H478.0 V142.0" fill="none" stroke="#7a756a" stroke-width="2" marker-end="url(#seta-cinza)"/>
+<path d="M532 177.0 H540" stroke="#7a756a" stroke-width="2" marker-end="url(#seta-cinza)"/>
+<path d="M596.0 209.0 V236.0 H674.0 V260.0" fill="none" stroke="#7a756a" stroke-width="2" marker-end="url(#seta-cinza)"/>
+<path d="M728 295.0 H736" stroke="#7a756a" stroke-width="2" marker-end="url(#seta-cinza)"/>
+<path d="M792.0 263.0 V236.0 H870.0 V212.0" fill="none" stroke="#7a756a" stroke-width="2" marker-end="url(#seta-cinza)"/>
+<path d="M890.0 145.0 V118.0 H968.0 V94.0" fill="none" stroke="#7a756a" stroke-width="2" marker-end="url(#seta-cinza)"/>
+<path d="M1022 59.0 H1030" stroke="#7a756a" stroke-width="2" marker-end="url(#seta-cinza)"/>
+</svg>
+
+  </div>
+  <div class="rodape"><span class="fonte">Fonte: manual do ERP v3.0, p. 2-21. O manual cita o internet banking para baixar os retornos (p. 12); o canal de envio varia por banco. Telas esquemáticas: as capturas reais entram na versão para clientes.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">5 · No AgriManager</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>Antes do primeiro arquivo</h1>
+  <p class="sub">O que precisa estar resolvido antes de gerar a primeira remessa em produção.</p>
+  <div class="corpo">
+    <div class="grade g2" style="gap:24px">
+      <div class="cartao">
+        <h2 style="margin-bottom:12px">Com o banco</h2>
+        <ul class="lista sim">
+          <li>Contratar o serviço de pagamento por arquivo e obter o <b>convênio</b>, quando o banco usa</li>
+          <li>Fazer a <b>homologação</b>: testar arquivos antes de produção</li>
+          <li>Perguntar o <b>horário limite</b> para enviar a remessa no dia, e se aceita envio à tarde</li>
+          <li>Perguntar o <b>prazo do retorno</b>: no mesmo dia ou no dia seguinte</li>
+          <li>Saber por qual <b>canal</b> enviar a remessa e baixar o retorno</li>
+        </ul>
+      </div>
+      <div class="cartao verde">
+        <h2 style="margin-bottom:12px">No AgriManager</h2>
+        <ul class="lista sim">
+          <li>Conta bancária configurada com a <b>estrutura do arquivo</b> do banco</li>
+          <li>Fornecedores com <b>contas bancárias</b> e <b>chaves PIX</b> cadastradas</li>
+          <li>Se a empresa usa <b>Liberação de Pagamentos</b>, quem libera e quando</li>
+          <li>Duas <b>pastas no computador</b>: uma para remessas geradas, outra para retornos baixados</li>
+        </ul>
+      </div>
+    </div>
+    <div class="aviso" style="margin-top:18px"><span class="ic">!</span><div>Horário limite e prazo de retorno <b>variam de banco para banco</b>. O manual do ERP manda combinar os dois com o banco antes de entrar em produção.</div></div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 6-7 (contas e chaves da pessoa), p. 9 (homologação e liberação), p. 10 (estrutura do arquivo), p. 12 (pastas).</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">5 · No AgriManager</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>Passo 1 · Informações de Pagamento</h1>
+  <p class="sub">Cada título precisa de três dados: <b>tipo de serviço</b>, <b>finalidade</b> e <b>conta corrente ou código de barras</b>. A combinação certa varia de banco para banco. A mesma tela abre por três caminhos:</p>
+  <div class="corpo" style="gap:16px;margin-top:20px">
+    <div class="cartao" style="padding:14px 18px">
+      <h3 style="margin-bottom:8px">Pelo documento</h3>
+      <div class="trilha"><span>Administrativo/Financeiro</span><i>›</i><span>Documentos</span><i>›</i><span>Movimento de Documentos</span><i>›</i><span>documento › Editar</span><i>›</i><span>Parcelas</span><i>›</i><span>botão direito na coluna Saldo</span><i>›</i><span class="fim">Informações de Pagamento</span></div>
+    </div>
+    <div class="cartao" style="padding:14px 18px">
+      <h3 style="margin-bottom:8px">Pelo título</h3>
+      <div class="trilha"><span>Administrativo/Financeiro</span><i>›</i><span>Financeiro</span><i>›</i><span>Movimentação de Títulos</span><i>›</i><span>Documento › Pagamentos</span><i>›</i><span>duplo clique no título</span><i>›</i><span>Parcelas › botão direito</span><i>›</i><span class="fim">Informações de Pagamento</span></div>
+    </div>
+    <div class="cartao" style="padding:14px 18px">
+      <h3 style="margin-bottom:8px">Na própria geração da remessa</h3>
+      <div class="trilha"><span>Financeiro</span><i>›</i><span>Bancos/Caixas</span><i>›</i><span>conta</span><i>›</i><span>Arquivo › Aviso › Avisos</span><i>›</i><span>Remessa/Retorno Bancário</span><i>›</i><span>Gerar Remessa por Arquivo de Configuração</span><i>›</i><span>botão direito no título</span><i>›</i><span class="fim">Informações de Pagamento</span></div>
+    </div>
+    <div class="nota-cli"><b>Dica:</b> o terceiro caminho é o mais prático para corrigir títulos que aparecem “em desacordo” na hora de gerar a remessa.</div>
+  </div>
+  <div class="rodape"><span class="fonte">Fonte: manual do ERP v3.0, p. 2-5.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">5 · No AgriManager</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>Qual modalidade escolher</h1>
+  <p class="sub">A modalidade de pagamento sai da pergunta “o que estou pagando?”.</p>
+  <div class="corpo" style="margin-top:14px">
+    <svg viewBox="0 0 1136 420" width="1136" height="420" font-size="14">
+      <rect x="0" y="170" width="200" height="80" rx="40" fill="#1b1a17"/>
+      <text x="100" y="205" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">O que estou</text>
+      <text x="100" y="227" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">pagando?</text>
+      <g fill="none" stroke-width="2.5">
+        <path d="M200 200 C 260 200, 260 66, 318 66" stroke="#0b5cad" marker-end="url(#seta)"/>
+        <path d="M200 210 H318" stroke="#1d6b4f" marker-end="url(#seta)"/>
+        <path d="M200 220 C 260 220, 260 354, 318 354" stroke="#8f5b00" marker-end="url(#seta)"/>
+      </g>
+      <g transform="translate(326 16)">
+        <rect width="300" height="100" rx="12" fill="#fff" stroke="#e4e0d6"/>
+        <text x="18" y="34" font-weight="800" font-size="15">Boleto, conta de consumo</text>
+        <text x="18" y="56" font-weight="800" font-size="15">ou tributo com barras</text>
+        <text x="18" y="82" fill="#4a4740" font-size="13">mesmo banco ou outros bancos</text>
+      </g>
+      <g transform="translate(326 160)">
+        <rect width="300" height="100" rx="12" fill="#fff" stroke="#e4e0d6"/>
+        <text x="18" y="34" font-weight="800" font-size="15">Transferência</text>
+        <text x="18" y="58" fill="#4a4740" font-size="13">TED, crédito em conta,</text>
+        <text x="18" y="78" fill="#4a4740" font-size="13">transferência entre contas, PIX</text>
+      </g>
+      <g transform="translate(326 304)">
+        <rect width="300" height="100" rx="12" fill="#fff" stroke="#e4e0d6"/>
+        <text x="18" y="34" font-weight="800" font-size="15">Tributo sem código</text>
+        <text x="18" y="56" font-weight="800" font-size="15">de barras</text>
+        <text x="18" y="82" fill="#4a4740" font-size="13">DARF, GPS, GARE SP, IPVA…</text>
+      </g>
+      <g stroke="#7a756a" stroke-width="2"><path d="M626 66 H680" marker-end="url(#seta-cinza)"/><path d="M626 210 H680" marker-end="url(#seta-cinza)"/><path d="M626 354 H680" marker-end="url(#seta-cinza)"/></g>
+      <g transform="translate(688 0)">
+        <rect width="448" height="132" rx="12" fill="#e4eef9" stroke="#0b5cad" stroke-width="1.5"/>
+        <text x="18" y="30" font-weight="800" font-size="16" fill="#0b5cad">1 · Código de Barras</text>
+        <text x="18" y="56" fill="#4a4740">Digitado ou lido com leitor óptico.</text>
+      </g>
+      <g transform="translate(688 144)">
+        <rect width="448" height="132" rx="12" fill="#e3f1ea" stroke="#1d6b4f" stroke-width="1.5"/>
+        <text x="18" y="30" font-weight="800" font-size="16" fill="#1d6b4f">2 · Conta Corrente</text>
+        <text x="18" y="56" fill="#4a4740">Mostra as contas cadastradas para a pessoa</text>
+        <text x="18" y="76" fill="#4a4740">do título. Para PIX, escolhe-se também a chave.</text>
+        <text x="18" y="108" fill="#4a4740" font-size="13">Sem conta cadastrada, não há o que escolher.</text>
+      </g>
+      <g transform="translate(688 288)">
+        <rect width="448" height="132" rx="12" fill="#fcf1d8" stroke="#8f5b00" stroke-width="1.5"/>
+        <text x="18" y="30" font-weight="800" font-size="16" fill="#8f5b00">3 · Tributo sem código de barras</text>
+        <text x="18" y="56" fill="#4a4740">Só habilita com <tspan font-weight="700" fill="#1b1a17">Forma de Pagamento = TRIBUTOS</tspan></text>
+        <text x="18" y="76" fill="#4a4740">na aba Parcelas. Escolhe-se Banco e Convênio</text>
+        <text x="18" y="96" fill="#4a4740">(o tributo). Bancos: só Banco do Brasil e Itaú.</text>
+      </g>
+    </svg>
+  </div>
+  <div class="rodape"><span class="fonte">Fonte: manual do ERP v3.0, p. 6-8.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">5 · No AgriManager</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>PIX no AgriManager</h1>
+  <div class="corpo" style="margin-top:14px">
+    <div class="grade" style="grid-template-columns: 1fr 1.15fr; gap:26px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="cartao verde" style="padding:16px 20px">
+          <h3>As regras</h3>
+          <ul class="lista" style="margin-top:6px">
+            <li style="font-size:15px">Finalidade <b>PIX Transferência</b> só com tipo de serviço <b>20</b> (fornecedor) ou <b>98</b> (diversos).</li>
+            <li style="font-size:15px">O <b>98</b> só vale no <b>Itaú</b>. Nos demais bancos, só o 20.</li>
+            <li style="font-size:15px">O campo <b>Chave PIX</b> só habilita com finalidade PIX e modalidade Conta Corrente. A chave principal vem pré-selecionada.</li>
+          </ul>
+        </div>
+        <div class="cartao" style="padding:16px 20px">
+          <h3>Em quais bancos</h3>
+          <p style="font-size:15px">Pelo manual do ERP (v3.0, 2024): <b>Itaú, Bradesco e Sicredi</b>.</p>
+          <p style="font-size:13.5px;margin-top:6px"><span class="selo confirmar" style="font-size:10.5px">⚠ A confirmar</span> A tabela de homologação do Banco do Brasil também lista PIX. Confirmar antes de informar ao cliente.</p>
+        </div>
+      </div>
+      <div>
+        <table class="tabela">
+          <tr><th>Tipo de chave</th><th>Como o ERP valida</th></tr>
+          <tr><td><b>Telefone</b></td><td>Começa com <code>+</code>, depois código do país, DDD e celular de 9 dígitos</td></tr>
+          <tr><td><b>E-mail</b></td><td>Precisa ter <code>@</code>; no máximo 77 caracteres</td></tr>
+          <tr><td><b>CPF</b></td><td>11 números com dígitos verificadores, sem ponto nem traço</td></tr>
+          <tr><td><b>CNPJ</b></td><td>14 números com dígitos verificadores, sem ponto nem traço</td></tr>
+          <tr><td><b>Aleatória</b></td><td>32 caracteres hexadecimais em 5 blocos, <b>com os traços</b> (36 no total)</td></tr>
+          <tr><td><b>Outros</b></td><td>Não aparece para seleção</td></tr>
+        </table>
+        <p style="font-size:13px;margin-top:10px;color:var(--tinta-3)">Exemplo de formato de chave aleatória: <span class="mono">xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 1 e 7; configs/servicos.js (finalidade 45 no BB).</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">5 · No AgriManager</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>Passos 2 e 3 · Liberar e gerar a remessa</h1>
+  <div class="corpo" style="margin-top:14px;gap:14px">
+    <div class="trilha"><span>Administrativo/Financeiro</span><i>›</i><span>Financeiro</span><i>›</i><span>Bancos/Caixas</span><i>›</i><span>Arquivo</span><i>›</i><span>Aviso</span><i>›</i><span>Avisos</span><i>›</i><span>Remessa/Retorno Bancário</span><i>›</i><span class="fim">Gerar Remessa por Arquivo de Configuração</span></div>
+    <div class="grade" style="grid-template-columns: 1fr 1.25fr; gap:22px">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="cartao ambar" style="padding:14px 18px">
+          <h3>Liberação de Pagamentos</h3>
+          <p style="font-size:14.5px">Se a empresa usa essa rotina, o título só aparece na remessa depois de liberado.</p>
+          <div class="trilha" style="margin-top:8px;font-size:12.5px"><span>Financeiro</span><i>›</i><span>Movimentação de Títulos</span><i>›</i><span>Documento</span><i>›</i><span class="fim">Liberação de Pagamentos</span></div>
+        </div>
+        <div class="cartao" style="padding:14px 18px">
+          <h3>Os filtros que mais importam</h3>
+          <ul class="lista" style="gap:5px;margin-top:4px">
+            <li style="font-size:14px"><b>Estrutura do arquivo:</b> qual banco/conta, quando há mais de um</li>
+            <li style="font-size:14px"><b>Convênio:</b> para bancos com um convênio por serviço, como o Sicredi</li>
+            <li style="font-size:14px"><b>Data:</b> agenda todos os títulos para a mesma data</li>
+            <li style="font-size:14px"><b>Títulos com informações de pagamento:</b> Todos, Sim ou Não</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cartao" style="padding:16px 20px">
+        <h3>“Visualizar títulos na estrutura selecionada”</h3>
+        <p style="font-size:14.5px;margin-bottom:10px">O filtro que separa o que está pronto do que precisa de ajuste.</p>
+        <svg viewBox="0 0 560 210" width="560" height="210" font-size="13.5">
+          <rect x="0" y="0" width="270" height="200" rx="12" fill="#e3f1ea" stroke="#1d6b4f"/>
+          <text x="18" y="32" font-size="18" font-weight="800" fill="#1d6b4f">Sim</text>
+          <text x="18" y="58" font-weight="700">Prontos para gerar</text>
+          <text x="18" y="82" fill="#4a4740">Tipo de serviço e finalidade</text>
+          <text x="18" y="102" fill="#4a4740">de acordo com o que o banco</text>
+          <text x="18" y="122" fill="#4a4740">exige.</text>
+          <text x="18" y="170" fill="#1d6b4f" font-weight="700">→ marcar e Gerar Remessa</text>
+          <rect x="290" y="0" width="270" height="200" rx="12" fill="#fbe5e6" stroke="#b3202c"/>
+          <text x="308" y="32" font-size="18" font-weight="800" fill="#b3202c">Não</text>
+          <text x="308" y="58" font-weight="700">Em desacordo</text>
+          <text x="308" y="82" fill="#4a4740">Combinação que o banco não</text>
+          <text x="308" y="102" fill="#4a4740">aceita. Precisam de ajuste</text>
+          <text x="308" y="122" fill="#4a4740">antes de gerar.</text>
+          <text x="308" y="170" fill="#b3202c" font-weight="700">→ corrigir as Informações</text>
+          <text x="308" y="188" fill="#b3202c" font-weight="700">de Pagamento</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fonte: manual do ERP v3.0, p. 9-11. Botão direito marca e desmarca todos; o sistema pede confirmação ao gerar.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">5 · No AgriManager</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>Passos 4 e 5 · Salvar e enviar o arquivo</h1>
+  <div class="corpo">
+    <div class="grade g2" style="gap:26px">
+      <div class="cartao vermelho" style="padding:22px 24px">
+        <h2 style="margin-bottom:10px">Não renomeie o arquivo</h2>
+        <p>O nome gerado é o filtro usado depois para <b>excluir</b> a remessa ou um título dela.</p>
+        <p style="margin-top:10px">No <b>Sicredi</b> há um motivo a mais: o nome do arquivo faz parte do protocolo de entrega ao banco.</p>
+      </div>
+      <div class="cartao" style="padding:22px 24px">
+        <h2 style="margin-bottom:14px">Organize em duas pastas</h2>
+        <svg viewBox="0 0 500 170" width="500" height="170" font-size="14">
+          <path d="M0 20 h80 l14 14 h146 v120 h-240 z" fill="#e3f1ea" stroke="#1d6b4f" stroke-width="1.5"/>
+          <text x="16" y="70" font-weight="800" fill="#1d6b4f" font-size="16">Remessas</text>
+          <text x="16" y="96" fill="#4a4740">geradas pelo ERP,</text>
+          <text x="16" y="116" fill="#4a4740">a enviar ao banco</text>
+          <path d="M260 20 h80 l14 14 h146 v120 h-240 z" fill="#e4eef9" stroke="#0b5cad" stroke-width="1.5"/>
+          <text x="276" y="70" font-weight="800" fill="#0b5cad" font-size="16">Retornos</text>
+          <text x="276" y="96" fill="#4a4740">baixados do banco,</text>
+          <text x="276" y="116" fill="#4a4740">a importar no ERP</text>
+        </svg>
+      </div>
+    </div>
+    <div class="cartao ambar" style="margin-top:20px;padding:16px 20px">
+      <h3>Enviar ao banco</h3>
+      <p style="font-size:15px">O envio acontece fora do ERP, pelo canal que o banco oferece. Cada banco tem o seu caminho e o seu horário limite: é o que se combina na homologação.</p>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 9 e 12; bancos/748-sicredi.md (nomenclatura, linhas 245-290).</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">5 · No AgriManager</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>Passos 8 e 9 · Importar o retorno e dar baixa</h1>
+  <div class="corpo" style="margin-top:14px;gap:16px">
+    <div class="trilha"><span>Financeiro</span><i>›</i><span>Bancos/Caixas</span><i>›</i><span>Arquivo › Aviso › Avisos</span><i>›</i><span>Remessa/Retorno Bancário</span><i>›</i><span class="fim">Importar Retorno de Remessa Bancária</span></div>
+    <div class="grade" style="grid-template-columns: 1fr 1.1fr; gap:24px; align-items:start">
+      <svg viewBox="0 0 500 330" width="500" height="330" font-size="14">
+        <g>
+          <circle cx="22" cy="30" r="18" fill="#1d6b4f"/><text x="22" y="35" text-anchor="middle" fill="#fff" font-weight="800">1</text>
+          <text x="54" y="26" font-weight="800">Selecionar a conta e o arquivo</text><text x="54" y="46" fill="#4a4740">conta bancária e diretório do retorno; Aplicar</text>
+          <path d="M22 50 v40" stroke="#c9c4b8" stroke-width="2"/>
+          <circle cx="22" cy="110" r="18" fill="#1d6b4f"/><text x="22" y="115" text-anchor="middle" fill="#fff" font-weight="800">2</text>
+          <text x="54" y="106" font-weight="800">Buscar Lançamentos</text><text x="54" y="126" fill="#4a4740">carrega processados e não processados</text>
+          <path d="M22 130 v40" stroke="#c9c4b8" stroke-width="2"/>
+          <circle cx="22" cy="190" r="18" fill="#1d6b4f"/><text x="22" y="195" text-anchor="middle" fill="#fff" font-weight="800">3</text>
+          <text x="54" y="186" font-weight="800">Realizar Baixa</text><text x="54" y="206" fill="#4a4740">liquida os documentos com ocorrência 00</text>
+          <path d="M22 210 v40" stroke="#c9c4b8" stroke-width="2"/>
+          <circle cx="22" cy="270" r="18" fill="#1d6b4f"/><text x="22" y="275" text-anchor="middle" fill="#fff" font-weight="800">4</text>
+          <text x="54" y="266" font-weight="800">Status do Processamento</text><text x="54" y="286" fill="#4a4740">conferir o que ficou pendente e imprimir</text><text x="54" y="306" fill="#4a4740">os comprovantes</text>
+        </g>
+      </svg>
+      <div>
+        <svg viewBox="0 0 560 300" width="560" height="300" font-size="13">
+          <rect x="0" y="0" width="560" height="300" rx="12" fill="#fff" stroke="#c9c4b8"/>
+          <rect x="0" y="0" width="560" height="34" rx="12" fill="#f3f0e8"/><rect x="0" y="22" width="560" height="12" fill="#f3f0e8"/>
+          <text x="16" y="22" font-weight="800">Status do Processamento</text><text x="544" y="22" text-anchor="end" fill="#7a756a" font-size="11.5">esquema, não é a tela real</text>
+          <text x="16" y="60" font-weight="800" fill="#1d6b4f">Registros processados</text>
+          <rect x="16" y="70" width="528" height="26" rx="5" fill="#e3f1ea"/><text x="28" y="88"><tspan class="mono" font-weight="700">00</tspan>  Crédito ou débito efetuado  →  liquidado</text>
+          <rect x="16" y="100" width="528" height="26" rx="5" fill="#e3f1ea"/><text x="28" y="118"><tspan class="mono" font-weight="700">00</tspan>  Crédito ou débito efetuado  →  liquidado</text>
+          <text x="16" y="156" font-weight="800" fill="#b3202c">Registros não processados</text>
+          <rect x="16" y="166" width="528" height="26" rx="5" fill="#e4eef9"/><text x="28" y="184"><tspan class="mono" font-weight="700">BD</tspan>  Inclusão efetuada com sucesso  →  nada a fazer</text>
+          <rect x="16" y="196" width="528" height="26" rx="5" fill="#fbe5e6"/><text x="28" y="214"><tspan class="mono" font-weight="700">AG</tspan>  Agência/conta/DV inválido  →  ajuste manual</text>
+          <rect x="16" y="226" width="528" height="26" rx="5" fill="#fbe5e6"/><text x="28" y="244"><tspan class="mono" font-weight="700">AP</tspan>  Data de lançamento inválida  →  ajuste manual</text>
+          <rect x="16" y="256" width="528" height="26" rx="5" fill="#fbe5e6"/><text x="28" y="274"><tspan class="mono" font-weight="700">AZ</tspan>  Código/nome do banco depositário  →  ajuste manual</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fonte: manual do ERP v3.0, p. 13-16 (exemplos de ocorrência e ação da p. 16).</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">5 · No AgriManager</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>Excluir uma remessa</h1>
+  <div class="corpo" style="margin-top:14px;gap:16px">
+    <div class="trilha"><span>Financeiro</span><i>›</i><span>Bancos/Caixas</span><i>›</i><span>Arquivo › Aviso › Avisos</span><i>›</i><span>Remessa/Retorno Bancário</span><i>›</i><span class="fim">Excluir Remessa de Pagamento</span></div>
+    <div class="grade g2" style="gap:22px">
+      <div class="cartao" style="padding:18px 22px">
+        <div class="selo interno" style="margin-bottom:10px">Cenário 1</div>
+        <h2 style="margin-bottom:8px">Faltou um título na remessa</h2>
+        <p style="font-size:15px">Exclui-se a <b>remessa inteira</b> e gera-se outra com todos os títulos.</p>
+      </div>
+      <div class="cartao" style="padding:18px 22px">
+        <div class="selo interno" style="margin-bottom:10px">Cenário 2</div>
+        <h2 style="margin-bottom:8px">Um título não foi pago</h2>
+        <p style="font-size:15px">Exclui-se <b>só aquele título</b> da remessa, para corrigir e incluir em outra, ou para dar baixa manual.</p>
+      </div>
+    </div>
+    <div class="grade g2" style="gap:22px">
+      <div class="aviso"><span class="ic">!</span><div><b>O arquivo no computador não some.</b> Excluir no ERP apaga só os registros do ERP. Apague o arquivo à mão, para não enviá-lo ao banco por engano.</div></div>
+      <p style="font-size:15px">A conta da remessa precisa estar selecionada e o filtro é o <b>nome do arquivo</b>. Se ele não estiver mais no disco, a <b>Relação de Remessa e Retorno</b> mostra o nome.</p>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fonte: manual do ERP v3.0, p. 2, 17 e 18.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">5 · No AgriManager</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>Relatórios e comprovantes</h1>
+  <div class="corpo">
+    <div class="grade g3" style="gap:18px">
+      <div class="cartao" style="display:flex;flex-direction:column;gap:8px">
+        <svg width="40" height="40" color="#0b5cad"><use href="#i-doc"/></svg>
+        <h2>Relação de Remessa e Retorno</h2>
+        <p style="font-size:15px">Remessas geradas por banco e conta, com a situação de cada uma. Serve também para achar o nome de um arquivo.</p>
+        <div class="trilha" style="font-size:12px;margin-top:auto"><span>Financeiro</span><i>›</i><span>Consultas/Relatórios</span><i>›</i><span class="fim">Relação de Remessa e Retorno</span></div>
+      </div>
+      <div class="cartao" style="display:flex;flex-direction:column;gap:8px">
+        <svg width="40" height="40" color="#5b3fa0"><use href="#i-doc"/></svg>
+        <h2>Análise da Remessa</h2>
+        <p style="font-size:15px">“Impressão da Remessa Bancária”: os títulos de uma remessa, com ocorrência, autenticação bancária e a ação que o ERP executou.</p>
+        <div class="trilha" style="font-size:12px;margin-top:auto"><span>mesma tela</span><i>›</i><span class="fim">botão Imprimir</span></div>
+      </div>
+      <div class="cartao verde" style="display:flex;flex-direction:column;gap:8px">
+        <svg width="40" height="40" color="#1d6b4f"><use href="#i-doc"/></svg>
+        <h2>Comprovantes</h2>
+        <p style="font-size:15px"><b>Na importação:</b> botão Imprimir do Status do Processamento, com a autenticação, quando o banco a envia.</p>
+        <p style="font-size:15px"><b>Depois:</b> Bancos/Caixas › Arquivo › Aviso › Imprimir › Comprovante de Pagamento - Remessa Bancária. Só títulos já baixados pelo retorno; preencher a Unidade de Negócio.</p>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fonte: manual do ERP v3.0, p. 18-21.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">5 · No AgriManager</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>O retorno chegou. E agora?</h1>
+  <p class="sub">Um roteiro para cada título que não foi liquidado sozinho.</p>
+  <div class="corpo" style="margin-top:12px">
+    <svg viewBox="0 0 1136 420" width="1136" height="420" font-size="13.5">
+      <rect x="0" y="170" width="190" height="80" rx="12" fill="#1b1a17"/>
+      <text x="95" y="204" text-anchor="middle" fill="#fff" font-weight="800" font-size="15">Título em</text>
+      <text x="95" y="224" text-anchor="middle" fill="#fff" font-weight="800" font-size="15">“não processados”</text>
+      <g fill="none" stroke-width="2.5">
+        <path d="M190 200 C 240 200, 240 60, 290 60" stroke="#0b5cad" marker-end="url(#seta)"/>
+        <path d="M190 210 H290" stroke="#5b3fa0" marker-end="url(#seta)"/>
+        <path d="M190 220 C 240 220, 240 360, 290 360" stroke="#b3202c" marker-end="url(#seta)"/>
+      </g>
+      <g transform="translate(298 20)">
+        <rect width="380" height="84" rx="12" fill="#e4eef9" stroke="#0b5cad" stroke-width="1.5"/>
+        <text x="18" y="30" font-weight="800" font-size="15">Ocorrência <tspan class="mono">BD</tspan> (aceito)</text>
+        <text x="18" y="54" fill="#4a4740">Veio na prévia. Nada a fazer: aguardar o</text>
+        <text x="18" y="72" fill="#4a4740">retorno com 00, que liquida o título.</text>
+      </g>
+      <g transform="translate(298 168)">
+        <rect width="380" height="84" rx="12" fill="#ece7f8" stroke="#5b3fa0" stroke-width="1.5"/>
+        <text x="18" y="30" font-weight="800" font-size="15">Código que você não reconhece</text>
+        <text x="18" y="54" fill="#4a4740">Alguns bancos têm tabela própria. Consultar</text>
+        <text x="18" y="72" fill="#4a4740">a do banco antes de concluir qualquer coisa.</text>
+      </g>
+      <g transform="translate(298 318)">
+        <rect width="380" height="84" rx="12" fill="#fbe5e6" stroke="#b3202c" stroke-width="1.5"/>
+        <text x="18" y="30" font-weight="800" font-size="15">Ocorrência de ajuste (AG, AP…)</text>
+        <text x="18" y="54" fill="#4a4740">Ler a observação e a ação sugerida na</text>
+        <text x="18" y="72" fill="#4a4740">tela Status do Processamento.</text>
+      </g>
+      <path d="M678 360 H740" stroke="#b3202c" stroke-width="2.5" marker-end="url(#seta)"/>
+      <g transform="translate(748 250)">
+        <rect width="388" height="170" rx="12" fill="#fff" stroke="#e4e0d6"/>
+        <text x="18" y="30" font-weight="800" font-size="15">Antes de corrigir: o valor saiu?</text>
+        <text x="18" y="58" fill="#4a4740"><tspan font-weight="800" fill="#1d6b4f">Saiu:</tspan> excluir o título da remessa e</text>
+        <text x="18" y="78" fill="#4a4740">liquidar manualmente. Não reenviar.</text>
+        <text x="18" y="108" fill="#4a4740"><tspan font-weight="800" fill="#b3202c">Não saiu:</tspan> corrigir documento ou cadastro,</text>
+        <text x="18" y="128" fill="#4a4740">excluir o título da remessa antiga e</text>
+        <text x="18" y="148" fill="#4a4740">incluir numa nova.</text>
+      </g>
+      <g transform="translate(748 20)">
+        <rect width="388" height="200" rx="12" fill="#f3f0e8" stroke="#e4e0d6"/>
+        <text x="18" y="30" font-weight="800" font-size="15">Causas frequentes</text>
+        <text x="18" y="58" fill="#4a4740"><tspan class="mono" font-weight="700" fill="#1b1a17">AG</tspan> agência, conta ou DV inválido</text>
+        <text x="18" y="82" fill="#4a4740"><tspan class="mono" font-weight="700" fill="#1b1a17">AP</tspan> data de pagamento inválida</text>
+        <text x="18" y="106" fill="#4a4740"><tspan class="mono" font-weight="700" fill="#1b1a17">AZ</tspan> banco do favorecido</text>
+        <text x="18" y="130" fill="#4a4740"><tspan class="mono" font-weight="700" fill="#1b1a17">01</tspan> saldo insuficiente na data</text>
+        <text x="18" y="154" fill="#4a4740"><tspan class="mono" font-weight="700" fill="#1b1a17">CA–CE</tspan> código de barras</text>
+        <text x="18" y="182" fill="#7a756a" font-size="12.5">Tabela FEBRABAN; Itaú e Santander têm a sua.</text>
+      </g>
+    </svg>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 15-17; FEBRABAN G059; comum/retorno-por-banco.md (PR 3).</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">5 · No AgriManager</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>Checklist de implantação</h1>
+  <div class="corpo">
+    <div class="grade g3" style="gap:18px">
+      <div class="cartao">
+        <h3 style="color:var(--azul);margin-bottom:10px">1 · Com o banco</h3>
+        <ul class="lista sim" style="gap:7px">
+          <li style="font-size:14.5px">Serviço contratado e convênio em mãos</li>
+          <li style="font-size:14.5px">Canal de envio e de retorno definido</li>
+          <li style="font-size:14.5px">Horário limite de envio anotado</li>
+          <li style="font-size:14.5px">Prazo do retorno anotado</li>
+          <li style="font-size:14.5px">Se há prévia, e quando chega</li>
+        </ul>
+      </div>
+      <div class="cartao">
+        <h3 style="color:var(--verde);margin-bottom:10px">2 · No AgriManager</h3>
+        <ul class="lista sim" style="gap:7px">
+          <li style="font-size:14.5px">Conta configurada com a estrutura do banco</li>
+          <li style="font-size:14.5px">Contas e chaves PIX dos fornecedores</li>
+          <li style="font-size:14.5px">Tipo de serviço e finalidade conferidos no quadro do banco</li>
+          <li style="font-size:14.5px">Liberação de pagamentos definida</li>
+          <li style="font-size:14.5px">Pastas de remessa e retorno criadas</li>
+        </ul>
+      </div>
+      <div class="cartao">
+        <h3 style="color:var(--ambar);margin-bottom:10px">3 · Primeiro ciclo</h3>
+        <ul class="lista sim" style="gap:7px">
+          <li style="font-size:14.5px">Remessa de teste aceita na homologação</li>
+          <li style="font-size:14.5px">Primeiro retorno importado</li>
+          <li style="font-size:14.5px">Baixa conferida contra o extrato</li>
+          <li style="font-size:14.5px">Comprovante impresso</li>
+          <li style="font-size:14.5px">Equipe sabe excluir uma remessa</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Consolidado das partes anteriores; manual do ERP v3.0, p. 9-21. “Se há prévia” é sugestão do material, não do manual.</span><span class="num"></span></div>
+</section>
+
+<!-- PARTE 6 · DÚVIDAS FREQUENTES -->
+
+<section class="slide separador">
+  <div class="n">06</div>
+  <h1>Dúvidas frequentes</h1>
+  <p class="sub">O que o cliente costuma perguntar depois de implantado: o arquivo, a prévia, os horários e as situações do dia a dia.</p>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">6 · Dúvidas frequentes</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>O que é esse tal de CNAB 240?</h1>
+  <div class="corpo" style="margin-top:16px">
+    <div class="grade" style="grid-template-columns: 1.1fr 1fr; gap:30px; align-items:start">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <p style="font-size:19px;line-height:1.5">É o <b>padrão de arquivo</b> que os bancos usam para receber pagamentos em lote, definido pela FEBRABAN. Cada linha do arquivo tem exatamente <b>240 caracteres</b>, e cada informação ocupa uma posição fixa.</p>
+        <p style="font-size:17px">O AgriManager gera o arquivo nesse padrão, já ajustado ao seu banco. Você não precisa saber as posições.</p>
+        <div class="cartao vermelho" style="padding:14px 18px">
+          <h3>Posso abrir ou editar o arquivo?</h3>
+          <p style="font-size:15px">Abrir, pode: é um arquivo de texto. <b>Editar, não.</b> Um caractere fora do lugar ou uma linha a mais faz os totais não baterem, e o banco recusa o lote inteiro. Para corrigir, exclua a remessa no ERP e gere de novo.</p>
+        </div>
+      </div>
+      <svg viewBox="0 0 470 300" width="470" height="300">
+        <rect x="0" y="0" width="470" height="300" rx="12" fill="#1b1a17"/>
+        <g class="mono" font-size="14" fill="#cfcac0">
+          <text x="18" y="38"><tspan fill="#7fb8f2">0010000</tspan><tspan fill="#fff">0</tspan>········· ··· </text>
+          <text x="18" y="70"><tspan fill="#7fb8f2">0010001</tspan><tspan fill="#fff">1</tspan>C2001 ··· </text>
+          <text x="18" y="102"><tspan fill="#7fb8f2">0010001</tspan><tspan fill="#fff">3</tspan>00001A ··· </text>
+          <text x="18" y="134"><tspan fill="#7fb8f2">0010001</tspan><tspan fill="#fff">3</tspan>00002B ··· </text>
+          <text x="18" y="166"><tspan fill="#7fb8f2">0010001</tspan><tspan fill="#fff">5</tspan>········· ··· </text>
+          <text x="18" y="198"><tspan fill="#7fb8f2">0019999</tspan><tspan fill="#fff">9</tspan>········· ··· </text>
+        </g>
+        <path d="M18 222 H452" stroke="#4a4740" stroke-width="1"/>
+        <text x="18" y="250" fill="#cfcac0" font-size="13">Começo de cada linha de uma remessa. Cada linha</text>
+        <text x="18" y="270" fill="#cfcac0" font-size="13">continua até a posição 240.</text>
+      </svg>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: FEBRABAN v10.11 (registros de 240 posições; hierarquia); comum/estrutura-do-arquivo.md (erros de contagem; ocorrência TA). Exemplo ilustrativo.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">6 · Dúvidas frequentes</span><div class="selos"><span class="selo cliente">Cliente</span><span class="selo confirmar">⚠ Validar por banco</span></div></div>
+  <h1>O que é a prévia, ou pré-retorno?</h1>
+  <p class="sub">Muitos bancos devolvem dois retornos para a mesma remessa: um logo depois de receber o arquivo e outro depois que o pagamento acontece.</p>
+  <div class="corpo" style="margin-top:14px">
+    <svg viewBox="0 0 1136 300" width="1136" height="300" font-size="14">
+      <line x1="40" y1="120" x2="1096" y2="120" stroke="#c9c4b8" stroke-width="4" stroke-linecap="round"/>
+      <g>
+        <circle cx="80" cy="120" r="16" fill="#8f5b00"/>
+        <text x="80" y="80" text-anchor="middle" font-weight="800">Envio</text>
+        <text x="80" y="160" text-anchor="middle" fill="#4a4740">empresa envia</text><text x="80" y="178" text-anchor="middle" fill="#4a4740">a remessa</text>
+      </g>
+      <g>
+        <rect x="250" y="94" width="260" height="52" rx="26" fill="#0b5cad"/>
+        <text x="380" y="126" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">Prévia</text>
+        <text x="380" y="70" text-anchor="middle" font-weight="700" fill="#0b5cad">logo após a validação</text>
+        <text x="380" y="172" text-anchor="middle" fill="#4a4740"><tspan class="mono" font-weight="700" fill="#1b1a17">BD</tspan> aceito ou agendado: nada a fazer</text>
+        <text x="380" y="194" text-anchor="middle" fill="#4a4740">rejeições de estrutura ou cadastro</text>
+        <text x="380" y="212" text-anchor="middle" fill="#4a4740">já podem aparecer aqui <tspan fill="#8f5b00" font-weight="700">⚠</tspan></text>
+      </g>
+      <g>
+        <circle cx="680" cy="120" r="16" fill="#5b3fa0"/>
+        <text x="680" y="80" text-anchor="middle" font-weight="800">Data do pagamento</text>
+        <text x="680" y="160" text-anchor="middle" fill="#4a4740">o banco debita</text><text x="680" y="178" text-anchor="middle" fill="#4a4740">e paga</text>
+      </g>
+      <g>
+        <rect x="830" y="94" width="260" height="52" rx="26" fill="#1d6b4f"/>
+        <text x="960" y="126" text-anchor="middle" fill="#fff" font-weight="800" font-size="16">Retorno final</text>
+        <text x="960" y="70" text-anchor="middle" font-weight="700" fill="#1d6b4f">depois do débito</text>
+        <text x="960" y="172" text-anchor="middle" fill="#4a4740"><tspan class="mono" font-weight="700" fill="#1b1a17">00</tspan> pago: o ERP liquida</text>
+        <text x="960" y="194" text-anchor="middle" fill="#4a4740">ou o motivo de não ter pago</text>
+      </g>
+      <text x="40" y="270" font-size="15" fill="#1b1a17"><tspan font-weight="800">Importe os dois no ERP.</tspan> A prévia não baixa nada: o título continua em aberto até chegar o retorno com <tspan class="mono" font-weight="700">00</tspan>.</text>
+    </svg>
+    <div class="aviso" style="margin-top:6px;font-size:14px"><span class="ic">⚠</span><div><b>A confirmar com cada banco:</b> se envia prévia, como a chama e quando ela chega. A base só confirma que o <code>BD</code> “vem geralmente na prévia” (manual do ERP) e que Itaú e Sicoob usam o <code>BD</code> para pagamento agendado. Que rejeições já venham na prévia é o comportamento comum, mas não está documentado aqui.</div></div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 15 (BD na prévia; só 00 liquida); comum/retorno-por-banco.md (PR 3): Itaú BD = agendado, Sicoob BD = inclusão agendada, Santander BD = agendado/aceito.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">6 · Dúvidas frequentes</span><div class="selos"><span class="selo cliente">Cliente</span><span class="selo confirmar">⚠ Falta levantar</span></div></div>
+  <h1>Em que horário o banco devolve o retorno?</h1>
+  <p class="sub"><b>Depende do banco e do contrato.</b> Não existe horário padrão. O manual do ERP manda combinar isso com o banco antes de entrar em produção.</p>
+  <div class="corpo" style="margin-top:16px">
+    <div class="grade" style="grid-template-columns: 1fr 1.35fr; gap:24px">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="cartao" style="padding:14px 18px">
+          <h3>Perguntas para o banco</h3>
+          <ul class="lista" style="gap:5px;margin-top:4px">
+            <li style="font-size:14.5px">Até que horas posso enviar a remessa para pagar no mesmo dia?</li>
+            <li style="font-size:14.5px">Aceita envio à tarde, ou só pela manhã?</li>
+            <li style="font-size:14.5px">O retorno sai no mesmo dia ou no dia seguinte?</li>
+            <li style="font-size:14.5px">Há prévia? Em quanto tempo depois do envio?</li>
+            <li style="font-size:14.5px">Um pagamento devolvido aparece em qual retorno?</li>
+          </ul>
+        </div>
+        <p style="font-size:14px"><b>O que já sabemos:</b> no Itaú, uma TED devolvida é informada no mesmo dia. No Sicredi, o nome do arquivo de retorno traz a hora em que foi gerado (<code>CCCDDMMhhmm.RET</code>).</p>
+      </div>
+      <div>
+        <table class="tabela compacta">
+          <tr><th>Banco</th><th>Limite de envio</th><th>Prévia</th><th>Retorno final</th></tr>
+          <tr><td><b>Banco do Brasil</b></td><td class="talvez-c">?</td><td class="talvez-c">?</td><td class="talvez-c">?</td></tr>
+          <tr><td><b>Santander</b></td><td class="talvez-c">?</td><td class="talvez-c">?</td><td class="talvez-c">?</td></tr>
+          <tr><td><b>Bradesco</b></td><td class="talvez-c">?</td><td class="talvez-c">?</td><td class="talvez-c">?</td></tr>
+          <tr><td><b>Itaú</b></td><td class="talvez-c">?</td><td class="talvez-c">?</td><td class="talvez-c">?</td></tr>
+          <tr><td><b>Sicredi</b></td><td class="talvez-c">?</td><td class="talvez-c">?</td><td class="talvez-c">?</td></tr>
+          <tr><td><b>Sicoob</b></td><td class="talvez-c">?</td><td class="talvez-c">?</td><td class="talvez-c">?</td></tr>
+          <tr><td><b>Caixa</b></td><td class="talvez-c">?</td><td class="talvez-c">?</td><td class="talvez-c">?</td></tr>
+          <tr><td><b>Credisis</b></td><td class="talvez-c">?</td><td class="talvez-c">?</td><td class="talvez-c">?</td></tr>
+        </table>
+        <p style="font-size:13px;margin-top:8px;color:var(--tinta-3)">Interno: tabela a preencher com a experiência do suporte ou com cada banco. Sem esses dados, a versão para clientes deve trazer só as perguntas.</p>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 9; comum/retorno-por-banco.md (Itaú, nota 8); bancos/748-sicredi.md (nomenclatura do retorno). Horários: não há fonte na base.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">6 · Dúvidas frequentes</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>No dia a dia</h1>
+  <div class="corpo" style="margin-top:16px">
+    <div class="grade g3" style="gap:14px">
+      <div class="qa"><h3>Posso renomear o arquivo da remessa?</h3><p>Não. O nome é o filtro para excluir a remessa depois e, no Sicredi, faz parte do protocolo com o banco.</p></div>
+      <div class="qa"><h3>Excluí a remessa no ERP. O arquivo some?</h3><p>Não. O ERP apaga só os registros dele. Apague o arquivo da pasta, para não enviá-lo por engano.</p></div>
+      <div class="qa"><h3>Posso enviar o mesmo arquivo de novo?</h3><p>Só depois de conferir no banco o que já foi processado, para não pagar duas vezes. O Sicredi, por exemplo, recusa movimento já processado.</p></div>
+      <div class="qa"><h3>Por que meu título não aparece para gerar a remessa?</h3><p>Em geral: ainda não foi liberado, está sem Informações de Pagamento, a combinação serviço + finalidade não serve para o banco, ou os filtros o deixaram de fora.</p></div>
+      <div class="qa"><h3>Quando o título é baixado no ERP?</h3><p>Quando o retorno traz <code>00</code> e você clica em Realizar Baixa. A prévia com <code>BD</code> não baixa nada.</p></div>
+      <div class="qa"><h3>Veio erro no retorno, mas o dinheiro saiu.</h3><p>Não reenvie. Exclua o título da remessa e faça a liquidação manual no ERP.</p></div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 2, 9-12, 15-17; bancos/748-sicredi.md (nomenclatura; AA inclui movimento já processado, em retorno-por-banco.md).</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">6 · Dúvidas frequentes</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>Sobre o que dá para pagar</h1>
+  <div class="corpo" style="margin-top:16px">
+    <div class="grade g3" style="gap:14px">
+      <div class="qa"><h3>Dá para pagar com PIX?</h3><p>Pelo manual do ERP, com Itaú, Bradesco e Sicredi. A chave precisa estar cadastrada na conta do fornecedor. <span class="talvez-c">⚠ BB a confirmar.</span></p></div>
+      <div class="qa"><h3>Dá para pagar DARF ou GPS sem código de barras?</h3><p>Sim, pelo Banco do Brasil e pelo Itaú. Com código de barras, funciona em todos os bancos.</p></div>
+      <div class="qa"><h3>Onde encontro o número do convênio?</h3><p>O banco fornece quando você contrata o serviço; não é o número da conta. No Sicoob, aparece no internet banking. O Itaú não usa convênio.</p></div>
+      <div class="qa"><h3>Posso agendar para uma data futura?</h3><p>Sim. O campo Data da geração da remessa agenda todos os títulos selecionados para a data informada.</p></div>
+      <div class="qa"><h3>Onde pego o comprovante?</h3><p>Na importação do retorno (botão Imprimir) ou depois, em Comprovante de Pagamento - Remessa Bancária. Depende de o banco enviar a autenticação.</p></div>
+      <div class="qa"><h3>Como informo um boleto?</h3><p>Na modalidade Código de Barras, digitando ou com leitor óptico. <span class="talvez-c">⚠ Se o campo aceita a linha digitável de 47 dígitos: a confirmar.</span></p></div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 1, 6-8, 10, 20-21; bancos/756-sicoob.md (linha 464); bancos/341-itau.md.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">6 · Dúvidas frequentes</span><div class="selos"><span class="selo interno">Interno · para decidir</span></div></div>
+  <h1>Outras perguntas que vão aparecer</h1>
+  <p class="sub">Sugestões para o FAQ final. Nenhuma tem resposta completa na base hoje.</p>
+  <div class="corpo" style="margin-top:14px">
+    <table class="tabela compacta">
+      <tr><th>Pergunta provável</th><th>O que já sabemos</th><th>O que falta</th></tr>
+      <tr><td><b>Alguém precisa autorizar no banco depois do envio?</b></td><td>Sicoob: <code>PD</code> pendente de assinatura no Sicoobnet; Santander: <code>B1</code> pendente de autorização</td><td>Regra de cada banco e contrato</td></tr>
+      <tr><td><b>Posso cancelar um pagamento já enviado?</b></td><td>O layout prevê exclusão (<code>BF</code> na FEBRABAN)</td><td>Se o ERP gera exclusão; prazo do banco</td></tr>
+      <tr><td><b>E se não houver saldo na data?</b></td><td>Retorno <code>01</code> (insuficiência de fundos) ou <code>HF</code></td><td>Se o banco tenta de novo ou cancela</td></tr>
+      <tr><td><b>Dá para pagar salários assim?</b></td><td>Serviço 30 está homologado em vários bancos; Santander e Sicoob têm manual de folha à parte</td><td>Escopo do ERP para folha</td></tr>
+      <tr><td><b>O envio pode ser automático, sem internet banking?</b></td><td>—</td><td>Canais de cada banco e suporte do ERP</td></tr>
+      <tr><td><b>O fornecedor recebe aviso do pagamento?</b></td><td>Existe o campo “aviso ao favorecido” no segmento A</td><td>Se o ERP preenche e se o banco envia</td></tr>
+      <tr><td><b>Quanto custa por pagamento?</b></td><td>Tarifa é do banco</td><td>Fora do escopo do material</td></tr>
+      <tr><td><b>Quanto tempo leva a homologação?</b></td><td>—</td><td>Experiência do suporte</td></tr>
+    </table>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: comum/retorno-por-banco.md (PR 3); FEBRABAN G059 e segmento A (campo 29.3A); configs/servicos.js; bancos/033 e 756.</span><span class="num"></span></div>
+</section>
+
+<!-- PARTE 7 · INTERNO -->
+
+<section class="slide separador interno">
+  <div class="n">07</div>
+  <h1>Interno</h1>
+  <p class="sub">As ferramentas deste projeto e tudo o que ainda precisa ser confirmado antes da versão para clientes.</p>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">7 · Interno</span><div class="selos"><span class="selo interno">Interno</span></div></div>
+  <h1>Onde cada ferramenta do projeto entra no ciclo</h1>
+  <p class="sub">Três peças, cada uma num ponto do ciclo. O formato <code>.srb</code> descreve um campo por linha e amarra tudo.</p>
+  <div class="corpo" style="margin-top:14px">
+    <svg viewBox="0 0 1136 330" width="1136" height="330" font-size="14">
+      <line x1="40" y1="70" x2="1096" y2="70" stroke="#e4e0d6" stroke-width="6" stroke-linecap="round"/>
+      <g font-weight="700" text-anchor="middle" font-size="13.5">
+        <circle cx="90" cy="70" r="14" fill="#1d6b4f"/><text x="90" y="38">configurar</text>
+        <circle cx="300" cy="70" r="14" fill="#1d6b4f"/><text x="300" y="38">gerar remessa</text>
+        <circle cx="510" cy="70" r="14" fill="#8f5b00"/><text x="510" y="38">enviar</text>
+        <circle cx="720" cy="70" r="14" fill="#0b5cad"/><text x="720" y="38">banco processa</text>
+        <circle cx="930" cy="70" r="14" fill="#0b5cad"/><text x="930" y="38">retorno</text>
+        <circle cx="1060" cy="70" r="14" fill="#1d6b4f"/><text x="1060" y="38">baixa</text>
+      </g>
+      <g stroke="#1b1a17" stroke-width="2" stroke-dasharray="4 4" fill="none"><path d="M195 70 V140"/><path d="M405 70 V105 H565 V140"/><path d="M995 70 V105 H941 V140"/></g>
+      <g transform="translate(40 140)">
+        <rect width="310" height="180" rx="14" fill="#fff" stroke="#1d6b4f" stroke-width="2"/>
+        <text x="18" y="32" font-size="17" font-weight="800">Preenchedor .srb</text>
+        <text x="18" y="58" fill="#4a4740">Pega o template do banco e preenche</text>
+        <text x="18" y="78" fill="#4a4740">os dados do cliente, gerando o</text>
+        <text x="18" y="98" fill="#4a4740">arquivo estrutural.</text>
+        <text x="18" y="132" font-size="13" fill="#7a756a">8 templates (os oito bancos)</text>
+        <text x="18" y="152" font-size="13" fill="#7a756a">Preenchedor_SRB.html + configs/</text>
+      </g>
+      <g transform="translate(250 140) translate(160 0)">
+        <rect width="310" height="180" rx="14" fill="#fff" stroke="#8f5b00" stroke-width="2"/>
+        <text x="18" y="32" font-size="17" font-weight="800">Validador</text>
+        <text x="18" y="58" fill="#4a4740">Recebe um arquivo pronto e aponta,</text>
+        <text x="18" y="78" fill="#4a4740">campo a campo, o que está fora do</text>
+        <text x="18" y="98" fill="#4a4740">layout. Descobre o banco pelo header.</text>
+        <text x="18" y="132" font-size="13" fill="#7a756a">6 módulos de regras; Caixa e</text>
+        <text x="18" y="152" font-size="13" fill="#7a756a">Credisis sem regras (falta manual)</text>
+      </g>
+      <g transform="translate(786 140)">
+        <rect width="310" height="180" rx="14" fill="#fff" stroke="#0b5cad" stroke-width="2"/>
+        <text x="18" y="32" font-size="17" font-weight="800">Analisador de Retorno</text>
+        <text x="18" y="58" fill="#4a4740">Lê o retorno e traduz as ocorrências</text>
+        <text x="18" y="78" fill="#4a4740">com a tabela de cada banco, não só</text>
+        <text x="18" y="98" fill="#4a4740">a da FEBRABAN.</text>
+        <text x="18" y="132" font-size="13" fill="#7a756a">Retorno_CNAB240.html +</text>
+        <text x="18" y="152" font-size="13" fill="#7a756a">configs/retorno-*.js</text>
+      </g>
+    </svg>
+  </div>
+  <div class="rodape"><span class="fonte">Fonte: projeto/como-o-sistema-funciona.md; comum/retorno-por-banco.md (PR 3).</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">7 · Interno</span><div class="selos"><span class="selo confirmar">⚠ Pendências</span></div></div>
+  <h1>O que precisa ser confirmado antes da versão para clientes</h1>
+  <div class="corpo" style="margin-top:14px">
+    <table class="tabela compacta" style="font-size:12.5px">
+      <tr><th style="width:28px">#</th><th>Ponto</th><th>Onde aparece</th><th>Como fechar</th></tr>
+      <tr><td>1</td><td><b>PIX no Banco do Brasil:</b> o manual do ERP v3.0 diz que não tem; a tabela de homologação lista a finalidade 45</td><td>Partes 4, 5, 6</td><td>Confirmar com a Aliare qual vale hoje</td></tr>
+      <tr><td>2</td><td><b>DOC</b> ainda listado no manual do ERP e nas tabelas, extinto desde 29/02/2024</td><td>Partes 1, 2</td><td>Tirar do material de cliente; avisar a Aliare</td></tr>
+      <tr><td>3</td><td><b>Prévia e horários</b> de cada banco: se existe, quando chega, horário limite</td><td>Parte 6</td><td>Levantar com o suporte ou com cada banco</td></tr>
+      <tr><td>4</td><td><b>Baixa só com 00:</b> códigos de “pago” de outros bancos (Itaú CP, Bradesco 5I, Santander 03) provavelmente não liquidam</td><td>Partes 3, 5</td><td>Testar com um retorno real de cada banco</td></tr>
+      <tr><td>5</td><td><b>Santander:</b> <code>0033</code> ou <code>033</code> no início do convênio</td><td>Partes 1, 4 · PR 2</td><td>Uma remessa Santander já aceita</td></tr>
+      <tr><td>6</td><td><b>Caixa:</b> posições do retorno que o manual de 2018 marca como filler</td><td>Parte 4 · PR 3</td><td>Um retorno real da Caixa ou manual mais novo</td></tr>
+      <tr><td>7</td><td><b>BB:</b> tabela própria de ocorrências de retorno</td><td>Parte 4</td><td>Planilha “Código Ocorrências de Retorno” com o BB</td></tr>
+      <tr><td>8</td><td><b>Itaú:</b> base usa o manual de 2020; validador segue a v086 (2024)</td><td>Parte 4</td><td>PDF da v086 fornecido pelo banco</td></tr>
+      <tr><td>9</td><td><b>Linha digitável:</b> o campo do ERP aceita os 47 dígitos ou só os 44?</td><td>Parte 6</td><td>Testar no ERP</td></tr>
+      <tr><td>10</td><td><b>Telas reais</b> do AgriManager para a Parte 5</td><td>Parte 5</td><td>PDF do manual da Aliare v3.0</td></tr>
+    </table>
+  </div>
+  <div class="rodape"><span class="fonte">Consolidado dos selos “⚠ A confirmar” e “Em revisão” deste material. PRs 2 e 3 ainda não incorporados ao main.</span><span class="num"></span></div>
 </section>
 
 </body>
