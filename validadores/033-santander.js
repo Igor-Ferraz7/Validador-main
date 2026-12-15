@@ -48,6 +48,20 @@ function dvInscr(v,ti){
   return '';
 }
 
+/* Código do Convênio (33–52), Nota G009: BBBBAAAACCCCCCCCCCCC =
+   banco "0033" (4) + agência sem DV (4) + convênio com zeros à esquerda (12).
+   A G009 escreve o banco como "033" num campo de 4; a leitura "0033" é a
+   coerente com o resto do layout, mas o manual não soletra — por isso só WARN.
+   A agência embutida é comparada com os 4 últimos dígitos da 53–57. */
+function chkConv(ln){
+  const cv=p(ln,33,52),ag=p(ln,53,57),ok=/^\d{20}$/.test(cv);
+  return [
+    {test:ok,sev:'ERROR',msg:`Deve ter 20 dígitos no formato BBBBAAAACCCCCCCCCCCC (0033 + agência 4 díg. + convênio 12 díg.), encontrado "${cv}"`},
+    {test:!ok||cv.slice(0,4)==='0033',sev:'WARN',msg:`Posições 33–36 deveriam ser o banco "0033", encontrado "${cv.slice(0,4)}"`},
+    {test:!ok||!/^\d{5}$/.test(ag)||cv.slice(4,8)===ag.slice(1),sev:'WARN',msg:`Agência embutida no convênio (37–40) "${cv.slice(4,8)}" não confere com a agência do campo 53–57 ("${ag}")`}
+  ];
+}
+
 /* CF = checkField */
 function CF(ctx,campo,ini,fim,ln,checks,esp,fix=null){
   const val=p(ln,ini,fim);let st='OK',det='',af=fix;
@@ -78,7 +92,7 @@ function vHA(ctx,ln){
     {test:!fmtInscr(ni,ti),sev:'ERROR',msg:`${fmtInscr(ni,ti)}. Encontrado "${ni}"`},
     {test:!dvInscr(ni,ti),sev:'WARN',msg:dvInscr(ni,ti)}
   ],'14 posições: CPF (dígitos) ou CNPJ numérico/alfanumérico, zeros à esquerda (G042)');
-  CF(ctx,'07.0 Código do Convênio no Banco (33–52)',33,52,ln,[{test:p(ln,33,52).trim().length>0,sev:'WARN',msg:'Código do convênio Santander não informado (pos 33-52). Formato: BBBBAAAACCCCCCCCCCCC'}],'033+Agência+Convênio (20 chars). Ex: 0330001000000001234567');
+  CF(ctx,'07.0 Código do Convênio no Banco (33–52)',33,52,ln,chkConv(ln),'0033 + Agência (4, sem DV) + Convênio (12, zeros à esquerda) = 20 dígitos (G009). Ex: 00330001000000001234');
   CF(ctx,'08.0 Agência Mantenedora da Conta (53–57)',53,57,ln,[{test:/^\d{5}$/.test(p(ln,53,57)),sev:'ERROR',msg:`Deve ser 5 dígitos, encontrado "${p(ln,53,57)}"`}],'5 dígitos numéricos');
   CF(ctx,'09.0 DV da Agência (58)',58,58,ln,[{test:p(ln,58,58).trim().length<=1,sev:'WARN',msg:'DV da agência: 1 char ou branco (opcional)'}],'1 char ou branco (opcional)');
   CF(ctx,'10.0 Conta Corrente (59–70)',59,70,ln,[{test:/^\d{12}$/.test(p(ln,59,70)),sev:'ERROR',msg:`Deve ter 12 dígitos, encontrado "${p(ln,59,70)}"`}],'12 dígitos numéricos (zeros à esquerda)');
@@ -133,7 +147,7 @@ function vHL(ctx,ln){
     {test:!fmtInscr(niE,tiE),sev:'ERROR',msg:`${fmtInscr(niE,tiE)}. Encontrado "${niE}"`},
     {test:!dvInscr(niE,tiE),sev:'WARN',msg:dvInscr(niE,tiE)}
   ],'14 posições: CPF (dígitos) ou CNPJ numérico/alfanumérico, zeros à esquerda (G042)');
-  CF(ctx,'11.1 Código do Convênio (33–52)',33,52,ln,[{test:p(ln,33,52).trim().length>0,sev:'WARN',msg:'Código do convênio não informado (pos.33-52)'}],'Código convênio Santander: BBBBAAAACCCCCCCCCCCC');
+  CF(ctx,'11.1 Código do Convênio (33–52)',33,52,ln,chkConv(ln),'0033 + Agência (4, sem DV) + Convênio (12, zeros à esquerda) = 20 dígitos (G009)');
   CF(ctx,'12.1 Agência Mantenedora (53–57)',53,57,ln,[{test:/^\d{5}$/.test(p(ln,53,57)),sev:'ERROR',msg:`Deve ser 5 dígitos, encontrado "${p(ln,53,57)}"`}],'5 dígitos numéricos');
   CF(ctx,'13.1 Conta Corrente (59–70)',59,70,ln,[{test:/^\d{12}$/.test(p(ln,59,70)),sev:'ERROR',msg:`Deve ter 12 dígitos, encontrado "${p(ln,59,70)}"`}],'12 dígitos numéricos');
   CF(ctx,'14.1 Nome da Empresa (73–102)',73,102,ln,[{test:p(ln,73,102).trim().length>0,sev:'ERROR',msg:'Nome da empresa obrigatório'}],'Alfanumérico, obrigatório');
