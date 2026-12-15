@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Integração Bancária a Pagar — material didático (rascunho)</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- Ícones reutilizáveis (vetor). Uso: <svg><use href="#i-banco"/></svg> -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-empresa" viewBox="0 0 48 48">
+      <path d="M8 42V12l14-6v36M22 42V18l18 6v18M4 42h40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M13 17h4M13 24h4M13 31h4M28 28h6M28 34h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-erp" viewBox="0 0 48 48">
+      <rect x="5" y="7" width="38" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M17 41h14M24 33v8M11 15h12M11 21h20M11 27h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-banco" viewBox="0 0 48 48">
+      <path d="M5 17L24 6l19 11z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M10 21v15M19 21v15M29 21v15M38 21v15M5 41h38" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-pessoa" viewBox="0 0 48 48">
+      <circle cx="24" cy="15" r="8" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M8 42c1-9 7-14 16-14s15 5 16 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-doc" viewBox="0 0 48 48">
+      <path d="M12 4h17l9 9v31H12z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M29 4v9h9M18 22h14M18 29h14M18 36h9" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="i-livro" viewBox="0 0 48 48">
+      <path d="M24 12c-5-4-12-5-18-4v30c6-1 13 0 18 4 5-4 12-5 18-4V8c-6-1-13 0-18 4zM24 12v30" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-teclado" viewBox="0 0 48 48">
+      <rect x="4" y="13" width="40" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M10 20h2M17 20h2M24 20h2M31 20h2M38 20h0M10 27h2M15 28h18M38 27h0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="context-stroke"/>
+    </marker>
+    <marker id="seta-cinza" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#7a756a"/>
+    </marker>
+  </defs>
+</svg>
+
+<!-- =====================================================================
+     ABERTURA
+     ===================================================================== -->
+
+<section class="slide capa">
+  <div>
+    <div class="selos" style="display:flex;gap:8px;margin-bottom:28px">
+      <span class="selo interno" style="background:#2c2a25;color:#d9d5cd">Rascunho interno · v0.1</span>
+    </div>
+    <h1>Integração Bancária a Pagar</h1>
+    <p class="sub">Do conceito ao dia a dia no AgriManager: o que é, como o arquivo CNAB 240 funciona, o que o banco devolve e as rotinas no ERP.</p>
+  </div>
+  <div class="meta">
+    <b>Escopo:</b> pagamentos (contas a pagar). Cobrança, extrato e conciliação ficam de fora.<br>
+    <b>Base:</b> docs/consulta do projeto Validador CNAB 240 · 15/12/2026
+  </div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">Antes de começar</span></div>
+  <h1>Como ler este material</h1>
+  <p class="sub">Este é um rascunho para revisão. Ele vai virar a documentação para clientes, então cada slide diz para quem serve e o quanto a informação está confirmada.</p>
+  <div class="corpo">
+    <div class="grade g2" style="gap:28px">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h2>Os selos</h2>
+        <div style="display:flex;gap:14px;align-items:flex-start"><span class="selo cliente">Cliente</span><p>Entra na documentação para clientes: o que é, como funciona, como usar no AgriManager.</p></div>
+        <div style="display:flex;gap:14px;align-items:flex-start"><span class="selo interno">Interno</span><p>Para a equipe: posições de campo, diferenças entre bancos, ferramentas do projeto.</p></div>
+        <div style="display:flex;gap:14px;align-items:flex-start"><span class="selo confirmar">⚠ A confirmar</span><p>Informação sem fonte primária completa, ou que depende de teste real. Não deve chegar ao cliente como fato.</p></div>
+        <div style="display:flex;gap:14px;align-items:flex-start"><span class="selo pendente">Em revisão</span><p>Vem de correções ainda não incorporadas à base principal.</p></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h2>De onde vem cada informação</h2>
+        <div class="cartao" style="padding:16px 20px">
+          <h3>Padrão FEBRABAN 240 posições</h3>
+          <p>Versão 10.11, de 31/07/2023. Define o esqueleto que todos os bancos seguem.</p>
+        </div>
+        <div class="cartao" style="padding:16px 20px">
+          <h3>Manuais de cada banco</h3>
+          <p>Banco do Brasil, Santander, Bradesco, Itaú, Sicredi, Sicoob. Caixa e Credisis têm fonte parcial.</p>
+        </div>
+        <div class="cartao" style="padding:16px 20px">
+          <h3>Manual do ERP AgriManager</h3>
+          <p>“Integração Bancária à Pagar”, Aliare, versão 3.0, aprovado em 05/08/2024.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes catalogadas em docs/consulta/INDICE.md</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">Antes de começar</span></div>
+  <h1>O caminho deste material</h1>
+  <p class="sub">Seis partes, do conceito à rotina. As partes 1 e 5 são a espinha da futura documentação para clientes.</p>
+  <div class="corpo" style="justify-content:center">
+    <svg viewBox="0 0 1136 330" width="1136" height="330">
+      <line x1="90" y1="80" x2="1046" y2="80" stroke="#e4e0d6" stroke-width="6" stroke-linecap="round"/>
+      <g font-size="15">
+        <!-- 1 -->
+        <circle cx="90" cy="80" r="34" fill="#1d6b4f"/><text x="90" y="88" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">1</text>
+        <text x="90" y="150" text-anchor="middle" font-weight="700" font-size="18" fill="#1b1a17">Fundamentos</text>
+        <text x="90" y="176" text-anchor="middle" fill="#4a4740">O que é e para</text><text x="90" y="196" text-anchor="middle" fill="#4a4740">que serve</text>
+        <!-- 2 -->
+        <circle cx="281" cy="80" r="34" fill="#1d6b4f" fill-opacity=".55"/><text x="281" y="88" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">2</text>
+        <text x="281" y="150" text-anchor="middle" font-weight="700" font-size="18" fill="#1b1a17">O arquivo</text>
+        <text x="281" y="176" text-anchor="middle" fill="#4a4740">Lotes, segmentos</text><text x="281" y="196" text-anchor="middle" fill="#4a4740">e códigos</text>
+        <!-- 3 -->
+        <circle cx="472" cy="80" r="34" fill="#1d6b4f" fill-opacity=".55"/><text x="472" y="88" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">3</text>
+        <text x="472" y="150" text-anchor="middle" font-weight="700" font-size="18" fill="#1b1a17">O retorno</text>
+        <text x="472" y="176" text-anchor="middle" fill="#4a4740">O que o banco</text><text x="472" y="196" text-anchor="middle" fill="#4a4740">responde</text>
+        <!-- 4 -->
+        <circle cx="663" cy="80" r="34" fill="#4a4740"/><text x="663" y="88" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">4</text>
+        <text x="663" y="150" text-anchor="middle" font-weight="700" font-size="18" fill="#1b1a17">Os bancos</text>
+        <text x="663" y="176" text-anchor="middle" fill="#4a4740">Onde cada um</text><text x="663" y="196" text-anchor="middle" fill="#4a4740">foge do padrão</text>
+        <!-- 5 -->
+        <circle cx="854" cy="80" r="34" fill="#1d6b4f"/><text x="854" y="88" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">5</text>
+        <text x="854" y="150" text-anchor="middle" font-weight="700" font-size="18" fill="#1b1a17">No AgriManager</text>
+        <text x="854" y="176" text-anchor="middle" fill="#4a4740">Rotinas, passo</text><text x="854" y="196" text-anchor="middle" fill="#4a4740">a passo</text>
+        <!-- 6 -->
+        <circle cx="1046" cy="80" r="34" fill="#4a4740"/><text x="1046" y="88" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">6</text>
+        <text x="1046" y="150" text-anchor="middle" font-weight="700" font-size="18" fill="#1b1a17">Interno</text>
+        <text x="1046" y="176" text-anchor="middle" fill="#4a4740">Ferramentas e</text><text x="1046" y="196" text-anchor="middle" fill="#4a4740">pendências</text>
+      </g>
+      <g transform="translate(300 262)" font-size="14" fill="#4a4740">
+        <circle cx="0" cy="0" r="9" fill="#1d6b4f"/><text x="18" y="5">Para clientes</text>
+        <circle cx="160" cy="0" r="9" fill="#1d6b4f" fill-opacity=".55"/><text x="178" y="5">Para clientes, em versão resumida</text>
+        <circle cx="440" cy="0" r="9" fill="#4a4740"/><text x="458" y="5">Só para a equipe</text>
+      </g>
+    </svg>
+  </div>
+  <div class="rodape"><span class="fonte"></span><span class="num"></span></div>
+</section>
+
+<!-- =====================================================================
+     PARTE 1 — FUNDAMENTOS
+     ===================================================================== -->
+
+<section class="slide separador">
+  <div class="n">01</div>
+  <h1>Fundamentos</h1>
+  <p class="sub">O que é integração bancária, quem participa e como um pagamento sai do ERP e volta como baixa.</p>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">1 · Fundamentos</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>O problema que a integração resolve</h1>
+  <p class="sub">Os mesmos pagamentos, feitos de dois jeitos.</p>
+  <div class="corpo">
+    <div class="grade g2" style="gap:28px">
+      <div class="cartao" style="padding:22px 24px">
+        <h2 style="color:var(--vermelho);margin-bottom:14px">Sem integração</h2>
+        <svg viewBox="0 0 520 300" width="520" height="300">
+          <g font-size="15" fill="#1b1a17">
+            <g transform="translate(0 0)">
+              <rect width="520" height="60" rx="10" fill="#fff" stroke="#e4e0d6"/>
+              <svg x="14" y="12" width="36" height="36" color="#b3202c"><use href="#i-teclado"/></svg>
+              <text x="64" y="27" font-weight="700">Digitar cada pagamento no banco</text>
+              <text x="64" y="47" fill="#4a4740" font-size="14">favorecido, conta, valor, data… um por um</text>
+            </g>
+            <g transform="translate(0 80)">
+              <rect width="520" height="60" rx="10" fill="#fff" stroke="#e4e0d6"/>
+              <svg x="14" y="12" width="36" height="36" color="#b3202c"><use href="#i-doc"/></svg>
+              <text x="64" y="27" font-weight="700">Conferir cada comprovante</text>
+              <text x="64" y="47" fill="#4a4740" font-size="14">e descobrir o que falhou olhando o extrato</text>
+            </g>
+            <g transform="translate(0 160)">
+              <rect width="520" height="60" rx="10" fill="#fff" stroke="#e4e0d6"/>
+              <svg x="14" y="12" width="36" height="36" color="#b3202c"><use href="#i-erp"/></svg>
+              <text x="64" y="27" font-weight="700">Voltar ao ERP e dar baixa à mão</text>
+              <text x="64" y="47" fill="#4a4740" font-size="14">título por título</text>
+            </g>
+            <text x="0" y="262" fill="#b3202c" font-weight="700" font-size="15">Cada pagamento é digitado duas vezes:</text>
+            <text x="0" y="284" fill="#4a4740" font-size="15">uma no banco, outra na baixa do ERP.</text>
+          </g>
+        </svg>
+      </div>
+      <div class="cartao verde" style="padding:22px 24px">
+        <h2 style="color:var(--verde);margin-bottom:14px">Com integração</h2>
+        <svg viewBox="0 0 520 300" width="520" height="300">
+          <g font-size="15" fill="#1b1a17">
+            <g transform="translate(0 0)">
+              <rect width="520" height="60" rx="10" fill="#fff" stroke="#bfdccd"/>
+              <svg x="14" y="12" width="36" height="36" color="#1d6b4f"><use href="#i-erp"/></svg>
+              <text x="64" y="27" font-weight="700">O título já tem os dados de pagamento</text>
+              <text x="64" y="47" fill="#4a4740" font-size="14">informados uma vez, no próprio ERP</text>
+            </g>
+            <g transform="translate(0 80)">
+              <rect width="520" height="60" rx="10" fill="#fff" stroke="#bfdccd"/>
+              <svg x="14" y="12" width="36" height="36" color="#0b5cad"><use href="#i-doc"/></svg>
+              <text x="64" y="27" font-weight="700">O ERP gera um arquivo com todos</text>
+              <text x="64" y="47" fill="#4a4740" font-size="14">a remessa, enviada ao banco de uma vez</text>
+            </g>
+            <g transform="translate(0 160)">
+              <rect width="520" height="60" rx="10" fill="#fff" stroke="#bfdccd"/>
+              <svg x="14" y="12" width="36" height="36" color="#0b5cad"><use href="#i-banco"/></svg>
+              <text x="64" y="27" font-weight="700">O banco devolve um arquivo de retorno</text>
+              <text x="64" y="47" fill="#4a4740" font-size="14">e o ERP dá baixa nos pagamentos efetivados</text>
+            </g>
+            <text x="0" y="262" fill="#1d6b4f" font-weight="700" font-size="15">Os dados são informados uma vez;</text>
+            <text x="0" y="284" fill="#4a4740" font-size="15">o resultado de cada título volta para o ERP.</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fonte: manual do ERP AgriManager v3.0, p. 1 (ciclo remessa, processamento, retorno e baixa automática).</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">1 · Fundamentos</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>O que é integração bancária a pagar</h1>
+  <p class="sub">A FEBRABAN chama de <b>intercâmbio de informações entre banco e empresas</b>. No mercado, “pagamento por arquivo eletrônico”. Cada banco dá um nome comercial diferente ao produto.</p>
+  <div class="corpo">
+    <div class="grade g2" style="gap:28px">
+      <div class="cartao verde">
+        <h2 style="margin-bottom:14px">O que cobre</h2>
+        <ul class="lista sim">
+          <li><b>Transferências:</b> crédito em conta, TED e PIX</li>
+          <li><b>Boletos</b> do mesmo banco e de outros bancos</li>
+          <li><b>Contas de consumo e tributos com código de barras</b> (água, energia, telefonia…)</li>
+          <li><b>Tributos sem código de barras</b> (DARF, GPS…), só em alguns bancos</li>
+        </ul>
+      </div>
+      <div class="cartao">
+        <h2 style="margin-bottom:14px">O que este material não cobre</h2>
+        <ul class="lista nao">
+          <li><b>Cobrança:</b> emitir boletos para receber de clientes</li>
+          <li><b>Extrato e conciliação</b> bancária</li>
+          <li><b>Débito automático</b> e consignado</li>
+          <li><b>Tarifas, horários de corte e prazos</b>: são combinados com cada banco</li>
+        </ul>
+      </div>
+    </div>
+    <div class="aviso" style="margin-top:22px">
+      <span class="ic">!</span>
+      <div><b>E o DOC?</b> O manual do ERP (ago/2024) e as tabelas dos bancos ainda listam DOC, mas os bancos encerraram DOC e TEC em <b>29/02/2024</b>. Na documentação para clientes, o DOC deve sair ou aparecer como descontinuado.</div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 1; docs/consulta/INDICE.md (escopo). Fim do DOC: comunicado FEBRABAN noticiado em 29/02/2024 (InfoMoney, Diário do Comércio).</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">1 · Fundamentos</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>Quem é quem</h1>
+  <p class="sub">Cinco participantes. A FEBRABAN define as regras e o favorecido só recebe o dinheiro; a conversa acontece entre empresa, ERP e banco.</p>
+  <div class="corpo" style="justify-content:center">
+    <svg viewBox="0 0 1136 440" width="1136" height="440">
+      <!-- regras -->
+      <g>
+        <rect x="380" y="0" width="376" height="74" rx="12" fill="#f3f0e8" stroke="#e4e0d6"/>
+        <svg x="398" y="15" width="44" height="44" color="#4a4740"><use href="#i-livro"/></svg>
+        <text x="456" y="32" font-size="18" font-weight="700" fill="#1b1a17">FEBRABAN</text>
+        <text x="456" y="55" font-size="14" fill="#4a4740">Define o padrão do arquivo: CNAB 240</text>
+      </g>
+      <path d="M568 74 V128" stroke="#7a756a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#seta-cinza)"/>
+      <text x="580" y="106" font-size="13" fill="#7a756a">cada banco adapta e publica o seu manual</text>
+
+      <!-- empresa -->
+      <g>
+        <rect x="0" y="150" width="250" height="150" rx="14" fill="#e3f1ea" stroke="#bfdccd"/>
+        <svg x="20" y="168" width="44" height="44" color="#1d6b4f"><use href="#i-empresa"/></svg>
+        <text x="20" y="238" font-size="19" font-weight="700" fill="#1b1a17">Empresa</text>
+        <text x="20" y="262" font-size="14" fill="#4a4740">Quem paga. Usa o ERP</text>
+        <text x="20" y="282" font-size="14" fill="#4a4740">e tem conta no banco.</text>
+      </g>
+      <!-- erp -->
+      <g>
+        <rect x="320" y="150" width="250" height="150" rx="14" fill="#fff" stroke="#1d6b4f" stroke-width="2"/>
+        <svg x="340" y="168" width="44" height="44" color="#1d6b4f"><use href="#i-erp"/></svg>
+        <text x="340" y="238" font-size="19" font-weight="700" fill="#1b1a17">ERP AgriManager</text>
+        <text x="340" y="262" font-size="14" fill="#4a4740">Gera a remessa e</text>
+        <text x="340" y="282" font-size="14" fill="#4a4740">importa o retorno.</text>
+      </g>
+      <!-- banco -->
+      <g>
+        <rect x="640" y="150" width="250" height="150" rx="14" fill="#e4eef9" stroke="#c3d6ee"/>
+        <svg x="660" y="168" width="44" height="44" color="#0b5cad"><use href="#i-banco"/></svg>
+        <text x="660" y="238" font-size="19" font-weight="700" fill="#1b1a17">Banco da empresa</text>
+        <text x="660" y="262" font-size="14" fill="#4a4740">Valida, debita a conta</text>
+        <text x="660" y="282" font-size="14" fill="#4a4740">e devolve o resultado.</text>
+      </g>
+      <!-- favorecido -->
+      <g>
+        <rect x="960" y="150" width="176" height="150" rx="14" fill="#ece7f8" stroke="#d3c8ef"/>
+        <svg x="980" y="168" width="44" height="44" color="#5b3fa0"><use href="#i-pessoa"/></svg>
+        <text x="980" y="238" font-size="19" font-weight="700" fill="#1b1a17">Favorecido</text>
+        <text x="980" y="262" font-size="14" fill="#4a4740">Fornecedor, órgão</text>
+        <text x="980" y="282" font-size="14" fill="#4a4740">ou concessionária.</text>
+      </g>
+
+      <!-- setas -->
+      <path d="M250 205 H312" stroke="#1d6b4f" stroke-width="2.5" marker-end="url(#seta)"/>
+      <path d="M570 200 H632" stroke="#0b5cad" stroke-width="2.5" marker-end="url(#seta)"/>
+      <path d="M640 250 H578" stroke="#0b5cad" stroke-width="2.5" marker-end="url(#seta)"/>
+      <path d="M890 225 H952" stroke="#5b3fa0" stroke-width="2.5" marker-end="url(#seta)"/>
+
+      <g font-size="14" font-weight="600">
+        <text x="125" y="340" text-anchor="middle" fill="#1d6b4f">cadastra títulos e</text>
+        <text x="125" y="360" text-anchor="middle" fill="#1d6b4f">dados de pagamento</text>
+        <text x="605" y="340" text-anchor="middle" fill="#0b5cad">remessa →</text>
+        <text x="605" y="360" text-anchor="middle" fill="#0b5cad">← retorno</text>
+        <text x="1048" y="340" text-anchor="middle" fill="#5b3fa0">recebe por TED, PIX,</text>
+        <text x="1048" y="360" text-anchor="middle" fill="#5b3fa0">boleto ou guia</text>
+      </g>
+      <text x="568" y="420" text-anchor="middle" font-size="14" fill="#7a756a">A remessa e o retorno são os dois únicos arquivos da conversa: um vai, o outro volta.</text>
+    </svg>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 1; padrão FEBRABAN v10.11.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">1 · Fundamentos</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>O ciclo de um pagamento</h1>
+  <div class="corpo" style="justify-content:center;margin-top:8px">
+    <svg viewBox="0 0 1136 500" width="1136" height="500">
+      <ellipse cx="568" cy="250" rx="360" ry="190" fill="none" stroke="#e4e0d6" stroke-width="2"/>
+      <g stroke-width="3" fill="none">
+        <path d="M685.2 70.4 A360 190 0 0 1 804.2 106.6" stroke="#1d6b4f" marker-end="url(#seta)"/>
+        <path d="M921.4 213.7 A360 190 0 0 1 921.4 286.3" stroke="#8f5b00" marker-end="url(#seta)"/>
+        <path d="M804.2 393.4 A360 190 0 0 1 685.2 429.6" stroke="#0b5cad" marker-end="url(#seta)"/>
+        <path d="M450.8 429.6 A360 190 0 0 1 331.8 393.4" stroke="#0b5cad" marker-end="url(#seta)"/>
+        <path d="M214.6 286.3 A360 190 0 0 1 214.6 213.7" stroke="#1d6b4f" marker-end="url(#seta)"/>
+        <path d="M331.8 106.6 A360 190 0 0 1 450.8 70.4" stroke="#1d6b4f" marker-end="url(#seta)"/>
+      </g>
+
+      <!-- nós: 220x84 centrados -->
+      <g font-size="14" fill="#4a4740">
+        <g transform="translate(458 18)">
+          <rect width="220" height="84" rx="12" fill="#e3f1ea" stroke="#1d6b4f" stroke-width="1.5"/>
+          <text x="16" y="28" font-size="16" font-weight="700" fill="#1b1a17">1 · Preparar os títulos</text>
+          <text x="16" y="50">Informações de Pagamento:</text>
+          <text x="16" y="69">serviço, finalidade, conta</text>
+        </g>
+        <g transform="translate(770 113)">
+          <rect width="220" height="84" rx="12" fill="#e3f1ea" stroke="#1d6b4f" stroke-width="1.5"/>
+          <text x="16" y="28" font-size="16" font-weight="700" fill="#1b1a17">2 · Gerar a remessa</text>
+          <text x="16" y="50">O ERP monta o arquivo</text>
+          <text x="16" y="69">com os títulos prontos</text>
+        </g>
+        <g transform="translate(770 303)">
+          <rect width="220" height="84" rx="12" fill="#fcf1d8" stroke="#8f5b00" stroke-width="1.5"/>
+          <text x="16" y="28" font-size="16" font-weight="700" fill="#1b1a17">3 · Enviar ao banco</text>
+          <text x="16" y="50">A empresa envia o arquivo</text>
+          <text x="16" y="69">pelo canal do banco</text>
+        </g>
+        <g transform="translate(458 398)">
+          <rect width="220" height="84" rx="12" fill="#e4eef9" stroke="#0b5cad" stroke-width="1.5"/>
+          <text x="16" y="28" font-size="16" font-weight="700" fill="#1b1a17">4 · Processar</text>
+          <text x="16" y="50">O banco valida cada título</text>
+          <text x="16" y="69">e debita a conta</text>
+        </g>
+        <g transform="translate(146 303)">
+          <rect width="220" height="84" rx="12" fill="#e4eef9" stroke="#0b5cad" stroke-width="1.5"/>
+          <text x="16" y="28" font-size="16" font-weight="700" fill="#1b1a17">5 · Devolver o retorno</text>
+          <text x="16" y="50">Uma ocorrência por título.</text>
+          <text x="16" y="69">Pode vir antes uma prévia</text>
+        </g>
+        <g transform="translate(146 113)">
+          <rect width="220" height="84" rx="12" fill="#e3f1ea" stroke="#1d6b4f" stroke-width="1.5"/>
+          <text x="16" y="28" font-size="16" font-weight="700" fill="#1b1a17">6 · Importar e baixar</text>
+          <text x="16" y="50">O ERP liquida os títulos</text>
+          <text x="16" y="69">pagos (ocorrência 00)</text>
+        </g>
+      </g>
+
+      <!-- centro -->
+      <g text-anchor="middle">
+        <text x="568" y="208" font-size="22" font-weight="800" fill="#1b1a17">Remessa vai,</text>
+        <text x="568" y="236" font-size="22" font-weight="800" fill="#1b1a17">retorno volta</text>
+        <g font-size="13" fill="#4a4740" text-anchor="start">
+          <rect x="470" y="262" width="12" height="12" rx="3" fill="#1d6b4f"/><text x="490" y="273">no ERP</text>
+          <rect x="470" y="284" width="12" height="12" rx="3" fill="#8f5b00"/><text x="490" y="295">fora do ERP, pela empresa</text>
+          <rect x="470" y="306" width="12" height="12" rx="3" fill="#0b5cad"/><text x="490" y="317">no banco</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 1, 2-8, 10-16. O canal de envio varia por banco; o manual do ERP cita o internet banking para baixar os retornos (p. 12).</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">1 · Fundamentos</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>CNAB 240 em uma frase</h1>
+  <p class="sub">Um arquivo de texto em que <b>cada linha tem exatamente 240 caracteres</b> e <b>cada informação mora numa posição fixa</b>. Não há rótulos nem separadores: o banco sabe o que é cada trecho porque o manual diz.</p>
+  <div class="corpo">
+    <div class="grade" style="grid-template-columns: 640px 1fr; gap:36px; align-items:start">
+      <svg viewBox="0 0 640 330" width="640" height="330">
+        <!-- régua -->
+        <g class="mono" font-size="12" fill="#7a756a" text-anchor="middle">
+          <text x="40" y="14">1</text><text x="88" y="14">3</text><text x="112" y="14">4</text><text x="184" y="14">7</text>
+          <text x="208" y="14" fill="#0b5cad" font-weight="700">8</text><text x="232" y="14">9</text><text x="352" y="14">14</text>
+          <text x="420" y="14">…</text><text x="600" y="14">240</text>
+        </g>
+        <rect x="196" y="22" width="24" height="230" rx="4" fill="#e4eef9"/>
+        <g class="mono" font-size="20" fill="#1b1a17" letter-spacing="12">
+          <!-- cada caractere ocupa 24px, começando em x=40 (centro) -->
+          <text y="50"><tspan x="28">001</tspan><tspan x="100" fill="#7a756a">0000</tspan><tspan x="196" fill="#0b5cad" font-weight="700">0</tspan><tspan x="220" fill="#c9c4b8">······</tspan><tspan x="412" fill="#c9c4b8">…</tspan></text>
+          <text y="88"><tspan x="28">001</tspan><tspan x="100" fill="#7a756a">0001</tspan><tspan x="196" fill="#0b5cad" font-weight="700">1</tspan><tspan x="220">C2001</tspan><tspan x="412" fill="#c9c4b8">…</tspan></text>
+          <text y="126"><tspan x="28">001</tspan><tspan x="100" fill="#7a756a">0001</tspan><tspan x="196" fill="#0b5cad" font-weight="700">3</tspan><tspan x="220" fill="#7a756a">00001</tspan><tspan x="340" font-weight="700">A</tspan><tspan x="412" fill="#c9c4b8">…</tspan></text>
+          <text y="164"><tspan x="28">001</tspan><tspan x="100" fill="#7a756a">0001</tspan><tspan x="196" fill="#0b5cad" font-weight="700">3</tspan><tspan x="220" fill="#7a756a">00002</tspan><tspan x="340" font-weight="700">B</tspan><tspan x="412" fill="#c9c4b8">…</tspan></text>
+          <text y="202"><tspan x="28">001</tspan><tspan x="100" fill="#7a756a">0001</tspan><tspan x="196" fill="#0b5cad" font-weight="700">5</tspan><tspan x="220" fill="#c9c4b8">······</tspan><tspan x="412" fill="#c9c4b8">…</tspan></text>
+          <text y="240"><tspan x="28">001</tspan><tspan x="100" fill="#7a756a">9999</tspan><tspan x="196" fill="#0b5cad" font-weight="700">9</tspan><tspan x="220" fill="#c9c4b8">······</tspan><tspan x="412" fill="#c9c4b8">…</tspan></text>
+        </g>
+        <g font-size="13" fill="#4a4740">
+          <text x="440" y="50">header do arquivo</text>
+          <text x="440" y="88">header do lote</text>
+          <text x="440" y="126">detalhe, segmento A</text>
+          <text x="440" y="164">detalhe, segmento B</text>
+          <text x="440" y="202">trailer do lote</text>
+          <text x="440" y="240">trailer do arquivo</text>
+        </g>
+        <!-- chaves -->
+        <g font-size="13" font-weight="600">
+          <path d="M28 268 v8 h72 v-8" fill="none" stroke="#1b1a17" stroke-width="1.5"/><text x="64" y="296" text-anchor="middle" fill="#1b1a17">banco</text>
+          <path d="M100 268 v8 h96 v-8" fill="none" stroke="#7a756a" stroke-width="1.5"/><text x="148" y="296" text-anchor="middle" fill="#7a756a">lote</text>
+          <path d="M196 268 v8 h24 v-8" fill="none" stroke="#0b5cad" stroke-width="1.5"/><text x="208" y="296" text-anchor="middle" fill="#0b5cad">tipo</text>
+          <text x="28" y="322" font-weight="400" fill="#7a756a" font-size="12.5">Só as 14 primeiras posições aparecem. Pontos = brancos.</text>
+        </g>
+      </svg>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="cartao" style="padding:16px 20px">
+          <h3>A posição 8 diz o que é a linha</h3>
+          <p><code>0</code> header do arquivo · <code>1</code> header do lote · <code>3</code> detalhe · <code>5</code> trailer do lote · <code>9</code> trailer do arquivo</p>
+        </div>
+        <div class="cartao" style="padding:16px 20px">
+          <h3>Valores sem vírgula</h3>
+          <p>R$ 1.500,00 no campo de 15 posições vira <code>000000000150000</code>: os dois últimos dígitos são os centavos.</p>
+        </div>
+        <div class="cartao" style="padding:16px 20px">
+          <h3>Datas sem barra</h3>
+          <p>15/12/2026 vira <code>15122026</code> (dia, mês, ano).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fonte: FEBRABAN v10.11 — hierarquia (linhas 464-493), header de arquivo e de lote, segmento A (valor 120-134, formato 13,2; data DDMMAAAA). Exemplo ilustrativo com banco 001, serviço 20 e forma 01.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">1 · Fundamentos</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>Um padrão, oito sotaques</h1>
+  <p class="sub">A FEBRABAN define o esqueleto; cada banco adapta trechos, homologa só parte das opções e pode mudar o sentido dos códigos de retorno. Exemplo: as posições 33 a 52, do <b>código do convênio</b>.</p>
+  <div class="corpo">
+    <svg viewBox="0 0 1136 312" width="1136" height="312">
+      <!-- 20 células de 40px, começando em x=230 -->
+      <g class="mono" font-size="11" fill="#7a756a" text-anchor="middle">
+        <text x="250" y="14">33</text><text x="410" y="14">37</text><text x="570" y="14">41</text><text x="610" y="14">42</text><text x="770" y="14">46</text><text x="970" y="14">51</text><text x="1010" y="14">52</text>
+      </g>
+      <g font-size="13.5" font-weight="600">
+        <!-- FEBRABAN -->
+        <text x="0" y="50" font-size="16" font-weight="700" fill="#1b1a17">FEBRABAN</text>
+        <rect x="230" y="26" width="800" height="40" rx="6" fill="#f3f0e8" stroke="#c9c4b8"/>
+        <text x="630" y="51" text-anchor="middle" fill="#4a4740">código do convênio · 20 posições, livre para cada banco</text>
+        <!-- BB -->
+        <text x="0" y="110" font-size="16" font-weight="700" fill="#1b1a17">Banco do Brasil</text>
+        <rect x="230" y="86" width="360" height="40" rx="6" fill="#e3f1ea" stroke="#1d6b4f"/><text x="410" y="111" text-anchor="middle" fill="#1d6b4f">nº do convênio de pagamento (9)</text>
+        <rect x="590" y="86" width="160" height="40" rx="6" fill="#fff" stroke="#1d6b4f"/><text x="670" y="111" text-anchor="middle" class="mono" fill="#1b1a17">0126</text>
+        <rect x="750" y="86" width="200" height="40" rx="6" fill="#f3f0e8" stroke="#c9c4b8"/><text x="850" y="111" text-anchor="middle" fill="#7a756a">reservado</text>
+        <rect x="950" y="86" width="80" height="40" rx="6" fill="#fff" stroke="#1d6b4f"/><text x="990" y="111" text-anchor="middle" fill="#1b1a17" font-size="12">TS teste</text>
+        <!-- Santander -->
+        <text x="0" y="170" font-size="16" font-weight="700" fill="#1b1a17">Santander</text>
+        <rect x="230" y="146" width="160" height="40" rx="6" fill="#fff" stroke="#0b5cad"/><text x="310" y="171" text-anchor="middle" fill="#0b5cad">banco (4)</text>
+        <rect x="390" y="146" width="160" height="40" rx="6" fill="#e4eef9" stroke="#0b5cad"/><text x="470" y="171" text-anchor="middle" fill="#0b5cad">agência (4)</text>
+        <rect x="550" y="146" width="480" height="40" rx="6" fill="#e4eef9" stroke="#0b5cad"/><text x="790" y="171" text-anchor="middle" fill="#0b5cad">nº do convênio (12), zeros à esquerda</text>
+        <!-- Sicredi -->
+        <text x="0" y="230" font-size="16" font-weight="700" fill="#1b1a17">Sicredi</text>
+        <rect x="230" y="206" width="160" height="40" rx="6" fill="#ece7f8" stroke="#5b3fa0"/><text x="310" y="231" text-anchor="middle" fill="#5b3fa0">convênio (4)</text>
+        <rect x="390" y="206" width="640" height="40" rx="6" fill="#f3f0e8" stroke="#c9c4b8"/><text x="710" y="231" text-anchor="middle" fill="#7a756a">brancos</text>
+        <!-- Itaú -->
+        <text x="0" y="290" font-size="16" font-weight="700" fill="#1b1a17">Itaú</text>
+        <rect x="230" y="266" width="800" height="40" rx="6" fill="#f3f0e8" stroke="#c9c4b8"/><text x="630" y="291" text-anchor="middle" fill="#7a756a">brancos · o Itaú não usa convênio</text>
+      </g>
+    </svg>
+    <div class="grade g3" style="margin-top:10px;gap:18px">
+      <p style="font-size:15px"><b>Bradesco, Sicoob e Credisis</b> usam as 20 posições como campo livre, como na FEBRABAN.</p>
+      <p style="font-size:15px"><b>Caixa</b> usa a faixa para outro layout (convênio, ambiente e versão). Detalhe na parte 4.</p>
+      <p style="font-size:15px"><b>Para o cliente:</b> o convênio é um código que o banco atribui ao contrato do serviço. Não é o número da conta.</p>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: docs/consulta/bancos — BB (convênio BB1-BB4), Santander (nota G009), Sicredi (linhas 321 e 400), Itaú (manual SISPAG), Bradesco (G007), Sicoob (linha 464), Credisis e Caixa (template).</span><span class="num"></span></div>
+</section>
+
+</body>
+</html>
