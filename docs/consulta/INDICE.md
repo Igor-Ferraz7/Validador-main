@@ -25,9 +25,10 @@ B ou o `BBBB` do convênio Santander.
 | Banco | Fonte | Confiança |
 |---|---|---|
 | Banco do Brasil, Santander, Bradesco, Itaú, Sicredi, Sicoob | Manual oficial em `docs/cnab/` | **Alta** — citação direta |
+| Caixa | Manual da Caixa de 2018 (v021), cópia hospedada pela TOTVS; sem PIX | **Média-alta** — ver aviso no topo da página |
 | FEBRABAN | Manual oficial v10.11 | **Alta** |
 | ERP Agrimanager | PDF do fornecedor, v3.0 de 05/08/2024 | **Alta** |
-| **Caixa, Credisis** | **Só o template real** — não há manual | **Parcial** — ver aviso no topo de cada página |
+| **Credisis** | **Só o template real** — não há manual | **Parcial** — ver aviso no topo da página |
 
 > O Itaú tem uma ressalva: o validador foi baseado na v086 (02/2024), mas o
 > único manual em domínio oficial é o de out/2020.
@@ -46,6 +47,7 @@ B ou o `BBBB` do convênio Santander.
 | [comum/segmento-n-e-o.md](comum/segmento-n-e-o.md) | Tributos com e sem código de barras; os oito sub-layouts N1–N8 |
 | [comum/tabelas-tipos-servico-e-formas.md](comum/tabelas-tipos-servico-e-formas.md) | Tipo de serviço, tipo de operação, forma de lançamento; câmara centralizadora |
 | [comum/tabelas-codigos-de-retorno.md](comum/tabelas-codigos-de-retorno.md) | Os códigos de ocorrência (G059) que o banco devolve |
+| [comum/retorno-por-banco.md](comum/retorno-por-banco.md) | Onde cada banco foge da G059 — Itaú e Santander com tabela própria, `BF` invertido no Sicoob, `ZA` com dois sentidos |
 
 ### Por banco — onde cada um foge do padrão
 
@@ -54,7 +56,7 @@ B ou o `BBBB` do convênio Santander.
 | [bancos/001-banco-do-brasil.md](bancos/001-banco-do-brasil.md) | Convênio dividido em BB1/BB2/BB3/BB4; FGTS pelo segmento J |
 | [bancos/033-santander.md](bancos/033-santander.md) | Convênio composto com a agência dentro; PIX `45` × `47` exige segmentos diferentes |
 | [bancos/097-credisis.md](bancos/097-credisis.md) | ⚠️ sem manual; FEBRABAN quase puro, versão `082` |
-| [bancos/104-caixa.md](bancos/104-caixa.md) | ⚠️ sem manual; operação + conta; campo de ambiente |
+| [bancos/104-caixa.md](bancos/104-caixa.md) | Manual de 2018, sem PIX; convênio de 6 posições; compromisso no lote; operação + conta |
 | [bancos/237-bradesco.md](bancos/237-bradesco.md) | Convênio livre; forma `99` cadastro de favorecidos; CEP de 8 posições |
 | [bancos/341-itau.md](bancos/341-itau.md) | Não usa convênio; versão do layout em 015-017; FGTS pelo segmento N |
 | [bancos/748-sicredi.md](bancos/748-sicredi.md) | Convênio de 4 posições; nome do arquivo é protocolo; conta Woop só por PIX |
@@ -74,7 +76,8 @@ B ou o `BBBB` do convênio Santander.
 - "Tem código de convênio no banco X?" → o arquivo do banco
 - "Em que posição fica o campo Y?" → a camada comum, depois o banco
 - "Que formas de lançamento o banco X aceita?" → o arquivo do banco
-- "O que significa a ocorrência AG no retorno?" → tabelas de códigos
+- "O que significa a ocorrência AG no retorno?" → retorno por banco, depois
+  tabelas de códigos
 - "Por que o arquivo foi rejeitado inteiro?" → erros de contagem em
   estrutura-do-arquivo
 - "Como gero a remessa no ERP?" → o arquivo do ERP
@@ -84,8 +87,8 @@ B ou o `BBBB` do convênio Santander.
 - Taxas, tarifas e condições comerciais.
 - Horário de corte e tempo de retorno de cada banco — o próprio manual do ERP
   manda **combinar isso com o banco** na homologação.
-- Qualquer particularidade de **Caixa** ou **Credisis** que não esteja visível
-  no template.
+- Qualquer particularidade da **Credisis** que não esteja visível no template.
+- PIX na **Caixa**: o manual disponível (2018) não traz.
 - Cobrança, extrato, conciliação, débito automático e consignado: esta base
   cobre **pagamentos**.
 

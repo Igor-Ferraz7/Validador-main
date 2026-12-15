@@ -163,6 +163,14 @@ Lançamentos** — carregam os títulos processados e os não processados. (p. 1
 As demais são **ocorrências de atenção**: exigem ajustar o documento ou o
 cadastro da pessoa. (p. 15)
 
+> **O manual do ERP descreve a tabela FEBRABAN.** Em alguns bancos os códigos
+> mudam: no Itaú, `BD` é *pagamento agendado* e um pagamento feito pode voltar
+> como `CP` ou `EM`, não `00`; no Sicoob, `BF` é *rejeitado por pendência de
+> assinatura* e `PD` é *pendente de assinatura*; no Santander, `ZA` e `Z0`-`Z9`
+> são devoluções. Como o ERP só baixa o `00`, esses casos ficam em "não
+> processados" e pedem conferência no banco. Detalhes em
+> [`../comum/retorno-por-banco.md`](../comum/retorno-por-banco.md).
+
 > **Armadilha que o próprio manual aponta:** o banco pode devolver uma
 > ocorrência de ajuste **e mesmo assim ter debitado o valor**. Antes de
 > reenviar, confira no gerenciador financeiro do banco se o valor saiu. Se

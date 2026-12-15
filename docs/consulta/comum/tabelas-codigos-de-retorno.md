@@ -6,6 +6,10 @@ header de lote, do trailer de lote e de todos os segmentos de detalhe.
 **Fonte:** *Padrão FEBRABAN 240 Posições* v10.11 de 31/07/2023, descrição de
 campo G059 (linhas 8642-8875 do `.txt`).
 
+> **⚠️ Esta é a tabela da FEBRABAN. Itaú e Santander usam tabela própria, e
+> o Sicoob redefine `BF` (vira *rejeitado* por falta de assinatura).** Antes
+> de interpretar um código, veja [retorno-por-banco.md](retorno-por-banco.md).
+
 > **Cabem até 5 ocorrências simultâneas** no mesmo campo, cada uma com dois
 > caracteres. Ler só os dois primeiros e parar é um erro clássico: um título
 > pode voltar com `AGAP` — agência inválida **e** data inválida.
@@ -22,7 +26,7 @@ campo G059 (linhas 8642-8875 do `.txt`).
 | `02` | Crédito ou Débito Cancelado pelo Pagador/Credor |
 | `03` | Débito Autorizado pela Agência – Efetuado |
 | `BE` | Alteração Efetuada com Sucesso |
-| `BF` | Exclusão Efetuada com Sucesso |
+| `BF` | Exclusão Efetuada com Sucesso — **no Sicoob, é o contrário: rejeitado por pendência de assinatura** |
 
 No ERP Agrimanager, só o `00` liquida o documento. O `BD` costuma vir na
 prévia e não exige ação — detalhes em

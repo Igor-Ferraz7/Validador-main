@@ -19,7 +19,7 @@ um, no máximo dois.
 | **Boleto**, código de barras, linha digitável, sacador avalista, pagador/beneficiário | `docs/consulta/comum/segmento-j-e-j52.md` |
 | **Tributos**, DARF, GPS, GARE, IPVA, DPVAT, FGTS, concessionárias, código de barras de tributo | `docs/consulta/comum/segmento-n-e-o.md` |
 | **Tipo de serviço**, forma de lançamento, tipo de operação, finalidade de TED, câmara centralizadora | `docs/consulta/comum/tabelas-tipos-servico-e-formas.md` |
-| Um **código de retorno** (`00`, `BD`, `AG`, `AF`, `TA`…), o que o banco respondeu, por que não baixou | `docs/consulta/comum/tabelas-codigos-de-retorno.md` |
+| Um **código de retorno** (`00`, `BD`, `AG`, `AF`, `TA`…), o que o banco respondeu, por que não baixou | `docs/consulta/comum/retorno-por-banco.md` **primeiro** (o banco pode usar tabela própria), depois `docs/consulta/comum/tabelas-codigos-de-retorno.md` |
 | **ERP Agrimanager**: gerar/excluir/importar remessa, informações de pagamento, liberação, comprovantes, relatórios | `docs/consulta/erp/agrimanager-integracao-bancaria.md` |
 | Formato **`.srb`**, tokens `<Campo_InsertIA>`, colunas do template, trava de dados de cliente, scripts | `docs/consulta/projeto/como-o-sistema-funciona.md` |
 | Não está claro em qual cai | `docs/consulta/INDICE.md` |
@@ -38,10 +38,11 @@ um só.
 2. **Respeite os avisos.** Onde a página marca ambiguidade, incerteza ou
    divergência entre manual e implementação, **repasse isso ao usuário** em
    vez de escolher um lado em silêncio.
-3. **Caixa (104) e Credisis (097) não têm manual.** O que existe vem do
-   template real. Se a pergunta for além do que o template mostra, a resposta
-   é "não sei, falta o manual" — nunca complete com o padrão FEBRABAN como se
-   fosse o do banco.
+3. **Credisis (097) não tem manual; o da Caixa (104) é de 2018.** Na
+   Credisis, o que existe vem do template real: se a pergunta for além dele,
+   a resposta é "não sei, falta o manual". Na Caixa, o manual não traz PIX
+   nem os campos que o template usa em 80-92 e 189-202. Nunca complete com o
+   padrão FEBRABAN como se fosse o do banco.
 4. **Se a base não cobre, diga.** Não invente posição, código nem domínio. As
    saídas possíveis:
    - a resposta está no manual mas não na base → abrir o `.txt` em
@@ -49,7 +50,8 @@ um só.
      base**;
    - a pergunta é "o que implementamos está certo?" → é trabalho da skill
      **`auditar-cnab`**, não desta;
-   - não há manual (Caixa, Credisis) → dizer que falta a fonte.
+   - não há manual (Credisis) ou o manual não cobre (PIX na Caixa) → dizer
+     que falta a fonte.
 
 ## Não faça
 

@@ -53,6 +53,25 @@ window.CNAB_DOCS = {
       ]
     },
     {
+      "codigo": "104",
+      "nome": "Caixa Econômica Federal",
+      "pasta": "104-caixa",
+      "validador": null,
+      "baseDoValidador": "",
+      "documentos": [
+        {
+          "titulo": "Intercâmbio de Informações entre Bancos e Empresas – CNAB240 – Manual Operacional (Pagamento de Salários, Fornecedores, Autopagamento e Débito Automático)",
+          "versao": "37.270 v021",
+          "data": "2018-09-18",
+          "arquivo": "caixa-cnab240-manual-operacional-v021.pdf",
+          "url": "https://tdn.totvs.com/download/attachments/560649302/Layout-Pagamento-Caixa.pdf?api=v2",
+          "bytes": 0,
+          "sha256": "",
+          "observacao": "Documento da Caixa, mas a cópia é hospedada pela TOTVS, não pelo site da Caixa. Não traz PIX. bytes/sha256 a preencher na primeira execução de tools/baixar-docs.ps1."
+        }
+      ]
+    },
+    {
       "codigo": "237",
       "nome": "Bradesco",
       "pasta": "237-bradesco",
