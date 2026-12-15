@@ -230,29 +230,53 @@ def modelo4():
     o.append(legenda(CAMPOS_A, x0 + 30 * cw + 28, 150, colunas=1, larg=0, passo=21.5, fs=11.5, mostrar_pos=True))
     return o, 'Casas grandes, numeradas uma a uma', 'O arquivo em barras (uma por linha, cinza onde há caractere) e a linha do segmento A em 8 fileiras de 30 casas grandes, cada uma com o seu número. A contagem fica fácil de seguir: cada fileira termina em 30, 60, 90…'
 
+ANOT_A = [  # (a, b, fileira, texto, leitura)
+    (1, 13, 0, 'controle', 'banco 001, lote 1, tipo 3'), (14, 14, 0, 'segm.', 'A'), (18, 20, 0, 'câmara', '018 = TED'),
+    (21, 43, 0, 'conta do favorecido', '237 · 01234-5 · 56789-0'), (44, 60, 0, 'nome do favorecido →', 'continua'),
+    (61, 73, 1, '← nome', 'fim do nome'), (74, 93, 1, 'seu número', 'NF12345'), (94, 101, 1, 'data', '15/12/2026'),
+    (102, 119, 1, 'moeda', 'BRL, zeros'),
+    (121, 134, 2, '← valor (começa na 120)', 'R$ 1.500,00'), (135, 177, 2, 'o banco preenche no retorno', 'nosso número, data e valor reais'),
+    (181, 217, 3, 'outras informações', 'livre'), (218, 230, 3, 'finalidade', 'brancos aqui'),
+    (231, 240, 3, 'ocorrências', 'vem no retorno'),
+]
+
+def anotacoes(anot, campos, x0, y0, cw, ch, gap, fs=11):
+    o = []
+    for a, b, r, t, l in anot:
+        y = y0 + r * (ch + gap) + ch + 6
+        xa = x0 + ((a - 1) % 60) * cw; xb = x0 + ((b - 1) % 60 + 1) * cw - 1.4
+        cor = cor_de(campos, a)
+        cor = '#7a756a' if cor in CLAROS else cor
+        o.append(f'<path d="M{xa+1:.1f} {y} v5 h{xb-xa-2:.1f} v-5" fill="none" stroke="{cor}" stroke-width="1.4"/>')
+        xm = (xa + xb) / 2
+        o.append(f'<text x="{xm:.1f}" y="{y+19}" text-anchor="middle" font-size="{fs}" font-weight="800" fill="{cor}">{t}</text>')
+        o.append(f'<text x="{xm:.1f}" y="{y+33}" text-anchor="middle" font-size="{fs-0.5}" fill="#4a4740">{l}</text>')
+    return '\n'.join(o)
+
 def mesclado():
     o = []
-    # esquerda: o arquivo (modelo 3)
-    o.append('<text x="0" y="12" font-size="12" font-weight="800" fill="#7a756a">O ARQUIVO · 6 LINHAS</text>')
-    tipos = [('0', 'header do arquivo', '#0b5cad'), ('1', 'header do lote', '#1d6b4f'), ('3', 'segmento A', '#8f5b00'), ('3', 'segmento B', '#1d6b4f'), ('5', 'trailer do lote', '#1d6b4f'), ('9', 'trailer do arquivo', '#0b5cad')]
-    for k, (t, n, c) in enumerate(tipos):
-        y = 24 + k * 27
+    # em cima: o arquivo em barras (modelo 4)
+    o.append('<text x="0" y="12" font-size="12" font-weight="800" fill="#7a756a">O ARQUIVO · CADA BARRA É UMA LINHA DE 240 CARACTERES</text>')
+    for k, (n, l) in enumerate(ex.ARQUIVO):
+        y = 22 + k * 14
         dest = k == 2
-        o.append(f'<rect x="0" y="{y}" width="176" height="22" rx="5" fill="{"#8f5b00" if dest else "#fff"}" stroke="{c}"/>')
-        o.append(f'<text x="10" y="{y+15}" class="mono" font-size="12" font-weight="700" fill="{"#fff" if dest else c}">{t}</text><text x="26" y="{y+15}" font-size="12" fill="{"#fff" if dest else TINTA}">{n}</text>')
-    o.append('<text x="0" y="200" font-size="11.5" fill="#4a4740">O número é a casa 8 de cada</text><text x="0" y="215" font-size="11.5" fill="#4a4740">linha: diz que tipo de linha é.</text>')
-    # direita: a linha A em 8 fileiras de 30 (modelo 4)
-    x0, y0, cw, ch, gap = 262, 50, 29.2, 24, 23
-    o.append(f'<text x="{x0-44}" y="12" font-size="12" font-weight="800" fill="#8f5b00">A LINHA DO SEGMENTO A · UMA ÚNICA LINHA DO ARQUIVO, COM 240 CARACTERES</text>')
-    o.append(f'<text x="{x0-44}" y="28" font-size="11.5" fill="#4a4740">Para caber na página, ela foi quebrada em 8 fileiras de 30. No arquivo, é tudo uma linha só.</text>')
-    o.append(f'<path d="M176 {24+2*27+11} C 196 {24+2*27+11}, 196 {y0+ch/2}, {x0-50} {y0+ch/2}" fill="none" stroke="#8f5b00" stroke-width="2" marker-end="url(#seta)"/>')
-    o.append(grade(ex.A, CAMPOS_A, x0, y0, cols=30, cw=cw, ch=ch, gap=gap, numfs=8.5, chfs=13, continua=False, rotulo_fileira=True))
-    # casa 8 destacada
-    x8 = x0 + 7 * cw
-    o.append(f'<rect x="{x8-2.5:.1f}" y="{y0-14}" width="{cw+3.6:.1f}" height="{ch+16.5}" rx="4" fill="none" stroke="#8f5b00" stroke-width="2"/>')
-    # legenda embaixo da grade
-    o.append(legenda(CAMPOS_A, 0, 436, colunas=5, larg=228, passo=19, fs=11))
-    return o, 'Do arquivo para os 240 caracteres', 'À esquerda, o arquivo inteiro: 6 linhas, cada uma de um tipo. À direita, uma delas aberta casa por casa, com a posição de cada caractere em cima. A casa 8, destacada, guarda o tipo da linha (3 = detalhe).'
+        o.append(f'<text x="140" y="{y+8.5}" text-anchor="end" font-size="10.5" font-weight="{800 if dest else 500}" fill="{"#8f5b00" if dest else "#7a756a"}">{n}</text>')
+        if dest:
+            o.append(fita(ex.A, CAMPOS_A, 150, y, 986, 10, ticks=False))
+            o.append(f'<rect x="147" y="{y-3}" width="992" height="16" rx="3" fill="none" stroke="#8f5b00" stroke-width="1.6"/>')
+        else:
+            w = 986 / 240
+            for p in range(240):
+                if l[p] != ' ':
+                    o.append(f'<rect x="{150+p*w:.1f}" y="{y}" width="{w+.3:.1f}" height="10" fill="#c9c4b8"/>')
+            o.append(f'<rect x="150" y="{y}" width="986" height="10" fill="none" stroke="#e4e0d6"/>')
+    o.append('<text x="1136" y="120" text-anchor="end" font-size="11" fill="#7a756a">cinza = posição com caractere · vazio = espaço em branco</text>')
+    o.append('<text x="0" y="120" font-size="12" font-weight="800" fill="#8f5b00">↓ a linha do segmento A, aberta casa por casa (quebrada em 4 fileiras só para caber na página)</text>')
+    # embaixo: a grade anotada (modelo 3)
+    x0, y0, cw, ch, gap = 30, 146, 18.2, 22, 60
+    o.append(grade(ex.A, CAMPOS_A, x0, y0, cw=cw, ch=ch, gap=gap, numfs=7.2, chfs=12, continua=True))
+    o.append(anotacoes(ANOT_A, CAMPOS_A, x0, y0, cw, ch, gap))
+    return o, 'Do arquivo para os 240 caracteres', 'Em cima, o arquivo inteiro: 6 linhas de 240 caracteres. Embaixo, a linha do pagamento aberta casa por casa, com a posição numerada em cima e a leitura de cada campo embaixo.'
 
 def outros():
     o = []
@@ -296,5 +320,5 @@ head = open(D + 'index.html').read().split('<!-- ABERTURA -->')[0]
 head = head.replace('href="estilo.css"', 'href="../estilo.css"')
 open(D + 'prototipos/linha-240-modelos.html', 'w').write(head + html_slides + '\n</body>\n</html>\n')
 o, t, s_ = mesclado()
-open(D + 'prototipos/linha-240-mesclado.html', 'w').write(head + slide('Modelo 3 + 4', t, s_, svg(o, 510), ROD) + '\n</body>\n</html>\n')
+open(D + 'prototipos/linha-240-mesclado.html', 'w').write(head + slide('Modelo 3 + 4', t, s_, svg(o, 470), ROD) + '\n</body>\n</html>\n')
 print('ok')
