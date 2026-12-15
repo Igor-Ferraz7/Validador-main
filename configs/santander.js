@@ -62,9 +62,9 @@
       {
         token: 'Convenio_InsertIA',
         label: 'Código do convênio',
-        normalizer: 'trim',
-        rule: { kind: 'charset', charset: 'alnum', min: 1 },
-        obs: 'Alfanumérico, 1 a 20 caracteres.'
+        normalizer: 'digits',
+        rule: { kind: 'charset', charset: 'digits', min: 20 },
+        obs: '20 dígitos (Nota G009): 0033 + agência com 4 dígitos, sem DV + número do convênio com 12 dígitos, zeros à esquerda. Ex.: 00330001000000001234. Não digite só o número do convênio.'
       },
       {
         token: 'Agencia_InsertIA',

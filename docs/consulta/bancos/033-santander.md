@@ -174,15 +174,24 @@ Teste"* estiver contratada, é preciso **enviar numeração a partir de 11** —
 
 ---
 
-## Pendências abertas neste projeto
+## Pendências resolvidas neste projeto
 
-1. **O Preenchedor está frouxo no convênio.** O
-   [`configs/santander.js`](../../../configs/santander.js) define o campo como
-   `charset alnum, min 1` com a observação *"Alfanumérico, 1 a 20
-   caracteres"* — sem a composição. Quem digitar só o número do convênio gera
-   arquivo errado nas **4 ocorrências** do token, porque o template completa
-   com espaços à direita (`D| |`).
-2. **O exemplo no validador está errado.** Em
-   [`validadores/033-santander.js:81`](../../../validadores/033-santander.js)
-   a dica mostra `0330001000000001234567` — **22 caracteres** num campo de 20,
-   e começando por `0330` em vez de `0033`.
+1. **Convênio no Preenchedor** (corrigido em 2026-12-15). O
+   [`configs/santander.js`](../../../configs/santander.js) aceitava o campo
+   como `charset alnum, min 1` (*"Alfanumérico, 1 a 20 caracteres"*), e quem
+   digitava só o número do convênio gerava arquivo errado nas 4 ocorrências do
+   token. Agora o campo exige **20 dígitos** e a ajuda explica a composição
+   `0033 + agência (4) + convênio (12)`.
+2. **Convênio no validador** (corrigido em 2026-12-15). Em
+   [`validadores/033-santander.js`](../../../validadores/033-santander.js) os
+   campos 07.0 e 11.1 só avisavam quando o convênio estava vazio, e a dica
+   mostrava `0330001000000001234567` (22 caracteres). Agora acusam **ERROR**
+   se não forem 20 dígitos, **WARN** se 33-36 não for `0033` (por causa da
+   incerteza da G009) e **WARN** se a agência embutida (37-40) não bater com os
+   4 últimos dígitos da agência em 53-57. O exemplo passou a ser
+   `00330001000000001234`.
+
+## Pendência aberta
+
+O validador recusa o tipo de inscrição `0` (Isento/Não informado) nos campos
+05.0 e 09.1, embora a nota G023 o aceite.
