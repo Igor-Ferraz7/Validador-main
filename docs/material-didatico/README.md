@@ -12,6 +12,15 @@ virar a documentação para clientes.
 - `gerar-pdf.js` — `node docs/material-didatico/gerar-pdf.js [saida.pdf]`
   (precisa do Playwright). Sem ele: abrir `index.html` no Chrome e imprimir em
   PDF, sem margens e com “gráficos de plano de fundo”.
+- `gerar_grades.py` — gera as páginas “casa por casa” da Parte 2 (segmento A,
+  headers, B, boleto, J, J-52, O, N e trailers) e as grava em `index.html`
+  entre os marcadores `<!-- GRADES:nome -->` e `<!-- /GRADES:nome -->`. Não
+  edite à mão o que está entre esses marcadores: mude o script e rode
+  `python3 docs/material-didatico/gerar_grades.py`.
+- `arquivo_exemplo.py` — o arquivo de remessa fictício usado nessas páginas,
+  montado campo a campo e conferido (240 posições por linha, totais dos
+  trailers batendo, dígitos verificadores dos códigos de barras calculados).
+- `prototipos/` — as ideias de ilustração apresentadas antes da escolha.
 
 ## Regras do conteúdo
 
