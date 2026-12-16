@@ -50,7 +50,7 @@
 <section class="slide capa">
   <div>
     <div class="selos" style="display:flex;gap:8px;margin-bottom:28px">
-      <span class="selo interno" style="background:#2c2a25;color:#d9d5cd">Rascunho interno · v0.3</span>
+      <span class="selo interno" style="background:#2c2a25;color:#d9d5cd">Rascunho interno · v0.4</span>
     </div>
     <h1>Integração Bancária a Pagar</h1>
     <p class="sub">Do conceito ao dia a dia no AgriManager: o que é, como o arquivo CNAB 240 funciona, o que o banco devolve e as rotinas no ERP.</p>
@@ -220,10 +220,37 @@
     </div>
     <div class="aviso" style="margin-top:22px">
       <span class="ic">!</span>
-      <div><b>E o DOC?</b> O manual do ERP (ago/2024) e as tabelas dos bancos ainda listam DOC, mas os bancos encerraram DOC e TEC em <b>29/02/2024</b>. Na documentação para clientes, o DOC deve sair ou aparecer como descontinuado.</div>
+      <div><b>E o DOC?</b> Não existe mais. Pelo cronograma da FEBRABAN, os bancos aceitaram emissão e agendamento de DOC e TEC até <b>15/01/2024, às 22h</b>, e processaram os agendados até <b>29/02/2024</b>. A TED continua normalmente. <span class="so-interno">O manual do ERP (ago/2024) e as tabelas de homologação ainda listam DOC: precisa sair do material para clientes e ser avisado à Aliare.</span></div>
     </div>
   </div>
-  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 1; docs/consulta/INDICE.md (escopo). Fim do DOC: comunicado FEBRABAN noticiado em 29/02/2024 (InfoMoney, Diário do Comércio).</span><span class="num"></span></div>
+  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 1; docs/consulta/INDICE.md (escopo). Fim do DOC: FEBRABAN, “Bancos deixarão de oferecer transferências via DOCs até fevereiro de 2024” (04/05/2023, portal.febraban.org.br/noticia/3926) e “Transações via DOC terminam em 15 de janeiro de 2024” (08/01/2024, noticia/4050).</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">1 · Fundamentos</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>O que cada banco oferece no AgriManager</h1>
+  <p class="sub">Todos os bancos integrados fazem transferências. O resto depende do banco.</p>
+  <div class="corpo" style="margin-top:16px">
+    <table class="matriz">
+      <tr><th style="width:250px">Banco</th><th>Transferências<small>TED · crédito em conta</small></th><th>PIX<small>&nbsp;</small></th><th>Boletos<small>&nbsp;</small></th><th>Contas e tributos<br>com código de barras<small>&nbsp;</small></th><th>Tributos<br>sem código de barras<small>&nbsp;</small></th><th>Autenticação<br>no comprovante<small>&nbsp;</small></th></tr>
+          <tr><td><span>001</span>Banco do Brasil</td><td><span class="st ok"></span></td><td><span class="st nao"></span></td><td><span class="st ok"></span></td><td><span class="st ok"></span></td><td><span class="st prev"></span></td><td><span class="st ok"></span></td></tr>
+          <tr><td><span>004</span>Banco do Nordeste</td><td><span class="st ok"></span></td><td><span class="st nao"></span></td><td><span class="st nao"></span></td><td><span class="st nao"></span></td><td><span class="st nao"></span></td><td><span class="st nao"></span></td></tr>
+          <tr><td><span>033</span>Santander</td><td><span class="st ok"></span></td><td><span class="st nao"></span></td><td><span class="st ok"></span></td><td><span class="st ok"></span></td><td><span class="st nao"></span></td><td><span class="st prev"></span></td></tr>
+          <tr><td><span>097</span>Credisis</td><td><span class="st ok"></span></td><td><span class="st nao"></span></td><td><span class="st ok"></span></td><td><span class="st ok"></span></td><td><span class="st nao"></span></td><td><span class="st prev"></span></td></tr>
+          <tr><td><span>104</span>Caixa Econômica Federal</td><td><span class="st ok"></span></td><td><span class="st nao"></span></td><td><span class="st ok"></span></td><td><span class="st ok"></span></td><td><span class="st nao"></span></td><td><span class="st prev"></span></td></tr>
+          <tr><td><span>237</span>Bradesco</td><td><span class="st ok"></span></td><td><span class="st ok"></span></td><td><span class="st ok"></span></td><td><span class="st ok"></span></td><td><span class="st nao"></span></td><td><span class="st prev"></span></td></tr>
+          <tr><td><span>341</span>Itaú</td><td><span class="st ok"></span></td><td><span class="st ok"></span></td><td><span class="st ok"></span></td><td><span class="st ok"></span></td><td><span class="st prev"></span></td><td><span class="st ok"></span></td></tr>
+          <tr><td><span>748</span>Sicredi</td><td><span class="st ok"></span></td><td><span class="st ok"></span></td><td><span class="st ok"></span></td><td><span class="st ok"></span></td><td><span class="st nao"></span></td><td><span class="st ok"></span></td></tr>
+          <tr><td><span>756</span>Sicoob</td><td><span class="st ok"></span></td><td><span class="st nao"></span></td><td><span class="st ok"></span></td><td><span class="st ok"></span></td><td><span class="st nao"></span></td><td><span class="st prev"></span></td></tr>
+    </table>
+    <div class="legenda-st" style="margin-top:14px">
+      <span><span class="st ok"></span>Homologado e funcionando</span>
+      <span><span class="st prev"></span>Previsto, ainda não homologado</span>
+      <span><span class="st nao"></span>Não disponível na integração</span>
+    </div>
+    <p class="so-interno" style="font-size:13px;margin-top:10px;color:var(--tinta-3)"><b>Interno:</b> colunas = segmentos A/B, A/B PIX, J/J-52, O, N e Z. PIX no BB: não funciona, não divulgar. N em BB e Itaú: o manual do ERP oferece, a tabela diz não homologado; vale a tabela.</p>
+  </div>
+  <div class="rodape"><span class="fonte">Fonte: tabela de homologação da integração bancária a pagar (Aliare/BDS), situação em dez/2026. A disponibilidade pode mudar: confirme com o suporte antes de contratar o serviço no banco.</span><span class="num"></span></div>
 </section>
 <section class="slide">
   <div class="topo"><span class="parte">1 · Fundamentos</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
@@ -391,6 +418,71 @@
   <div class="n">02</div>
   <h1>O arquivo por dentro</h1>
   <p class="sub">Como os pagamentos se organizam dentro da remessa. Para o cliente, só a ideia geral; o detalhe de posições é da equipe.</p>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">2 · O arquivo</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
+  <h1>De onde vem e para onde vai o arquivo</h1>
+  <p class="sub">O AgriManager cria a remessa no computador da empresa. Quem leva o arquivo ao banco e traz o retorno de volta é a pessoa, pelo canal do banco.</p>
+  <div class="corpo" style="margin-top:14px">
+    <svg viewBox="0 0 1136 400" width="1056" height="372" font-size="14" style="margin:0 auto">
+      <!-- três ambientes -->
+      <rect x="0" y="0" width="300" height="400" rx="14" fill="#e3f1ea" stroke="#bfdccd"/>
+      <rect x="418" y="0" width="300" height="400" rx="14" fill="#f3f0e8" stroke="#e4e0d6"/>
+      <rect x="836" y="0" width="300" height="400" rx="14" fill="#e4eef9" stroke="#c3d6ee"/>
+      <text x="150" y="30" text-anchor="middle" font-weight="800" fill="#1d6b4f" font-size="15">AgriManager</text>
+      <text x="568" y="30" text-anchor="middle" font-weight="800" fill="#4a4740" font-size="15">Computador da empresa</text>
+      <text x="986" y="30" text-anchor="middle" font-weight="800" fill="#0b5cad" font-size="15">Banco</text>
+      <!-- ida -->
+      <g>
+        <rect x="24" y="58" width="252" height="74" rx="10" fill="#fff" stroke="#1d6b4f"/>
+        <text x="40" y="84" font-weight="800">1 · Gerar Remessa</text>
+        <text x="40" y="106" fill="#4a4740" font-size="13">por Arquivo de Configuração:</text>
+        <text x="40" y="123" fill="#4a4740" font-size="13">o ERP monta o arquivo</text>
+        <path d="M276 95 H430" stroke="#1d6b4f" stroke-width="2.5" marker-end="url(#seta)"/>
+        <text x="353" y="86" text-anchor="middle" font-size="12" fill="#1d6b4f" font-weight="700">salva</text>
+        <path d="M442 60 h80 l14 14 h158 v58 h-252 z" fill="#fff" stroke="#1d6b4f" stroke-width="1.5"/>
+        <text x="458" y="98" font-weight="800" fill="#1d6b4f">pasta Remessas</text>
+        <text x="458" y="118" font-size="13" fill="#4a4740">arquivo .REM ou .TXT, sem renomear</text>
+        <path d="M694 95 H848" stroke="#1d6b4f" stroke-width="2.5" marker-end="url(#seta)"/>
+        <text x="771" y="86" text-anchor="middle" font-size="12" fill="#1d6b4f" font-weight="700">a pessoa envia</text>
+        <rect x="860" y="58" width="252" height="74" rx="10" fill="#fff" stroke="#0b5cad"/>
+        <text x="876" y="84" font-weight="800">2 · Internet banking</text>
+        <text x="876" y="106" fill="#4a4740" font-size="13">transmissão de arquivos,</text>
+        <text x="876" y="123" fill="#4a4740" font-size="13">no horário limite do banco</text>
+      </g>
+      <!-- processamento -->
+      <rect x="860" y="164" width="252" height="74" rx="10" fill="#0b5cad"/>
+      <text x="876" y="192" font-weight="800" fill="#fff">3 · O banco processa</text>
+      <text x="876" y="214" fill="#dbe8f7" font-size="13">valida, agenda e debita a conta;</text>
+      <text x="876" y="231" fill="#dbe8f7" font-size="13">gera o arquivo de retorno</text>
+      <path d="M986 132 V160" stroke="#0b5cad" stroke-width="2.5" marker-end="url(#seta)"/>
+      <path d="M986 238 V266" stroke="#0b5cad" stroke-width="2.5" marker-end="url(#seta)"/>
+      <!-- volta -->
+      <g>
+        <rect x="860" y="270" width="252" height="74" rx="10" fill="#fff" stroke="#0b5cad"/>
+        <text x="876" y="296" font-weight="800">4 · Internet banking</text>
+        <text x="876" y="318" fill="#4a4740" font-size="13">arquivos de retorno:</text>
+        <text x="876" y="335" fill="#4a4740" font-size="13">a pessoa baixa</text>
+        <path d="M860 307 H706" stroke="#0b5cad" stroke-width="2.5" marker-end="url(#seta)"/>
+        <text x="783" y="298" text-anchor="middle" font-size="12" fill="#0b5cad" font-weight="700">baixa</text>
+        <path d="M442 272 h80 l14 14 h158 v58 h-252 z" fill="#fff" stroke="#0b5cad" stroke-width="1.5"/>
+        <text x="458" y="310" font-weight="800" fill="#0b5cad">pasta Retornos</text>
+        <text x="458" y="330" font-size="13" fill="#4a4740">arquivo de retorno do banco</text>
+        <path d="M442 307 H288" stroke="#0b5cad" stroke-width="2.5" marker-end="url(#seta)"/>
+        <text x="365" y="298" text-anchor="middle" font-size="12" fill="#0b5cad" font-weight="700">importa</text>
+        <rect x="24" y="270" width="252" height="74" rx="10" fill="#fff" stroke="#1d6b4f"/>
+        <text x="40" y="296" font-weight="800">5 · Importar Retorno</text>
+        <text x="40" y="318" fill="#4a4740" font-size="13">de Remessa Bancária: o ERP</text>
+        <text x="40" y="335" fill="#4a4740" font-size="13">dá baixa nos títulos pagos</text>
+      </g>
+      <text x="150" y="380" text-anchor="middle" font-size="12.5" fill="#1d6b4f">o envio acontece fora do ERP</text>
+      <text x="568" y="380" text-anchor="middle" font-size="12.5" fill="#4a4740">os dois arquivos passam por aqui</text>
+      <text x="986" y="380" text-anchor="middle" font-size="12.5" fill="#0b5cad">o canal e o horário são do banco</text>
+    </svg>
+    <p class="so-interno" style="font-size:13px;margin-top:8px;color:var(--tinta-3)"><b>Interno:</b> alguns bancos oferecem transmissão automática (VAN, conectores, API). O manual do ERP v3.0 descreve só o caminho pelo internet banking; não prometer outro canal ao cliente sem confirmar com a Aliare.</p>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 1, 10, 12 e 13 (gerar, salvar em pasta própria, retornos baixados no internet banking, importar); Bradesco, Cartilha Multipag 2024 (Transmissão de Arquivos » Arquivos de retorno).</span><span class="num"></span></div>
 </section>
 
 <section class="slide">
@@ -6043,14 +6135,14 @@
         <text x="20" y="34" font-size="18" font-weight="800">Segmento O</text>
         <text x="20" y="60" fill="#4a4740">Água, energia, telefonia e tributos com barras.</text>
         <text x="20" y="84" fill="#4a4740">Forma de lançamento <tspan class="mono" font-weight="700">11</tspan>.</text>
-        <text x="20" y="116" fill="#1d6b4f" font-weight="700">No ERP: todos os bancos.</text>
+        <text x="20" y="116" fill="#1d6b4f" font-weight="700">No ERP: todos, menos o Banco do Nordeste.</text>
       </g>
       <g transform="translate(646 126)">
         <rect width="380" height="150" rx="14" fill="#fcf1d8" stroke="#8f5b00" stroke-width="1.5"/>
         <text x="20" y="34" font-size="18" font-weight="800">Segmento N</text>
         <text x="20" y="60" fill="#4a4740">Área variável de 120 posições, um formato</text>
         <text x="20" y="80" fill="#4a4740">por tributo (N1 GPS, N2 DARF, N3 Simples…).</text>
-        <text x="20" y="116" fill="#8f5b00" font-weight="700">No ERP: só Banco do Brasil e Itaú.</text>
+        <text x="20" y="116" fill="#8f5b00" font-weight="700">Previsto para BB e Itaú, não homologado.</text>
       </g>
 
       <g transform="translate(646 296)">
@@ -8771,18 +8863,18 @@
   <div class="corpo" style="margin-top:14px">
     <table class="tabela compacta" style="font-size:12.5px">
       <tr><th>Banco</th><th>Fonte</th><th>Convênio (33-52)</th><th>PIX no ERP</th><th>Tributo sem barras no ERP</th><th>Tabela de retorno</th></tr>
-      <tr><td><b>001 Banco do Brasil</b></td><td>Manual jun/2026</td><td>9 dígitos + <code>0126</code></td><td class="talvez-c">⚠ conflito</td><td class="sim-c">DARF, Simples, GPS, GARE SP</td><td>G059; planilha própria não obtida</td></tr>
+      <tr><td><b>001 Banco do Brasil</b></td><td>Manual jun/2026</td><td>9 dígitos + <code>0126</code></td><td class="nao-c">não (não divulgar)</td><td class="talvez-c">DARF, Simples, GPS, GARE SP · não homologado</td><td>G059; planilha própria não obtida</td></tr>
       <tr><td><b>033 Santander</b></td><td>V11.7, 06/2026</td><td>banco + agência + 12 <span class="talvez-c">⚠</span></td><td class="nao-c">não</td><td class="nao-c">não</td><td><b>Própria</b> (ZA = devolvida)</td></tr>
       <tr><td><b>097 Credisis</b></td><td class="talvez-c">só o template</td><td>livre (20)</td><td class="nao-c">não</td><td class="nao-c">não</td><td>G059, nada verificado</td></tr>
       <tr><td><b>104 Caixa</b></td><td class="talvez-c">manual 2018, cópia de terceiro</td><td>layout próprio (convênio 6)</td><td class="nao-c">não</td><td class="nao-c">não</td><td>G059; posições a conferir</td></tr>
       <tr><td><b>237 Bradesco</b></td><td>v6, jul/2023</td><td>livre (20)</td><td class="sim-c">sim</td><td class="nao-c">não</td><td>G059 + família 5x e Z</td></tr>
-      <tr><td><b>341 Itaú</b></td><td>SISPAG out/2020 <span class="talvez-c">⚠</span></td><td>não usa</td><td class="sim-c">sim (serviço 20 ou 98)</td><td class="sim-c">DARF, Simples, GPS, IPVA, DPVAT, GARE SP, FGTS</td><td><b>Própria</b> (BD = agendado)</td></tr>
+      <tr><td><b>341 Itaú</b></td><td>SISPAG v086, 02/2024</td><td>não usa</td><td class="sim-c">sim (serviço 20 ou 98)</td><td class="talvez-c">DARF, Simples, GPS, IPVA, DPVAT, GARE SP, FGTS · não homologado</td><td><b>Própria</b> (BD = agendado)</td></tr>
       <tr><td><b>748 Sicredi</b></td><td>v1.4</td><td>4 posições</td><td class="sim-c">sim</td><td class="nao-c">não</td><td>G059 + AA duplicado, ZA</td></tr>
       <tr><td><b>756 Sicoob</b></td><td>v3.3</td><td>livre; vem do internet banking</td><td class="nao-c">não <span style="font-weight:400">(o layout aceita)</span></td><td class="nao-c">não <span style="font-weight:400">(o layout aceita DARF, GPS)</span></td><td>G059 com <b>BF</b> e <b>PD</b> redefinidos</td></tr>
     </table>
     <div class="grade g2" style="gap:18px;margin-top:14px">
-      <div class="aviso" style="font-size:13.5px"><span class="ic">⚠</span><div><b>PIX no BB:</b> o manual do ERP v3.0 diz que o PIX só funciona com Itaú, Bradesco e Sicredi, mas a tabela de homologação do BB (configs/servicos.js) lista a finalidade 45. Uma das duas fontes está desatualizada.</div></div>
-      <p style="font-size:13.5px"><b>⚠ Santander:</b> o pedaço “banco” é <code>0033</code> ou <code>033</code>? O manual não soletra; o PR 2 adota <code>0033</code> até uma remessa real confirmar. <b>⚠ Itaú:</b> o validador segue a v086 (02/2024), que não está em domínio oficial.</p>
+      <div class="aviso" style="font-size:13.5px"><span class="ic">!</span><div><b>PIX no BB:</b> o layout do banco tem (finalidade 45 em configs/servicos.js), mas a integração não está funcionando. Não divulgar ao cliente. <b>Tributos sem código de barras:</b> BB e Itaú aparecem como “previsto, não homologado” na tabela de homologação.</div></div>
+      <p style="font-size:13.5px"><b>⚠ Santander:</b> o pedaço “banco” é <code>0033</code> ou <code>033</code>? O manual não soletra; o PR 2 adota <code>0033</code> até uma remessa real confirmar. <b>Itaú:</b> vale a v086 (02/2024), a mesma do validador. O PDF não está no repositório; as regras foram conferidas em validadores/341-itau.js.</p>
     </div>
   </div>
   <div class="rodape"><span class="fonte">Fontes: docs/consulta/bancos/*; manual do ERP v3.0, p. 1, 7 e 8; configs/servicos.js; comum/retorno-por-banco.md (PR 3).</span><span class="num"></span></div>
@@ -8834,18 +8926,19 @@
         </ul>
       </div>
       <div class="ficha">
-        <div class="cab"><span class="cod">341</span><h2>Itaú (SISPAG)</h2><span class="selo confirmar" style="margin-left:auto">⚠ manual 2020</span></div>
-        <div class="fonte-b">SISPAG CNAB 240, out/2020. O validador segue a v086 (02/2024), não oficial</div>
+        <div class="cab"><span class="cod">341</span><h2>Itaú (SISPAG)</h2></div>
+        <div class="fonte-b">SISPAG CNAB 240 v086, 02/2024 (regras do validador)</div>
         <ul class="lista">
           <li><b>Sem convênio:</b> 33-52 em branco; identifica a empresa por agência, conta e DAC (72).</li>
-          <li><b>Versão do layout</b> <code>080</code> em 15-17 (não em 164-166); lote <code>040</code>; NSA com 9 posições.</li>
-          <li><b>FGTS</b> pelo segmento N, com o código de barras dentro.</li>
+          <li><b>Versão do layout</b> <code>080</code> em 15-17 (não em 164-166). Lote <code>040</code> em transferências e PIX, <code>030</code> em boletos, contas e tributos.</li>
+          <li><b>PIX em arquivo só de PIX</b>; J-52 obrigatório depois de cada J; salário (serviço 30) só por crédito em conta.</li>
+          <li><b>FGTS</b> (forma 35) pelo segmento N, com o código de barras dentro.</li>
           <li><b>Tabela de retorno própria:</b> <code>BD</code> agendado, <code>BE</code> agendado como OP, <code>AG</code> lote inválido; OP passa por <code>EM</code> e depois <code>CP</code>.</li>
         </ul>
       </div>
     </div>
   </div>
-  <div class="rodape"><span class="fonte">Fontes: bancos/237-bradesco.md (G007, G029, template); bancos/341-itau.md (linhas 363-390, 1452-1618); comum/retorno-por-banco.md (PR 3).</span><span class="num"></span></div>
+  <div class="rodape"><span class="fonte">Fontes: bancos/237-bradesco.md (G007, G029, template); Itaú: validadores/341-itau.js (v086) e bancos/341-itau.md para FGTS e retorno; comum/retorno-por-banco.md (PR 3).</span><span class="num"></span></div>
 </section>
 
 <section class="slide">
@@ -9076,7 +9169,7 @@
         <text x="18" y="30" font-weight="800" font-size="16" fill="#8f5b00">3 · Tributo sem código de barras</text>
         <text x="18" y="56" fill="#4a4740">Só habilita com <tspan font-weight="700" fill="#1b1a17">Forma de Pagamento = TRIBUTOS</tspan></text>
         <text x="18" y="76" fill="#4a4740">na aba Parcelas. Escolhe-se Banco e Convênio</text>
-        <text x="18" y="96" fill="#4a4740">(o tributo). Bancos: só Banco do Brasil e Itaú.</text>
+        <text x="18" y="96" fill="#4a4740">(o tributo). BB e Itaú: previsto, não homologado.</text>
       </g>
     </svg>
   </div>
@@ -9100,7 +9193,7 @@
         <div class="cartao" style="padding:16px 20px">
           <h3>Em quais bancos</h3>
           <p style="font-size:15px">Pelo manual do ERP (v3.0, 2024): <b>Itaú, Bradesco e Sicredi</b>.</p>
-          <p style="font-size:13.5px;margin-top:6px"><span class="selo confirmar" style="font-size:10.5px">⚠ A confirmar</span> A tabela de homologação do Banco do Brasil também lista PIX. Confirmar antes de informar ao cliente.</p>
+          <p class="so-interno" style="font-size:13.5px;margin-top:6px"><b>Interno:</b> o BB tem PIX no layout, mas a integração não está funcionando. Não divulgar.</p>
         </div>
       </div>
       <div>
@@ -9117,7 +9210,7 @@
       </div>
     </div>
   </div>
-  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 1 e 7; configs/servicos.js (finalidade 45 no BB).</span><span class="num"></span></div>
+  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 1 e 7; tabela de homologação da integração bancária (Aliare/BDS), dez/2026.</span><span class="num"></span></div>
 </section>
 
 <section class="slide">
@@ -9401,7 +9494,7 @@
 
 <section class="slide">
   <div class="topo"><span class="parte">6 · Dúvidas frequentes</span><div class="selos"><span class="selo cliente">Cliente</span></div></div>
-  <h1>O que é esse tal de CNAB 240?</h1>
+  <h1>O que é o CNAB 240?</h1>
   <div class="corpo" style="margin-top:16px">
     <div class="grade" style="grid-template-columns: 1.1fr 1fr; gap:30px; align-items:start">
       <div style="display:flex;flex-direction:column;gap:14px">
@@ -9471,41 +9564,24 @@
 </section>
 
 <section class="slide">
-  <div class="topo"><span class="parte">6 · Dúvidas frequentes</span><div class="selos"><span class="selo cliente">Cliente</span><span class="selo confirmar">⚠ Falta levantar</span></div></div>
+  <div class="topo"><span class="parte">6 · Dúvidas frequentes</span><div class="selos"><span class="selo cliente">Cliente</span><span class="selo confirmar">⚠ Conferir a cada versão</span></div></div>
   <h1>Em que horário o banco devolve o retorno?</h1>
-  <p class="sub"><b>Depende do banco e do contrato.</b> Não existe horário padrão. O manual do ERP manda combinar isso com o banco antes de entrar em produção.</p>
-  <div class="corpo" style="margin-top:16px">
-    <div class="grade" style="grid-template-columns: 1fr 1.35fr; gap:24px">
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <div class="cartao" style="padding:14px 18px">
-          <h3>Perguntas para o banco</h3>
-          <ul class="lista" style="gap:5px;margin-top:4px">
-            <li style="font-size:14.5px">Até que horas posso enviar a remessa para pagar no mesmo dia?</li>
-            <li style="font-size:14.5px">Aceita envio à tarde, ou só pela manhã?</li>
-            <li style="font-size:14.5px">O retorno sai no mesmo dia ou no dia seguinte?</li>
-            <li style="font-size:14.5px">Há prévia? Em quanto tempo depois do envio?</li>
-            <li style="font-size:14.5px">Um pagamento devolvido aparece em qual retorno?</li>
-          </ul>
-        </div>
-        <p style="font-size:14px"><b>O que já sabemos:</b> no Itaú, uma TED devolvida é informada no mesmo dia. No Sicredi, o nome do arquivo de retorno traz a hora em que foi gerado (<code>CCCDDMMhhmm.RET</code>).</p>
-      </div>
-      <div>
-        <table class="tabela compacta">
-          <tr><th>Banco</th><th>Limite de envio</th><th>Prévia</th><th>Retorno final</th></tr>
-          <tr><td><b>Banco do Brasil</b></td><td class="talvez-c">?</td><td class="talvez-c">?</td><td class="talvez-c">?</td></tr>
-          <tr><td><b>Santander</b></td><td class="talvez-c">?</td><td class="talvez-c">?</td><td class="talvez-c">?</td></tr>
-          <tr><td><b>Bradesco</b></td><td class="talvez-c">?</td><td class="talvez-c">?</td><td class="talvez-c">?</td></tr>
-          <tr><td><b>Itaú</b></td><td class="talvez-c">?</td><td class="talvez-c">?</td><td class="talvez-c">?</td></tr>
-          <tr><td><b>Sicredi</b></td><td class="talvez-c">?</td><td class="talvez-c">?</td><td class="talvez-c">?</td></tr>
-          <tr><td><b>Sicoob</b></td><td class="talvez-c">?</td><td class="talvez-c">?</td><td class="talvez-c">?</td></tr>
-          <tr><td><b>Caixa</b></td><td class="talvez-c">?</td><td class="talvez-c">?</td><td class="talvez-c">?</td></tr>
-          <tr><td><b>Credisis</b></td><td class="talvez-c">?</td><td class="talvez-c">?</td><td class="talvez-c">?</td></tr>
-        </table>
-        <p style="font-size:13px;margin-top:8px;color:var(--tinta-3)">Interno: tabela a preencher com a experiência do suporte ou com cada banco. Sem esses dados, a versão para clientes deve trazer só as perguntas.</p>
-      </div>
+  <p class="sub">Nenhum banco publica horário fixo de retorno. Publicam até quando aceitam o arquivo e como processam.</p>
+  <div class="corpo" style="margin-top:14px">
+    <table class="tabela compacta" style="font-size:12.8px">
+      <tr><th style="width:150px">Banco</th><th style="width:390px">Até quando enviar</th><th>Processamento</th><th>Retorno</th></tr>
+      <tr><td><b>Itaú</b></td><td>Até 0h</td><td>A cada 15 minutos, das 6h30 à 0h</td><td>Depois do processamento (cerca de 40 min) ou consolidado no dia seguinte</td></tr>
+      <tr><td><b>Bradesco</b></td><td>TED e boletos acima do valor de referência: 15h59 (autorizar até 16h40). Boletos, código de barras, crédito em conta, DARF, GARE, GPS e PIX por chave: 21h (autorizar até 21h20)</td><td>Não informado</td><td>“Após o arquivo ser processado”, sem horário</td></tr>
+      <tr><td><b>Santander</b></td><td>Até 20h do dia do pagamento. TED e boletos acima do valor de referência: horário limite do banco. PIX: 23h10 em dia útil</td><td>Não informado</td><td>Pelo canal contratado; relatório sempre no internet banking. Sem horário</td></tr>
+      <tr><td><b>Sicredi</b></td><td>Sugere até 14h para pagar no mesmo dia. TED: até 16h20</td><td>Arquivos do sistema da empresa: on-line. Lançamentos no site: a cada 20 min, 7h30 às 19h</td><td>Um retorno por remessa; a hora de geração vem no nome do arquivo</td></tr>
+      <tr><td><b>BB, Caixa, Sicoob, Credisis, B. do Nordeste</b></td><td colspan="3" class="talvez-c">Não encontramos horário publicado. Combine com o gerente na contratação.</td></tr>
+    </table>
+    <div class="grade g2" style="gap:16px;margin-top:12px">
+      <div class="nota-cli"><b>Na prática:</b> envie cedo. Quanto antes o arquivo chega, mais tempo há para corrigir uma rejeição e reenviar no mesmo dia.</div>
+      <p class="so-interno" style="font-size:12.5px;color:var(--tinta-3)"><b>Interno:</b> nenhum manual consultado descreve a prévia com horário. Os horários mudam sem aviso: conferir as fontes a cada versão do material.</p>
     </div>
   </div>
-  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 9; comum/retorno-por-banco.md (Itaú, nota 8); bancos/748-sicredi.md (nomenclatura do retorno). Horários: não há fonte na base.</span><span class="num"></span></div>
+  <div class="rodape"><span class="fonte">Consultado em 16/12/2026. Itaú: transfarq.itau.com.br, “Horário de processamento — produção”. Bradesco: Cartilha Multipag 2024, “Horários de funcionamento”. Santander: Pagamento a Fornecedores, manual de troca de arquivos V11.7 (06/2026), seção 2.1. Sicredi: Manual de Pagamentos CNAB 240 (arquivo v2.3, 07/2024), 3.1.11, 3.1.14 e nota G029.</span><span class="num"></span></div>
 </section>
 
 <section class="slide">
@@ -9529,8 +9605,8 @@
   <h1>Sobre o que dá para pagar</h1>
   <div class="corpo" style="margin-top:16px">
     <div class="grade g3" style="gap:14px">
-      <div class="qa"><h3>Dá para pagar com PIX?</h3><p>Pelo manual do ERP, com Itaú, Bradesco e Sicredi. A chave precisa estar cadastrada na conta do fornecedor. <span class="talvez-c">⚠ BB a confirmar.</span></p></div>
-      <div class="qa"><h3>Dá para pagar DARF ou GPS sem código de barras?</h3><p>Sim, pelo Banco do Brasil e pelo Itaú. Com código de barras, funciona em todos os bancos.</p></div>
+      <div class="qa"><h3>Dá para pagar com PIX?</h3><p>Sim, com Itaú, Bradesco e Sicredi. A chave precisa estar cadastrada na conta do fornecedor.</p></div>
+      <div class="qa"><h3>Dá para pagar DARF ou GPS sem código de barras?</h3><p>Está previsto para Banco do Brasil e Itaú, mas ainda não foi homologado. Com código de barras, funciona em todos os bancos integrados, menos o Banco do Nordeste.</p></div>
       <div class="qa"><h3>Onde encontro o número do convênio?</h3><p>O banco fornece quando você contrata o serviço; não é o número da conta. No Sicoob, aparece no internet banking. O Itaú não usa convênio.</p></div>
       <div class="qa"><h3>Posso agendar para uma data futura?</h3><p>Sim. O campo Data da geração da remessa agenda todos os títulos selecionados para a data informada.</p></div>
       <div class="qa"><h3>Onde pego o comprovante?</h3><p>Na importação do retorno (botão Imprimir) ou depois, em Comprovante de Pagamento - Remessa Bancária. Depende de o banco enviar a autenticação.</p></div>
@@ -9619,22 +9695,55 @@
 <section class="slide">
   <div class="topo"><span class="parte">7 · Interno</span><div class="selos"><span class="selo confirmar">⚠ Pendências</span></div></div>
   <h1>O que precisa ser confirmado antes da versão para clientes</h1>
-  <div class="corpo" style="margin-top:14px">
-    <table class="tabela compacta" style="font-size:12.5px">
-      <tr><th style="width:28px">#</th><th>Ponto</th><th>Onde aparece</th><th>Como fechar</th></tr>
-      <tr><td>1</td><td><b>PIX no Banco do Brasil:</b> o manual do ERP v3.0 diz que não tem; a tabela de homologação lista a finalidade 45</td><td>Partes 4, 5, 6</td><td>Confirmar com a Aliare qual vale hoje</td></tr>
-      <tr><td>2</td><td><b>DOC</b> ainda listado no manual do ERP e nas tabelas, extinto desde 29/02/2024</td><td>Partes 1, 2</td><td>Tirar do material de cliente; avisar a Aliare</td></tr>
-      <tr><td>3</td><td><b>Prévia e horários</b> de cada banco: se existe, quando chega, horário limite</td><td>Parte 6</td><td>Levantar com o suporte ou com cada banco</td></tr>
-      <tr><td>4</td><td><b>Baixa só com 00:</b> códigos de “pago” de outros bancos (Itaú CP, Bradesco 5I, Santander 03) provavelmente não liquidam</td><td>Partes 3, 5</td><td>Testar com um retorno real de cada banco</td></tr>
-      <tr><td>5</td><td><b>Santander:</b> <code>0033</code> ou <code>033</code> no início do convênio</td><td>Partes 1, 4 · PR 2</td><td>Uma remessa Santander já aceita</td></tr>
-      <tr><td>6</td><td><b>Caixa:</b> posições do retorno que o manual de 2018 marca como filler</td><td>Parte 4 · PR 3</td><td>Um retorno real da Caixa ou manual mais novo</td></tr>
-      <tr><td>7</td><td><b>BB:</b> tabela própria de ocorrências de retorno</td><td>Parte 4</td><td>Planilha “Código Ocorrências de Retorno” com o BB</td></tr>
-      <tr><td>8</td><td><b>Itaú:</b> base usa o manual de 2020; validador segue a v086 (2024)</td><td>Parte 4</td><td>PDF da v086 fornecido pelo banco</td></tr>
-      <tr><td>9</td><td><b>Linha digitável:</b> o campo do ERP aceita os 47 dígitos ou só os 44?</td><td>Parte 6</td><td>Testar no ERP</td></tr>
-      <tr><td>10</td><td><b>Telas reais</b> do AgriManager para a Parte 5</td><td>Parte 5</td><td>PDF do manual da Aliare v3.0</td></tr>
+  <div class="corpo" style="margin-top:12px">
+    <table class="tabela compacta" style="font-size:12.2px">
+      <tr><th style="width:26px">#</th><th>Ponto</th><th style="width:118px">Situação</th><th>O que foi feito ou falta</th></tr>
+      <tr><td>1</td><td><b>PIX no Banco do Brasil</b></td><td class="sim-c">Resolvido</td><td>Não funciona na integração: não divulgar. Ajustado nas Partes 1, 4, 5 e 6.</td></tr>
+      <tr><td>2</td><td><b>DOC</b> extinto, ainda no manual do ERP</td><td class="sim-c">Resolvido</td><td>Fonte FEBRABAN na p. 6 (04/05/2023 e 08/01/2024). Falta avisar a Aliare para tirar o DOC do manual.</td></tr>
+      <tr><td>3</td><td><b>Horários</b> de envio e retorno</td><td class="talvez-c">Parcial</td><td>Itaú, Bradesco, Santander e Sicredi com fonte pública. BB, Caixa, Sicoob, Credisis e Banco do Nordeste não publicam. Ninguém publica horário de prévia.</td></tr>
+      <tr><td>4</td><td><b>Baixa só com 00</b></td><td class="talvez-c">Aberto</td><td>Ver a próxima página.</td></tr>
+      <tr><td>5</td><td><b>Santander:</b> <code>0033</code> ou <code>033</code> no convênio</td><td class="talvez-c">Com o Ferraz</td><td>Uma remessa Santander já aceita resolve.</td></tr>
+      <tr><td>6</td><td><b>Caixa:</b> posições do retorno</td><td class="talvez-c">Aberto</td><td>Ver a próxima página.</td></tr>
+      <tr><td>7</td><td><b>BB:</b> tabela própria de ocorrências</td><td class="talvez-c">Aberto</td><td>Ver a próxima página.</td></tr>
+      <tr><td>8</td><td><b>Itaú:</b> versão do manual</td><td class="sim-c">Resolvido</td><td>O material segue a v086 (02/2024), a mesma do validador.</td></tr>
+      <tr><td>9</td><td><b>Linha digitável:</b> o ERP aceita 47 dígitos ou só 44?</td><td class="talvez-c">Com o Ferraz</td><td>Testar no ERP.</td></tr>
+      <tr><td>10</td><td><b>Telas reais</b> do AgriManager</td><td class="talvez-c">Aguardando</td><td>PDF da documentação atual da Aliare (v3.0) para extrair as telas.</td></tr>
+      <tr><td>11</td><td><b>Tributos sem código de barras</b> (N) em BB e Itaú</td><td class="sim-c">Decidido</td><td>O manual do ERP oferece; a tabela de homologação diz “não homologado”. Vale a tabela.</td></tr>
+      <tr><td>12</td><td><b>Banco do Nordeste</b></td><td class="talvez-c">Aberto</td><td>Está na tabela de homologação (só transferências), mas não tem manual na base.</td></tr>
     </table>
   </div>
-  <div class="rodape"><span class="fonte">Consolidado dos selos “⚠ A confirmar” e “Em revisão” deste material. PRs 2 e 3 ainda não incorporados ao main.</span><span class="num"></span></div>
+  <div class="rodape"><span class="fonte">Situação em 16/12/2026. PRs 2 e 3 ainda não incorporados ao main.</span><span class="num"></span></div>
+</section>
+
+<section class="slide">
+  <div class="topo"><span class="parte">7 · Interno</span><div class="selos"><span class="selo confirmar">⚠ Pendências</span></div></div>
+  <h1>As três pendências abertas, explicadas</h1>
+  <div class="corpo" style="margin-top:16px">
+    <div class="grade g3" style="gap:16px;align-items:stretch">
+      <div class="cartao ambar" style="padding:16px 18px">
+        <h3>4 · Baixa só com <code>00</code></h3>
+        <p style="font-size:13.6px"><b>O fato:</b> o ERP só liquida o título quando o retorno traz <code>00</code>, o “pago” da FEBRABAN.</p>
+        <p style="font-size:13.6px;margin-top:6px"><b>O problema:</b> alguns bancos avisam o pagamento com um código da tabela deles. Bradesco devolve <code>5I</code> quando uma ordem de pagamento é paga; Itaú usa <code>CP</code>; Santander, <code>03</code> e <code>F1</code>.</p>
+        <p style="font-size:13.6px;margin-top:6px"><b>O risco:</b> o título pago cai em “não processados” e alguém precisa dar baixa à mão. É dedução: o manual do ERP não cita esses códigos e ninguém testou.</p>
+        <p style="font-size:13.6px;margin-top:6px"><b>Como fechar:</b> importar um retorno real com um desses códigos e ver se o ERP baixa.</p>
+      </div>
+      <div class="cartao ambar" style="padding:16px 18px">
+        <h3>6 · Caixa: posições do retorno</h3>
+        <p style="font-size:13.6px"><b>O fato:</b> para mostrar o “seu número” de cada título, o Analisador de Retorno lê as posições 80-92 e 189-202 do segmento J.</p>
+        <p style="font-size:13.6px;margin-top:6px"><b>O problema:</b> no único manual da Caixa que temos (2018) essas posições são <i>filler</i>, espaço reservado sem conteúdo. O template da Caixa grava dados nelas, o que sugere que a Caixa passou a usá-las depois de 2018.</p>
+        <p style="font-size:13.6px;margin-top:6px"><b>O risco:</b> se a Caixa não preencher ali, o retorno aparece com o número do documento vazio.</p>
+        <p style="font-size:13.6px;margin-top:6px"><b>Como fechar:</b> um arquivo de retorno real da Caixa ou um manual mais novo.</p>
+      </div>
+      <div class="cartao ambar" style="padding:16px 18px">
+        <h3>7 · BB: códigos próprios</h3>
+        <p style="font-size:13.6px"><b>O fato:</b> o manual do BB (jun/2026) não lista os códigos de ocorrência do retorno. Ele remete a uma planilha à parte, “Código Ocorrências de Retorno”, que não temos.</p>
+        <p style="font-size:13.6px;margin-top:6px"><b>O problema:</b> sem a planilha, o Analisador lê o retorno do BB pela tabela FEBRABAN.</p>
+        <p style="font-size:13.6px;margin-top:6px"><b>O risco:</b> um código que só o BB usa aparece sem descrição, ou com a descrição do padrão, que pode não ser a do BB.</p>
+        <p style="font-size:13.6px;margin-top:6px"><b>Como fechar:</b> pedir a planilha ao gerente ou ao suporte do BB e catalogar.</p>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span class="fonte">Fontes: manual do ERP v3.0, p. 15-16; comum/retorno-por-banco.md e bancos/104-caixa.md (PR 3); bancos/001-banco-do-brasil.md.</span><span class="num"></span></div>
 </section>
 
 </body>

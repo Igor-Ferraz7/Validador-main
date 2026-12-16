@@ -190,3 +190,28 @@ table.tabela.compacta td { padding: 6px 10px; }
 
 .nota-cli { font-size: 14px; color: var(--verde); background: var(--verde-bg); border-radius: 8px; padding: 8px 12px; line-height: 1.4; }
 .nota-cli b { color: #0f4a35; }
+
+/* ---------- matriz de disponibilidade (bancos × segmentos) ---------- */
+table.matriz { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--linha); border-radius: 12px; overflow: hidden; font-size: 15px; }
+table.matriz th { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-3); background: var(--papel-2); padding: 9px 8px; border-bottom: 1px solid var(--linha); font-weight: 700; text-align: center; line-height: 1.25; vertical-align: bottom; }
+table.matriz th small { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0; text-transform: none; color: var(--tinta); margin-top: 3px; }
+table.matriz th:first-child, table.matriz td:first-child { text-align: left; padding-left: 16px; }
+table.matriz td { padding: 5px 8px; border-bottom: 1px solid var(--linha); text-align: center; color: var(--tinta); }
+table.matriz tr:last-child td { border-bottom: none; }
+table.matriz td:first-child { font-weight: 700; }
+table.matriz td:first-child span { font-family: var(--mono); font-weight: 400; color: var(--tinta-3); font-size: 12px; margin-right: 8px; }
+.st { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; line-height: 1; }
+.st.ok { background: var(--verde); color: #fff; }
+.st.ok::before { content: '✓'; }
+.st.prev { background: var(--ambar-bg); color: var(--ambar); border: 1.5px solid var(--ambar); }
+.st.prev::before { content: '!'; }
+.st.nao { background: var(--papel-2); color: #b0aa9d; border: 1.5px solid var(--linha); }
+.st.nao::before { content: '–'; }
+.legenda-st { display: flex; gap: 26px; font-size: 14px; color: var(--tinta-2); align-items: center; }
+.legenda-st span.st { width: 20px; height: 20px; font-size: 11px; margin-right: 6px; vertical-align: middle; }
+
+/* trechos que só valem para a equipe: saem da versão para clientes */
+.so-interno { }
+table.tabela td.sim-c { color: var(--verde); }
+table.tabela td.nao-c { color: var(--vermelho); }
+table.tabela td.talvez-c { color: var(--ambar); }

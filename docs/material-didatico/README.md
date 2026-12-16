@@ -20,7 +20,16 @@ virar a documentação para clientes.
 - `arquivo_exemplo.py` — o arquivo de remessa fictício usado nessas páginas,
   montado campo a campo e conferido (240 posições por linha, totais dos
   trailers batendo, dígitos verificadores dos códigos de barras calculados).
+- `gerar_cliente.py` — monta `cliente.html`, o rascunho do guia para clientes,
+  a partir de `index.html`: pega só os slides do cliente, tira selos, notas
+  internas (`.so-interno`) e rodapés com caminhos do projeto, renumera as
+  partes e aplica os ajustes de texto listados no script. O que ainda depende
+  de decisão aparece em amarelo. Não edite `cliente.html` à mão: rode
+  `python3 docs/material-didatico/gerar_cliente.py` e depois
+  `node docs/material-didatico/gerar-pdf.js guia.pdf cliente.html`.
 - `prototipos/` — as ideias de ilustração apresentadas antes da escolha.
+  `gerar_vocabulario_malote.py` gera os 4 modelos do vocabulário e os 4 do
+  malote.
 
 ## Regras do conteúdo
 
